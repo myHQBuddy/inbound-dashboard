@@ -325195,3 +325195,84 @@ HYD14-T5-1796998982.85806,2026-12-11,19:53:02,Friday,19,+919886294222,,missed,in
 HYD14-T5-1796996061.83843,2026-12-11,19:04:21,Friday,19,+917996210141,,missed,inbound,Queue Missed - After Hours,Yes,6,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
 HYD14-T5-1796995957.83793,2026-12-11,19:02:37,Friday,19,+918055528900,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Rest of Maharashtra,
 HYD14-T5-1796987553.74108,2026-12-11,16:42:33,Friday,16,+918445061072,,missed,inbound,Queue Missed - Within Hours,No,1,0,0,,Dialer: Inbound Team,,,,+918065073045,UP (West),
+HYD14-T5-1797252759.44762,2026-12-14,18:22:39,Monday,18,+918068233834,Lakshay sharma,answered,inbound,Answered,No,10,15,2,Incoming Call,Dialer,Undisposed,,Undisposed,+918065061035,Karnataka,Incoming Campagin
+HYD14-T5-1797252171.43919,2026-12-14,18:12:51,Monday,18,+917760837475,Lakshay sharma,answered,inbound,Answered,No,17,28,2,Incoming Call,Dialer,Did Not Respond,,Did Not Respond,+918065915384,Karnataka,Incoming Campagin
+HYD14-T5-1797252086.43852,2026-12-14,18:11:26,Monday,18,+919844315770,Akansha,answered,inbound,Answered,No,87,168,2,Incoming Call,Dialer,Existing,OD,OD Existing,+918065915384,Karnataka,Incoming Campagin
+HYD14-T5-1797251715.43186,2026-12-14,18:05:15,Monday,18,+919176621250,Akansha,answered,inbound,Answered,No,40,75,2,Incoming Call,Dialer,Existing,AM,AM Existing,+918065061035,Chennai,Incoming Campagin
+HYD14-T5-1797251698.43168,2026-12-14,18:04:58,Monday,18,+919491089256,Lakshay sharma,answered,inbound,Answered,No,226,446,2,Incoming Call,Dialer,Other,,Others,+918065061035,Andhra Pradesh & Telangana,Incoming Campagin
+HYD14-T5-1797251347.42527,2026-12-14,17:59:07,Monday,17,+919176621250,Akansha,answered,inbound,Answered,No,105,206,2,Incoming Call,Dialer,Existing,AM,AM Existing,+918065915384,Chennai,Incoming Campagin
+HYD14-T5-1797251179.42301,2026-12-14,17:56:19,Monday,17,+918089001159,Nitesh Mishra,answered,inbound,Answered,No,97,189,2,Incoming Call,Dialer,Existing,VO,VO Existing,+918065061035,Kerala & Lakshadweep,Incoming Campagin
+HYD14-T5-1797251130.42241,2026-12-14,17:55:30,Monday,17,+918089001159,Lakshay sharma,answered,inbound,Answered,No,23,41,2,Incoming Call,Dialer,Undisposed,,Undisposed,+918065915384,Kerala & Lakshadweep,Incoming Campagin
+HYD14-T5-1797251079.42190,2026-12-14,17:54:39,Monday,17,+917014373354,Akansha,answered,inbound,Answered,No,17,29,2,Incoming Call,Dialer,Voice Mail,,Voice Mail,+918065915384,Rajasthan,Incoming Campagin
+HYD14-T5-1797251024.42155,2026-12-14,17:53:44,Monday,17,+917014373354,Akansha,answered,inbound,Answered,No,9,11,2,Incoming Call,Dialer,Other,,Others,+918065915384,Rajasthan,Incoming Campagin
+HYD14-T5-1797250942.42062,2026-12-14,17:52:22,Monday,17,+919491089256,Lakshay sharma,answered,inbound,Answered,No,123,243,1,Incoming Call,Dialer,Query,OD,OD Queries,+918065061035,Andhra Pradesh & Telangana,Incoming Campagin
+HYD14-T5-1797250875.41959,2026-12-14,17:51:15,Monday,17,+919491089256,Nitesh Mishra,answered,inbound,Answered,No,57,109,2,Incoming Call,Dialer,Other,,Others,+918065061035,Andhra Pradesh & Telangana,Incoming Campagin
+92ff4516-3c3e-455f-8759-69f9a3b5b188,2026-12-14,18:29:46,Monday,18,+918790614614,Rakhi,answered,callback,Answered,No,88,82,0,,Dialer,Completion,,Completion,+918065487421,Andhra Pradesh & Telangana,Lead Qualification
+8ede9203-87b5-4279-8ca8-bb428726617a,2026-12-14,18:20:52,Monday,18,+919900687416,,missed,callback,Callback Missed,No,8,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Karnataka,Lead Qualification
+a8c309c2-3b54-484b-be7d-ccc232b1e1d7,2026-12-14,18:20:41,Monday,18,+919971789295,,missed,callback,Callback Missed,No,6,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Delhi,Lead Qualification
+e6103e2d-3ad2-4fcf-a805-4fa5dbb7256a,2026-12-14,18:20:28,Monday,18,+918486123456,Rakhi,answered,callback,Answered,No,6,3,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Assam,Lead Qualification
+73cae6d1-2186-4b01-8e8d-cf36e889e6b8,2026-12-14,18:20:11,Monday,18,+918867055511,,missed,callback,Callback Missed,No,12,0,0,,Dialer,Network Issue,,Network Issue,+918065487421,Karnataka,Lead Qualification
+573b41be-6ef4-47d1-b4ce-b11d20ff9dd2,2026-12-14,18:19:56,Monday,18,+919845822453,,missed,callback,Callback Missed,No,10,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Karnataka,Lead Qualification
+1ba9ba56-4098-40b0-8db3-78b72a05fdcf,2026-12-14,18:19:43,Monday,18,+919844490132,Rakhi,answered,callback,Answered,No,6,2,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Karnataka,Lead Qualification
+5e615b67-33b1-4f18-bd74-e6d5296de73e,2026-12-14,18:19:29,Monday,18,+918264249869,Rakhi,answered,callback,Answered,No,8,5,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Punjab,Lead Qualification
+5c26447b-210e-4365-8445-0f58fc17d3b9,2026-12-14,18:18:32,Monday,18,+919873846421,Rakhi,answered,callback,Answered,No,51,41,0,,Dialer,Disconnected,,Disconnected,+918065487421,Delhi,Lead Qualification
+b03533f5-bfe1-4eb8-9662-6083c09f56e0,2026-12-14,18:18:20,Monday,18,+918850229701,Rakhi,answered,callback,Answered,No,6,4,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Mumbai,Lead Qualification
+720265ce-dccd-4ef5-a08a-f2be4499016c,2026-12-14,18:18:03,Monday,18,+917827098498,,missed,callback,Callback Missed,No,11,0,0,,Dialer,System Failure,,System Failure,+918065487421,Delhi,Lead Qualification
+693522c0-c426-4b73-8d89-084c585a6272,2026-12-14,18:17:45,Monday,18,+919021066491,,missed,callback,Callback Missed,No,13,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Rest of Maharashtra,Lead Qualification
+b373532d-ae55-462f-b131-f3f7ae18a3b7,2026-12-14,18:17:27,Monday,18,+917498146973,,missed,callback,Callback Missed,No,13,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Rest of Maharashtra,Lead Qualification
+9428296f-7aef-47a9-8e00-6480c93a16c5,2026-12-14,18:16:59,Monday,18,+919587161181,Rakhi,answered,callback,Answered,No,22,2,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Rajasthan,Lead Qualification
+19bf7a89-f3dd-4310-a0b9-09bc7ee29e35,2026-12-14,18:16:43,Monday,18,+919870300888,Rakhi,answered,callback,Answered,No,9,3,0,,Dialer,Disconnected,,Disconnected,+918065487421,Delhi,Lead Qualification
+e1950cd3-a224-42da-8d6d-71f16b21b767,2026-12-14,18:16:14,Monday,18,+919844511116,Rakhi,answered,callback,Answered,No,15,11,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Karnataka,Lead Qualification
+29e8f286-45bc-4af8-9d9f-5d08b591c7bc,2026-12-14,18:15:51,Monday,18,+919687689872,,missed,callback,Callback Missed,No,16,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Gujarat,Lead Qualification
+a0e286ad-7f35-4078-bdd0-0358e8a93996,2026-12-14,18:15:14,Monday,18,+919547693311,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Rest of West Bengal,Lead Qualification
+7a49a504-08b9-44e3-b2b6-c8ef205492ef,2026-12-14,18:15:02,Monday,18,+919540063055,,missed,callback,Callback Missed,No,7,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Delhi,Lead Qualification
+38d2b9aa-9b03-4fae-ac6e-21a3eb55e521,2026-12-14,18:14:22,Monday,18,+917703916709,,missed,callback,Callback Missed,No,17,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Delhi,Lead Qualification
+179b4c26-f8fa-45cc-a35d-eb7ab34ba345,2026-12-14,18:13:37,Monday,18,+919860052284,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Rest of Maharashtra,Lead Qualification
+55a014a8-c4e6-439d-9bd2-f33e1d589283,2026-12-14,18:13:21,Monday,18,+919695715421,Rakhi,answered,callback,Answered,No,10,7,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,UP (East),Lead Qualification
+e328c244-9654-4055-af6a-17bde6d5febe,2026-12-14,18:13:05,Monday,18,+917760837475,Akansha,answered,callback,Answered,No,97,88,2,,Dialer,New,VO,VO New,+918065061035,Russia,Incoming Campagin
+8b4efc2c-23e4-4307-81f6-4b3ab0c7b773,2026-12-14,18:12:23,Monday,18,+919620138273,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Karnataka,Lead Qualification
+3c6bf467-99ec-417a-bb17-1ecf14b1a12f,2026-12-14,18:12:11,Monday,18,+919311565684,Rakhi,answered,callback,Answered,No,6,5,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Delhi,Lead Qualification
+8123b028-2b4a-4f80-a3fd-4f5f7d6eb8e4,2026-12-14,18:11:58,Monday,18,+918595044016,Rakhi,answered,callback,Answered,No,6,4,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Delhi,Lead Qualification
+fcf8f32d-b292-4629-935f-ee5ecba43093,2026-12-14,18:11:27,Monday,18,+919844315770,,missed,callback,Callback Missed,No,20,0,0,,Dialer,No Answer,,No Answer,+918065061035,Iran,Incoming Campagin
+08a7cf0e-c7bd-4a0d-b015-068187dcf923,2026-12-14,18:09:43,Monday,18,+919310880087,Rakhi,answered,callback,Answered,No,30,27,0,,Dialer,Completion,,Completion,+918065487421,Delhi,Lead Qualification
+3a810ae0-96b4-4d9d-bd2f-73753321c4d7,2026-12-14,18:09:11,Monday,18,+919912036699,,missed,callback,Callback Missed,No,7,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Andhra Pradesh & Telangana,Lead Qualification
+cc8dc75a-1a9f-43a9-ae0e-58c1f59c63e1,2026-12-14,18:08:40,Monday,18,+917705861112,,missed,callback,Callback Missed,No,12,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,UP (East),Lead Qualification
+da24458a-3342-4d55-9598-b8346cd29fa1,2026-12-14,18:08:31,Monday,18,+919868284598,,missed,callback,Callback Missed,No,2,0,0,,Dialer,System Failure,,System Failure,+918065487421,Delhi,Lead Qualification
+6d5d5dbc-987d-40a9-ac16-f3aa204305e1,2026-12-14,18:07:55,Monday,18,+917042273168,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Delhi,Lead Qualification
+1af51be2-b399-497e-b65d-5a9060349b99,2026-12-14,18:07:20,Monday,18,+919372868220,,missed,callback,Callback Missed,No,8,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Mumbai,Lead Qualification
+99628c1e-8288-406b-9188-436f4a518061,2026-12-14,18:06:33,Monday,18,+918929270406,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Delhi,Lead Qualification
+965cc834-f0ff-41ce-b379-d34735e52dd8,2026-12-14,18:06:18,Monday,18,+917300085581,,missed,callback,Callback Missed,No,10,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Rajasthan,Lead Qualification
+661af9ef-6ef4-4b76-9545-e46ef9dc2a0b,2026-12-14,18:05:40,Monday,18,+919911806264,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Delhi,Lead Qualification
+0d453584-cc0f-485d-86f6-3566c6c2d43e,2026-12-14,18:05:09,Monday,18,+916302090712,,missed,callback,Callback Missed,No,26,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Andhra Pradesh & Telangana,Lead Qualification
+0af1a82e-55ef-4e94-ad93-071e7a6f567c,2026-12-14,18:04:32,Monday,18,+919542668890,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Andhra Pradesh & Telangana,Lead Qualification
+9d08c364-0498-4aa8-b5af-57cadd5937df,2026-12-14,18:04:17,Monday,18,+91.19901E+11,,missed,callback,Callback Missed,No,1,0,0,,Dialer,Unallocated,,Unallocated Number,+918065487421,,Lead Qualification
+30c5f847-a65c-40f5-9b22-2f7274d4b539,2026-12-14,18:01:11,Monday,18,+919988441914,Rakhi,answered,callback,Answered,No,146,137,0,,Dialer,Completion,,Completion,+918065487421,Punjab,Lead Qualification
+eb17114c-ff6e-4a85-9331-8c0952b00f97,2026-12-14,18:00:01,Monday,18,+919899881899,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Delhi,Lead Qualification
+0d60f1f9-5e8b-4e01-a82b-091a9a7b9400,2026-12-14,17:59:47,Monday,17,+918369878723,,missed,callback,Callback Missed,No,9,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Mumbai,Lead Qualification
+58cfe315-5684-420e-8c5c-59d17d5a3b2b,2026-12-14,17:59:21,Monday,17,+919663265007,,missed,callback,Callback Missed,No,8,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Karnataka,Lead Qualification
+40718df2-fec2-4728-aa3b-0beae6bc250f,2026-12-14,17:59:10,Monday,17,+919176621250,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,,Incoming Campagin
+e8b613a4-db0d-4ea4-abc6-bb2811ef6ce1,2026-12-14,17:59:06,Monday,17,+918087075972,,missed,callback,Callback Missed,No,11,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Rest of Maharashtra,Lead Qualification
+dad4eb6d-cbbc-4406-b2c1-715170da7cd2,2026-12-14,17:58:50,Monday,17,+919414125443,Rakhi,answered,callback,Answered,No,9,3,0,,Dialer,Disconnected,,Disconnected,+918065487421,Rajasthan,Lead Qualification
+9b79c5c4-d68f-403a-84f0-fa352cc8386b,2026-12-14,17:58:28,Monday,17,+916398373238,Lakshay sharma,answered,callback,Answered,No,15,2,0,,Dialer,Existing,VO,VO Existing,+918065061035,UP (West),Incoming Campagin
+14060883-7a4e-438c-abec-419c5b5dd080,2026-12-14,17:58:12,Monday,17,+917845539344,Rakhi,answered,callback,Answered,No,7,4,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Tamil Nadu,Lead Qualification
+15a8edd9-722f-4ac6-9f64-060788192835,2026-12-14,17:57:42,Monday,17,+919600661942,,missed,callback,Callback Missed,No,24,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Tamil Nadu,Lead Qualification
+bf7f07a2-baf0-464e-8bcd-0699ec4c83b1,2026-12-14,17:57:12,Monday,17,+919958859333,,missed,callback,Callback Missed,No,9,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Delhi,Lead Qualification
+d8330791-e6eb-4bbb-b314-c6feb0ba3ebd,2026-12-14,17:56:50,Monday,17,+919811150581,,missed,callback,Callback Missed,No,17,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Delhi,Lead Qualification
+aacfe620-2703-4228-b6d6-d2e5addf3c82,2026-12-14,17:56:33,Monday,17,+918369612573,Rakhi,answered,callback,Answered,No,11,3,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Mumbai,Lead Qualification
+01c946bb-6529-448f-bf04-d8e6ce56b4b1,2026-12-14,17:56:18,Monday,17,+919730727409,Rakhi,answered,callback,Answered,No,8,4,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Rest of Maharashtra,Lead Qualification
+25f0670e-dfa9-4ce5-98a8-0867068e8f67,2026-12-14,17:56:08,Monday,17,+919060179714,,missed,callback,Callback Missed,No,3,0,0,,Dialer,System Failure,,System Failure,+918065487421,Bihar & Jharkhand,Lead Qualification
+676a6721-714c-4bb7-abdc-01758dcff06f,2026-12-14,17:56:01,Monday,17,+91.19844E+11,,missed,callback,Callback Missed,No,1,0,0,,Dialer,Unallocated,,Unallocated Number,+918065487421,,Lead Qualification
+f6d43435-343c-4cb5-a836-517ccb8705fe,2026-12-14,17:55:38,Monday,17,+918445061072,,missed,callback,Callback Missed,No,16,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,UP (West),Lead Qualification
+6a6d9590-db67-4bbf-aec8-83b6962702b5,2026-12-14,17:55:33,Monday,17,+918089001159,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,,Incoming Campagin
+995e3c81-da3d-4782-9c23-7e2b36a182a8,2026-12-14,17:55:11,Monday,17,+917758825003,Rakhi,answered,callback,Answered,No,19,9,0,,Dialer,Disconnected,,Disconnected,+918065487421,Rest of Maharashtra,Lead Qualification
+425016c4-3104-40a0-8a66-f772c9cc8538,2026-12-14,17:54:32,Monday,17,+919986799917,,missed,callback,Callback Missed,No,22,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Karnataka,Lead Qualification
+13f0fd5d-45cc-48c0-966d-ba7a36f8c37f,2026-12-14,17:54:21,Monday,17,+919394757954,,missed,callback,Callback Missed,No,6,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Assam,Lead Qualification
+dbcda976-6f1c-4284-975e-5aae7e969be8,2026-12-14,17:53:53,Monday,17,+917080901914,,missed,callback,Callback Missed,No,22,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,UP (East),Lead Qualification
+e15148e6-f60c-4d9a-ba92-182704487084,2026-12-14,17:53:47,Monday,17,+917014373354,Nitesh Mishra,answered,callback,Answered,No,47,40,1,,Dialer,Existing,VO,VO Existing,+918065061035,Russia,Incoming Campagin
+0d7d15a6-3cbc-46e6-9d82-8668319af925,2026-12-14,17:53:40,Monday,17,+918178452393,,missed,callback,Callback Missed,No,9,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Delhi,Lead Qualification
+1a95cb5b-a93a-4589-ae1a-d171131c8d8f,2026-12-14,17:52:58,Monday,17,+917205264999,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Odisha,Lead Qualification
+6370119b-c69e-4daa-9848-d0dae24a7a2b,2026-12-14,17:52:38,Monday,17,+919971315790,,missed,callback,Callback Missed,No,14,0,0,,Dialer,Busy,,Receiver is busy,+918065487421,Delhi,Lead Qualification
+659c3374-33bb-47b2-9865-824eb0df6616,2026-12-14,17:52:09,Monday,17,+918882216030,Rakhi,answered,callback,Answered,No,20,17,0,,Dialer,Voice Mail,,Voice Mail,+918065487421,Delhi,Lead Qualification
+224dce65-6f8c-45ff-b1bf-8711e3507fba,2026-12-14,17:51:58,Monday,17,+916399624923,,missed,callback,Callback Missed,No,6,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,UP (West),Lead Qualification
+521e9aec-7d43-4be0-9b7b-0658953f2cf7,2026-12-14,17:51:47,Monday,17,+919481096179,,missed,callback,Callback Missed,No,6,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Karnataka,Lead Qualification
+07f06efc-22f3-4c23-a4cc-87e54f33e526,2026-12-14,17:51:16,Monday,17,+919319720600,,missed,callback,Callback Missed,No,25,0,0,,Dialer,Busy,,Receiver is Busy,+918065487421,Delhi,Lead Qualification
