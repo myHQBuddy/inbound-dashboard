@@ -41,14 +41,36 @@ CSV_PATH = os.path.join(BASE_DIR, "inbound_call_records.csv")
 STATE_PATH = os.path.join(BASE_DIR, "sync_state.json")
 JS_PATH = os.path.join(BASE_DIR, "inbound-dashboard-data.js")
 
+# The CSV is committed to the repo, and GitHub rejects any push containing a
+# file over 100 MB. In Dec 2026 inbound_call_records.csv crossed that line and
+# every hourly run began failing at the push - fetching new calls correctly,
+# then discarding them, while still reporting success. Three days of calls were
+# lost before anyone noticed.
+#
+# Four columns were written but never read back - not by the JS regeneration
+# below, not by the dashboard, not by any build script. recording_url alone was
+# 37% of the file. Dropping them cuts it roughly in half, which is what brings
+# it back under the limit.
+#
+# Everything still listed here IS read somewhere, so do not prune further
+# without checking both this file's records{} block and the build_*.py scripts:
+#   day_of_week, is_after_hours, queue_time, caller_circle, service
+#     -> read below when building inbound-dashboard-data.js
+#   call_id          -> the dedup key in main()
+#   call_duration    -> build_contact.py
+#   disposition_name -> DISPOSITION_MAP, and the only record of WHY a call
+#                       failed (Receiver is Busy / Voice Mail / Network Issue)
+#
+# Dropped data is not lost: it stays in TATA, reachable by call_id, and every
+# commit before this one still carries all 26 columns.
 COLUMNS = [
     "call_id", "call_date", "call_time", "day_of_week", "hour_of_day",
     "client_number", "agent_name", "status", "call_direction",
     "missed_type", "is_after_hours",
     "call_duration", "answered_seconds", "queue_time", "queue_name",
     "service", "call_type", "product", "disposition_name",
-    "department_name", "did_number",
-    "caller_operator", "caller_circle", "hangup_cause", "recording_url",
+    "did_number",
+    "caller_circle",
     "campaign_name",
 ]
 
@@ -226,7 +248,11 @@ def load_existing():
 
 def write_csv(rows):
     with open(CSV_PATH, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        # extrasaction='ignore' is required, not cosmetic: rows loaded from the
+        # existing CSV still carry the columns dropped above, and DictWriter
+        # raises ValueError on any key not in fieldnames. Without it the first
+        # run after this change dies on the first pre-existing row.
+        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
 
