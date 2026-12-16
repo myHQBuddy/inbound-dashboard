@@ -1,0 +1,1726 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Qualification KRAs</title>
+<!-- The brand face is Mont (Fontfabric). The system does not yet carry the
+     font files, so its own stack falls back to Century Gothic / Avenir Next:
+     a geometric stand-in, not a brand choice. No webfont is loaded. -->
+<style>
+  /* ── myHQ design system ──────────────────────────────────────
+     Tokens copied exactly from the system (claude.ai/artifact/D5y4yZkr…),
+     Reporting register: the blue family on white, greys for secondary, no
+     hue for performance. The old palette's green/red pair is gone - the
+     system is explicit that performance is never shown by hue, and that
+     the number itself must carry the meaning.
+
+     No dark theme: the system defines one theme and says the ground is
+     always pure white. */
+  :root{
+    --surface:#ffffff;
+    --blue-900:#151a7a;
+    --blue:#1E22AA;
+    --blue-700:#3438c4;
+    --blue-100:#EEF0FB;
+    --blue-50:#F7F8FD;
+    --grey-600:#474b68;
+    --grey-400:#62668a;
+    --line:#cdd1ec;
+    --mint:#ADDFB3;
+
+    /* names the existing CSS already uses, mapped onto the system */
+    --bg:var(--blue-50);
+    --surface-2:var(--blue-50);
+    --ink:var(--blue-900);
+    --ink-2:var(--blue-900);
+    --muted:var(--grey-600);
+    --faint:var(--grey-400);
+    --line-2:var(--line);
+    --brand:var(--blue);
+    --brand-2:var(--blue-700);
+    --brand-soft:var(--blue-50);
+    /* performance has no colour of its own: at-or-above target is blue,
+       below is grey, and "—" is grey. These three stay defined because
+       the markup references them, but all now resolve to the blue/grey
+       pair rather than green/amber/red. */
+    --good:var(--blue); --good-soft:var(--blue-50);
+    --warn:var(--grey-600); --warn-soft:var(--blue-50);
+    --bad:var(--grey-400); --bad-soft:var(--blue-50);
+
+    /* "Cards and tables are separated by line borders, never shadows.
+       The only shadow is shadow-deck." */
+    --shadow-sm:none;
+    --shadow:0 20px 60px rgba(21,26,122,.18);
+
+    --r:12px;        /* radius-xl: table and chart wraps */
+    --r-sm:8px;      /* radius-md: callouts */
+    --page:1240px; --gut:24px;
+    --topbar-h:51px;
+  }
+  *{box-sizing:border-box}
+  /* The tab bar's full-bleed band is sized in vw, which counts the
+     vertical scrollbar; without this the page gains a horizontal one. */
+  html,body{margin:0;overflow-x:clip}
+  body{background:var(--bg);color:var(--ink);
+    font-family:Mont,"Century Gothic","Avenir Next",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+  .topbar{position:sticky;top:0;z-index:60;background:var(--surface);
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .topbar-in{max-width:var(--page);margin:0 auto;padding:0 var(--gut)}
+  .idrow{display:flex;align-items:center;gap:16px;padding:8px 0 7px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand-mark{height:28px;padding:0 11px;border-radius:9px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;font-weight:500;font-size:14px;display:grid;place-items:center;
+    letter-spacing:-.01em}
+  .brand-name{font-weight:700;font-size:15px;letter-spacing:-.01em}
+  .brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .spacer{flex:1}
+  .meta{font-size:11.5px;color:var(--muted);display:flex;gap:16px;
+    flex-wrap:wrap;align-items:center}
+  .meta b{color:var(--ink-2);font-weight:500}
+  /* Last updated leads the strip: it is the first thing to check before
+     trusting anything below it. */
+  .meta .upd b{color:var(--blue);font-weight:600}
+  .meta .upd i{font-style:normal;color:var(--faint)}
+  /* A feed that has stopped. Stated, not coloured red: it is a fact
+     about the data, not an error, and the system shows no status by hue. */
+  .meta .stale{border:1px solid var(--line);border-radius:6px;
+    padding:2px 8px;color:var(--grey-600);cursor:help}
+  .meta .stale::before{content:"stale: ";color:var(--faint)}
+
+  .btn{border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);
+    font:500 12px Mont,"Century Gothic","Avenir Next",sans-serif;padding:7px 13px;border-radius:9px;
+    cursor:pointer;transition:.12s;white-space:nowrap}
+  .btn:hover{border-color:var(--brand);color:var(--brand);background:var(--surface-2)}
+
+  /* ── Filters ───────────────────────────────────────────────────────
+     These belong to this table, not the page, so they live in the panel's
+     own header strip rather than the topbar. Each is a multi-select. */
+  /* its own stacking context, above the table, so an open popup is not
+     painted under the sticky headers below it */
+  .frow{display:flex;align-items:flex-end;gap:9px;padding:12px 16px;
+    flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--surface-2);
+    position:relative;z-index:20}
+  /* the strip whose dropdown is open sits above every later strip,
+     which would otherwise paint over the popup */
+  .frow:has(.ms-pop.open){z-index:90}
+  /* flex-basis 0 shared the row out evenly whatever each control held,
+     so a long value like "Last 6 months" was ellipsised while its
+     neighbours kept slack they did not need. Basing the flex on a
+     readable width instead lets the row shrink from there, and the
+     widest label still fits. */
+  .fg{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 128px}
+  .fl{font-size:10px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--faint);line-height:1.2;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis}
+  @media(max-width:1100px){.fg{flex:1 1 150px}}
+
+  .ms{position:relative;width:100%}
+  .ms-btn{display:inline-flex;align-items:center;justify-content:space-between;
+    gap:7px;width:100%;text-align:left;cursor:pointer;
+    border:1px solid var(--line-2);background:var(--surface);color:var(--ink);
+    font:500 12.5px Mont,"Century Gothic","Avenir Next",sans-serif;padding:7px 10px;border-radius:var(--r-sm);
+    transition:.12s}
+  .ms-btn:hover{border-color:var(--brand);background:var(--surface-2)}
+  .ms-btn .ms-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ms-btn i{font-style:normal;font-size:8px;color:var(--faint);flex:none}
+  .ms.on .ms-btn{border-color:var(--brand);background:var(--brand-soft);
+    color:var(--brand);font-weight:500}
+  .ms.on .ms-btn i{color:var(--brand)}
+  /* above the sticky table headers, which sit at z-index 5-7 */
+  .ms-pop{position:absolute;top:calc(100% + 5px);left:0;z-index:80;width:258px;
+    background:var(--surface);border:1px solid var(--line-2);
+    border-radius:var(--r-sm);box-shadow:var(--shadow);padding:9px;display:none}
+  .ms-pop.open{display:block}
+  .ms-pop.flip-r{left:auto;right:0}
+  /* Opening upward keeps the cards and the funnel above the strip in
+     view, so the effect of a filter can be watched as it is set rather
+     than found after the popup is dismissed. Only when there is room:
+     a popup that opens up into the topbar is worse than one that
+     opens down. */
+  .ms-pop.flip-up{top:auto;bottom:calc(100% + 5px)}
+  .ms-q{width:100%;margin-bottom:7px;padding:6px 9px;border:1px solid var(--line-2);
+    border-radius:8px;font:500 13px Mont,"Century Gothic","Avenir Next",sans-serif;background:var(--surface-2);
+    color:var(--ink)}
+  .ms-q:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+  .ms-acts{display:flex;justify-content:space-between;align-items:center;
+    font-size:11.5px;font-weight:500;padding:0 2px 7px;
+    border-bottom:1px solid var(--line)}
+  .ms-acts a{color:var(--brand);cursor:pointer}
+  .ms-acts a:hover{text-decoration:underline}
+  .ms-acts span{color:var(--faint);font-variant-numeric:tabular-nums}
+  /* Tall enough that a short list (the 9 products) needs no inner scroll at
+     all; the long one (19 POCs) still scrolls rather than running off screen. */
+  .ms-list{max-height:min(420px,60vh);overflow-y:auto;padding-top:5px}
+  .ms-o{display:flex;align-items:center;gap:9px;padding:5px;border-radius:7px;
+    font-size:13px;color:var(--ink-2);cursor:pointer}
+  .ms-o:hover{background:var(--surface-2);color:var(--ink)}
+  .ms-none{padding:14px 12px;font-size:12px;color:var(--muted)}
+  .ms-hid{padding:7px 12px 8px;font-size:11px;color:var(--faint);
+    border-top:1px solid var(--line)}
+  /* every dropdown filter uses the same checkbox row (.ms-o) */
+  .ms-o input{accent-color:var(--brand);width:14px;height:14px;margin:0;flex:none}
+  .ms-o span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ms-o em{margin-left:auto;font-style:normal;font-size:11px;color:var(--faint);
+    font-variant-numeric:tabular-nums}
+
+  .wrap{max-width:var(--page);margin:0 auto;padding:22px var(--gut) 80px}
+  /* ── Tabs ─────────────────────────────────────────────────────────
+     Outbound (leads we worked) and Inbound (leads that came to us).
+     Sticky under the topbar, so the switch is reachable anywhere on the
+     page; filled blue pills rather than an underline, because a frozen
+     bar that scrolls over content needs to read as a control, not as a
+     heading that happens to be stuck. */
+  /* The bar is sticky, so content scrolls underneath it. Its background
+     has to cover the full page width, not just the strip's own box -
+     otherwise cards show through the gutters on either side. The
+     ::before paints that full-bleed band; the strip itself stays inside
+     the page grid. */
+  /* The tab bar belongs to the header, not to the page body, so it is
+     set on WHITE and continues the topbar rather than floating on the
+     page tint. That reads as one header block, and it also solves the
+     bleed: against the page's own --bg the band had to line up exactly
+     with the content, and any uncovered pixel showed a card sliding
+     under it. */
+  .tabs{display:flex;gap:3px;margin:0;
+    position:sticky;top:var(--topbar-h);z-index:50;
+    padding:8px 0 9px;margin-top:-22px}
+  /* The clearance below the bar is the PANEL's padding, not a margin on
+     the bar. A margin there is a gap the sticky band cannot cover
+     without overhanging the cards; padding here is space inside the
+     scrolling content, so the band ends exactly at the bar and the
+     cards still start 18px clear of it. */
+  .tabpanel.on{padding-top:26px}
+  /* The band stretches past the gutters, up to the topbar, and over the
+     18px margin below - every pixel the bar passes across must be
+     opaque or content scrolls through it. Negative insets rather than
+     100vw, because vw counts the vertical scrollbar and added a
+     horizontal one. */
+  /* The band covers exactly the bar: no margin below it to leak
+     content through, and no overhang onto the cards. */
+  /* A soft drop shadow, not just a rule. Content scrolls right up under
+     a sticky bar - there is no gap to be had once the page moves - so
+     the separation has to come from the bar casting onto what passes
+     beneath it. The hairline alone read as the cards touching it. */
+  .tabs::before{content:"";position:absolute;
+    top:-22px;bottom:0;
+    left:calc(50% - 50vw);width:100vw;
+    background:var(--surface);
+    box-shadow:inset 0 -1px 0 var(--line),
+               0 6px 12px -6px rgba(21,26,122,.16)}
+  /* the pills sit above that band */
+  .tab{position:relative}
+  /* A segmented control, not four loose buttons: the active tab is the
+     only filled shape and the rest are quiet text, so the set reads as
+     one switch instead of four things competing. */
+  .tab{appearance:none;border:0;cursor:pointer;
+    font:600 12.5px Mont,"Century Gothic","Avenir Next",sans-serif;
+    letter-spacing:.01em;
+    color:var(--grey-600);background:transparent;
+    padding:8px 18px;border-radius:999px;
+    transition:background .14s,color .14s}
+  .tab:hover{color:var(--blue);background:var(--blue-100)}
+  .tab.on{color:#fff;background:var(--blue)}
+  .tab.on:hover{color:#fff;background:var(--blue)}
+  /* ── Section rail ──────────────────────────────────────────────
+     Dots in the left margin, one per table on the active tab, that open
+     into a named list on hover. Collapsed it is ~38px of furniture in
+     space the fixed-width page never uses.
+     Expanded it floats OVER the page rather than squeezing names into
+     the margin: the margin is only ~100-250px once the artifact is in
+     an iframe, which clipped every label. It is transient and only on
+     hover, so covering the page edge for a moment is the better trade.
+     Below 1300px the margin cannot hold even the dots, so it hides.
+     Sits high rather than centred: the eye starts at the top of the
+     page, and a vertically centred rail drifts out of view on the
+     short tabs. */
+  .rail{position:fixed;left:max(10px,calc(50% - 700px));
+    top:var(--rail-top,150px);
+    z-index:45;
+    display:flex;flex-direction:column;gap:1px;
+    padding:4px 8px;border-radius:12px;
+    background:transparent;border:1px solid transparent;
+    transition:background .16s,border-color .16s,box-shadow .16s,padding .16s}
+  /* The spine: a hairline the dots sit on, so the rail reads as part of
+     the page's scroll axis rather than a panel parked in the margin.
+     It fades out as the card fades in, so the two are never both there. */
+  .rail::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;
+    width:1px;background:var(--line);transition:opacity .16s}
+  .rail:hover::before{opacity:0}
+  .rail:hover{background:var(--surface);border-color:var(--line);
+    box-shadow:0 10px 34px -12px rgba(21,26,122,.42);padding:8px 9px}
+  .rail:empty{display:none}
+  @media(max-width:1299px){.rail{display:none}}
+  .rail a{display:flex;align-items:center;gap:11px;cursor:pointer;
+    padding:5px 0;border-radius:7px;text-decoration:none;
+    color:var(--muted);font:600 11.5px Mont,"Century Gothic","Avenir Next",sans-serif;
+    white-space:nowrap;transition:padding .16s}
+  .rail:hover a{padding:5px 4px}
+  /* Ringed, not solid: on the hairline a filled dot reads as a bullet,
+     a ring reads as a station on a line. */
+  .rail .dot{flex:none;width:7px;height:7px;border-radius:50%;
+    background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);
+    transition:background .16s,box-shadow .16s,transform .16s}
+  /* Laid out but clipped to zero, so the dots do not move when the
+     names appear - the row keeps its height either way. */
+  .rail .nm{max-width:0;overflow:hidden;opacity:0;
+    transition:max-width .18s ease,opacity .14s}
+  .rail:hover .nm{max-width:200px;opacity:1}
+  .rail a:hover{color:var(--blue)}
+  .rail a:hover .dot{box-shadow:inset 0 0 0 1.5px var(--blue)}
+  .rail a.on{color:var(--blue)}
+  .rail a.on .dot{background:var(--blue);
+    box-shadow:inset 0 0 0 1.5px var(--blue),0 0 0 3px var(--blue-100);
+    transform:scale(1.15)}
+  .tabpanel{display:none}
+  .tabpanel.on{display:block}
+  .sect-h{font-size:11.5px;font-weight:500;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--muted);margin:30px 0 12px;
+    display:flex;align-items:center;gap:10px}
+  .sect-h::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sect-h .n{font-weight:500;letter-spacing:0;text-transform:none;
+    color:var(--faint);flex:none}
+
+  /* Working-hours segment, the "Days" control on the second table. */
+  .seg{display:inline-flex;padding:3px;gap:2px;background:var(--surface);
+    border:1px solid var(--line-2);border-radius:11px}
+  .sg{border:0;background:transparent;color:var(--muted);cursor:pointer;
+    font:500 12px Mont,"Century Gothic","Avenir Next",sans-serif;padding:5px 11px;border-radius:8px;
+    transition:.12s;white-space:nowrap}
+  .sg:hover{color:var(--ink-2)}
+  .sg.on{background:var(--brand-soft);color:var(--brand)}
+
+  /* Custom date range. Built to sit level with .seg rather than beside it
+     as a shape of its own - the strip reads as one row of controls, and a
+     differently-proportioned box in the middle of it breaks that line. */
+  .rngbox{display:inline-flex;align-items:center;gap:6px;padding:2px 3px;
+    background:var(--surface);border:1px solid var(--line-2);border-radius:11px}
+  .rin{border:0;background:transparent;color:var(--ink-2);cursor:pointer;
+    font:500 12px Mont,"Century Gothic","Avenir Next",sans-serif;
+    padding:4px 7px;border-radius:8px;transition:.12s}
+  .rin:hover{background:var(--brand-soft)}
+  .rin:focus{outline:0;background:var(--brand-soft);color:var(--brand)}
+  .rsep{font-size:11px;color:var(--muted)}
+  .rclr{border:0;background:transparent;color:var(--muted);cursor:pointer;
+    font:500 11px Mont,"Century Gothic","Avenir Next",sans-serif;
+    padding:4px 8px;border-radius:8px;transition:.12s}
+  .rclr:hover{background:var(--brand-soft);color:var(--brand)}
+
+  /* The Handled Time table has no pinned columns and no band strip, so it
+     keeps the shared type but drops the pivot-specific scaffolding. */
+  /* Table 3 has no band strip, so its header row is the top sticky row. */
+  #t3_table tr.head th{top:0}
+  #t3_table .tot{background:var(--surface-2);font-weight:500;color:var(--ink)}
+  #t3_table thead .tot{background:var(--brand-soft);color:var(--brand)}
+  #t3_table tr.gs .tot{background:var(--brand-soft)}
+  /* Ten columns, so the two labels give ground to the seven products. */
+  #t3_table .c0{width:130px;min-width:130px}
+  #t3_table .c1{width:150px;min-width:150px}
+
+  /* ── Status and reason tables (4, 5, 6) ────────────────────────────
+     These are flat lists, not pivots, so they must NOT inherit .dt .c1 -
+     that rule pins the second column at left:160px to clear the pivot's
+     month column, which these tables do not have. Inheriting it opened an
+     empty 160px gutter and clipped the header at its 200px max-width.
+     Hence their own label class, pinned at the real left edge. */
+  /* the row number pins first, then the label clears it by exactly its
+     width (34px from .dt.flat .rn plus its 16px gutters) */
+  /* the summary row reads as one continuous band rather than a tinted
+     block sitting next to a tinted row */
+  .dt.stage tr.gs .lbl-col{background:var(--brand-soft);
+    box-shadow:inset 0 -1px 0 var(--line-2)}
+  /* No right-edge rule here: the figures that follow carry .sep, so drawing
+     one on the label too doubles it a few pixels apart. */
+  .dt.stage .lbl-col{position:sticky;left:0;z-index:4;
+    min-width:200px;text-align:left;background:var(--surface);
+    box-shadow:inset 0 -1px 0 var(--line)}
+  .dt.stage thead .lbl-col{z-index:7;background:var(--blue);
+    box-shadow:inset 0 -1px 0 var(--line-2)}
+  .dt.stage tr.head th{top:0}
+  .dt.stage tr.gs td{background:var(--brand-soft);color:var(--ink);
+    font-weight:500}
+  .dt.stage tr.mon td{background:transparent;font-weight:500}
+  .dt.stage tr.mon td.lbl-col{font-weight:500;color:var(--ink)}
+  .dt.stage tbody tr:hover td{background:var(--surface-2)}
+  .dt.stage tbody tr.gs:hover td{background:var(--brand-soft)}
+  .dt.stage .dim{color:var(--faint)}
+  /* A status with no rows at all is scaffolding, not a finding - it should
+     be legible but never compete with the rows carrying data. */
+  .dt.stage tr.zero td.lbl-col{opacity:.45}
+  .dt.stage tr.zero td.num{color:var(--faint)}
+
+  /* ── Share ─────────────────────────────────────────────────────────
+     Figures carry their unit. The % is set smaller and lighter than the
+     number so a column of them reads as one measure rather than as noise
+     repeated down the page, and it stays right-aligned with the digits. */
+  .dt.stage td.share b{font-weight:500}
+  /* A share beside a count: smaller and lighter, so the count stays the
+     number you read and the percentage is context. Used by table 1's
+     Qualification % and by the AI outcome columns. */
+  .dt i.pct{font-style:normal;font-size:10.5px;color:var(--faint);
+    margin-left:1px;font-weight:500}
+  .dt.stage td.share i{font-style:normal;font-size:10.5px;color:var(--faint);
+    margin-left:2px}
+  .dt.stage tr.gs td.share i{color:var(--brand)}
+
+  /* ── Subordinate sections ──────────────────────────────────────────
+     The two reason tables are drill-downs of single ROWS of the stage
+     table, not peers of it. Six identically-weighted headers made the page
+     read as six unrelated reports; indenting these two and tagging them
+     with the status they explain restores the hierarchy. */
+  .sect-h.sub{margin-left:26px;margin-top:22px;
+    text-transform:none;letter-spacing:0;font-size:13px;
+    font-weight:500;color:var(--ink-2)}
+  /* an elbow leading out of the table above; a flex item, not an absolute
+     box, because .sect-h is a flex row */
+  .sect-h.sub::before{content:"";flex:none;width:12px;height:12px;
+    margin:-10px 2px 0 -26px;
+    border-left:2px solid var(--line-2);border-bottom:2px solid var(--line-2);
+    border-bottom-left-radius:5px}
+  .sect-h.sub::after{background:var(--line)}
+  .sect-h .tag{display:inline-block;padding:2px 8px;border-radius:6px;
+    font:500 10.5px Mont,"Century Gothic","Avenir Next",sans-serif;letter-spacing:.04em;
+    text-transform:uppercase;vertical-align:1px}
+  .sect-h .tag.bad{background:var(--blue-50);color:var(--blue-900)}
+  .sect-h .tag.mute{background:var(--surface-2);color:var(--muted);
+    border:1px solid var(--line-2)}
+  @media(max-width:760px){.sect-h.sub{margin-left:0}
+    .sect-h.sub::before{display:none}}
+  /* the reason labels run long ("Looking for a job/internship") */
+  .dt.reason .lbl-col{min-width:260px}
+  @media(max-width:760px){
+    .dt.stage .lbl-col{position:static}}
+
+  /* A flat table has few columns, so width:100% alone hands each one a share
+     of the leftover and the last column ends up pinned to the far right,
+     half a screen from the row it describes. Fixed layout plus explicit
+     widths keeps the columns together and parks the slack in one spacer. */
+  .dt.flat{width:100%;table-layout:fixed}
+  .dt.flat col.spacer{width:auto}
+  /* Cells clip, but a header never does: a truncated column NAME ("QUALIFI-
+     CATION HANDLE DURATI…") leaves the reader guessing what they are looking
+     at, so headers wrap instead. */
+  .dt.flat td{overflow:hidden;text-overflow:ellipsis}
+  .dt.flat th{white-space:normal;line-height:1.3}
+  /* the spacer is structure, not a column: no padding, no divider, and it
+     must not pick up the row's hover tint as a visible empty cell */
+  /* The spacer still carries the row's own background and bottom rule, so
+     the banding and the row lines run the full width of the card instead of
+     stopping at the last real column and leaving a ragged edge. */
+  .dt.flat th.spacer,.dt.flat td.spacer{padding:0;min-width:0;width:auto}
+  .dt.stage tr.gs td.spacer{background:var(--brand-soft)}
+  .dt.flat th{position:sticky;top:0;z-index:2;padding:9px 16px 10px;
+    vertical-align:bottom}
+  .dt.flat th .den{display:block;text-transform:none;letter-spacing:.005em;
+    font-weight:500;font-size:10px;color:var(--faint);margin-top:2px}
+  .dt.flat td{padding:9px 16px}
+  .dt.flat td:first-child{color:var(--ink);font-weight:500}
+  .dt.flat .rn{color:var(--faint);font-weight:500;width:34px;text-align:right}
+  .dt.flat .dim{color:var(--faint)}
+
+  /* Answer-rate heatmap. The page has no red: severity is depth of the
+     house blue, so the grid reads in the same language as everything
+     else and still works for anyone who cannot separate hues. */
+  /* Tiles, not filled cells: each figure sits in its own rounded chip with
+     a 3px gutter, so the grid scans as a heatmap while the header, label
+     column and type stay the page's DataTable. Band colours unchanged. */
+  .dt.hm tbody td{box-shadow:none;background:var(--surface)!important}
+  .dt.hm td.hmc{text-align:center;padding:3px 2px}
+  .dt.hm th.hmh{text-align:center;font-size:9.5px;padding-left:2px;padding-right:2px}
+  .dt.hm thead .c0{box-shadow:none}
+  .dt.hm th.hmall{border-left:1px solid rgba(255,255,255,.28)}
+  .dt.hm .hmt{display:block;border-radius:6px;padding:8px 0 7px;
+    font-size:12.5px;line-height:1.2;font-weight:600;
+    font-variant-numeric:tabular-nums;color:var(--ink-2);
+    background:var(--blue-50);transition:transform .12s,box-shadow .12s}
+  .dt.hm .hmt small{font-size:9px;font-weight:500;opacity:.7;margin-left:1px}
+  .dt.hm td.hmc:hover .hmt{box-shadow:0 0 0 1.5px var(--blue) inset}
+  .dt.hm .hmt.hm0{background:#DFF3E4;color:#0E5A24;font-weight:700}
+  .dt.hm .hmt.hm1{background:#EAF6E8;color:#1D6B30}
+  .dt.hm .hmt.hm2{background:var(--blue-50);color:var(--ink-2)}
+  .dt.hm .hmt.hm3{background:#FDF0D6;color:#8A5A00;font-weight:700}
+  .dt.hm .hmt.hm4{background:#FDE4E4;color:#A11212;font-weight:700}
+  /* Too few calls to grade: an outline, never a fill, so one 2-of-3 hour
+     cannot read as a verdict. */
+  .dt.hm .hmt.hmn{background:transparent;color:var(--faint);font-weight:500;
+    box-shadow:0 0 0 1px var(--line) inset}
+  .dt.hm .hmt.hmx{background:transparent;color:var(--line);font-weight:500}
+  /* All-day column: same chip, heavier, set off by a rule. */
+  .dt.hm td.hmday{padding-left:10px;border-left:1px solid var(--line)}
+  .dt.hm td.hmday .hmt{font-size:13px;font-weight:700}
+  /* Period row closes the grid under a blue rule, like the TOTAL row. */
+  .dt.hm tr.gs td{border-top:2px solid var(--blue);padding-top:7px}
+  .dt.hm tr.gs td.c0{color:var(--ink);font-weight:600}
+  .dt.hm tr.gs .hmt{font-weight:700}
+  /* The weakest hour, ringed in the bottom row - the one cell to act on. */
+  .dt.hm .hmt.worst{box-shadow:0 0 0 2px var(--blue-900) inset}
+  .dt.hm th.worst{background:var(--blue-900)}
+  .dt.hm th.worst::before{content:'';position:absolute;left:50%;bottom:-4px;
+    margin-left:-4px;border-left:4px solid transparent;
+    border-right:4px solid transparent;border-top:4px solid var(--blue-900);z-index:3}
+  .dt.hm tbody tr:hover td.c0{color:var(--blue)}
+  /* Legend: the same chips in miniature, target named on the right. */
+  .hmleg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
+    margin:0;padding:11px 16px 13px;font-size:10.5px;color:var(--muted);
+    border-top:1px solid var(--line)}
+  .hmleg i{display:inline-block;width:14px;height:10px;border-radius:3px;
+    margin-right:6px;vertical-align:-1px}
+  .hmleg .tgt{margin-left:auto;color:var(--ink-2);font-weight:500}
+  .dt.hm td.hmc .hmv.muted{color:var(--faint);font-weight:400}
+  /* After 6 PM: volume, not a rate, so it gets an outline chip in brand
+     blue rather than a band colour, set off by its own rule. */
+  .dt.hm th.hmlateh{border-left:1px solid rgba(255,255,255,.28);white-space:nowrap;
+    font-size:9.5px}
+  .dt.hm td.hmlate{padding-left:10px;border-left:1px solid var(--line)}
+  .dt.hm .hmt.hmoff{background:#fff;color:var(--blue);font-weight:700;
+    box-shadow:0 0 0 1px var(--line) inset;padding:5px 0 4px}
+  .dt.hm .hmt.hmoff small{opacity:.75}
+  .dt.hm .hmt.hmoff em{display:block;font-style:normal;font-size:9.5px;
+    font-weight:500;color:var(--grey-600);margin-top:1px}
+  .dt .muted{color:var(--faint)}
+  /* A non-zero miss count is worth the eye catching; still no red. */
+  .dt td.nz b.cn{color:var(--brand-2)}
+
+
+  /* ── Notes, behind an "i" ──────────────────────────────────
+     Each table carried a standing amber panel of caveats. They are worth
+     keeping - they are what stops a figure being misread - but they are read
+     once and then cost 60-80px above every table forever. They now sit
+     behind an info button next to the heading, open on click, and close on
+     a second click, on Escape, or on a click anywhere else. */
+  .info{position:relative;display:inline-flex;vertical-align:middle;
+    margin:0 8px 0 2px}
+  .info-btn{width:17px;height:17px;padding:0;border-radius:50%;cursor:pointer;
+    border:1px solid var(--line-2);background:var(--surface);
+    color:var(--muted);font:700 11px Georgia,serif;line-height:1;
+    display:grid;place-items:center;transition:.12s}
+  .info-btn:hover{border-color:var(--brand);color:var(--brand);
+    background:var(--brand-soft)}
+  .info-btn.on{border-color:var(--brand);background:var(--brand);color:#fff}
+  .info-pop{position:absolute;top:calc(100% + 8px);left:-6px;z-index:70;
+    width:min(560px,80vw);display:none;
+    background:var(--surface);border:1px solid var(--line-2);
+    border-left:3px solid var(--blue);border-radius:var(--r-sm);
+    box-shadow:var(--shadow);padding:13px 15px;
+    font:500 12.5px/1.55 Mont,"Century Gothic","Avenir Next",sans-serif;color:var(--ink-2);
+    text-transform:none;letter-spacing:normal;text-align:left;
+    white-space:normal;max-height:60vh;overflow-y:auto;overscroll-behavior:contain}
+  .info-pop.open{display:block}
+  /* solid tinted panel so the note reads clearly over the tables */
+  .info-pop{background:#ffffff;border:1px solid #c9cdf0;border-left:4px solid var(--blue);
+    color:#151a7a;font-size:13.5px;line-height:1.65;padding:16px 20px;
+    box-shadow:0 24px 70px rgba(21,26,122,.35),0 0 0 1px rgba(21,26,122,.06)}
+  .info-pop b{font-weight:600;color:#0f1360}
+  /* dim the page behind an open note so only the note is in focus */
+  .info-scrim{position:fixed;inset:0;background:rgba(15,19,96,.45);z-index:60;
+    display:none}
+  body.info-on .info-scrim{display:block}
+  body.info-on .info{position:relative;z-index:200}
+  body.info-on .info-pop.open{z-index:210}
+  .info-pop b{color:var(--ink);font-weight:500}
+  /* The filter chain reads as a numbered list because that is what it is -
+     each step narrowing the one above, with the count it leaves behind. */
+  .info-pop ol.crit,.info-pop ul.crit{margin:7px 0 9px;padding-left:20px}
+  .info-pop ul.crit li{margin:5px 0}
+  .info-pop ol.crit li{margin:3px 0;padding-left:2px}
+  .info-pop ul.crit li::marker{color:var(--faint)}
+  .info-pop ol.crit li::marker{color:var(--faint);font-weight:500;
+    font-size:11px}
+  /* near the right edge the panel would run off screen */
+  .info-pop.flip{left:auto;right:-6px}
+
+  /* No overflow:hidden here - it would clip the filter dropdowns at the card
+     edge. The table below does its own clipping and keeps the bottom corners. */
+  .pcard{background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r);box-shadow:var(--shadow-sm)}
+  /* Cards normally take their top gap from the .sect-h above them (30px
+     margin + 12px). A card that carries its own title has no heading, so
+     it would butt against the card above; 56px matches the 54-59px the
+     headed cards sit apart. */
+  .pcard + .pcard{margin-top:56px}
+  .tscroll{border-radius:0 0 var(--r) var(--r)}
+  .phdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:13px 16px;border-bottom:1px solid var(--line);
+    border-radius:var(--r) var(--r) 0 0}
+  .phdr .lbl{font-size:11.5px;font-weight:500;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--muted)}
+  .pnote{margin-left:auto;font-size:11.5px;color:var(--faint)}
+  /* A card under its own section heading does not repeat the title: the
+     heading already names it, so the card's top line is just its summary. */
+  .sect-h:not(.sub) + .pcard > .phdr > .lbl{display:none}
+  .sect-h:not(.sub) + .pcard > .phdr > .pnote{margin-left:0;font-size:12px}
+  .sect-h:not(.sub) + .pcard > .phdr:has(> .pnote:empty){display:none}
+  /* A card with no title gives its note the row: pushing it right
+     left it stranded mid-header with nothing on its left. */
+
+
+  /* ── The pivot ─────────────────────────────────────────────────────
+     Two header rows: a source-group band, then the three measures under
+     each. The two row-label columns pin while the measures scroll. */
+  /* Every table is built to fit its frame, so normally nothing scrolls
+     sideways. A few can still outgrow it - the reason tables once every
+     reason is expanded, the callback table with ten wait buckets - and
+     for those "auto" scrolls rather than clipping columns out of sight.
+     The vertical cap stays, because a long POC list should not push the
+     next section off the page. */
+  /* overflow-y:auto reserved a scrollbar gutter on every table, including
+     the many that show five rows and never approach the cap - a grey
+     wheel beside content that fits. "clip" on the vertical axis keeps the
+     cap honest for the few long tables while drawing no bar; the page
+     scrolls instead, which is what a reader reaches for anyway. */
+  .tscroll{overflow-x:auto;overflow-y:clip;max-height:none}
+  /* The tables that can genuinely run long - every period expanded, or a
+     POC list dozens of rows deep - keep the cap so they cannot push the
+     next section off the page. */
+  .tscroll.tall{overflow-y:auto;max-height:76vh}
+  /* The middle bands fold into one column now, so the table fits the
+     frame and no longer needs to scroll sideways. */
+  #t11_table{table-layout:fixed}
+  #t11_table .c0{position:sticky;left:0;z-index:3;background:var(--surface)}
+  #t11_table thead .c0{z-index:6;background:var(--blue)}
+  #t11_table tr.gs .c0{background:var(--brand-soft)}
+  .dt{width:100%;table-layout:fixed;border-collapse:separate;
+    border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+  /* Headers wrap rather than force the table wider than its frame: a long
+     product name like "Flexi Team Plan" should take two lines, not push the
+     whole table into a scrollbar. */
+  /* The system's DataTable: blue header row with white text, zebra rows in
+     blue-50, a blue-100 TOTAL row under a border-strong blue rule. */
+  .dt th{background:var(--blue);font-size:10.5px;font-weight:500;
+    text-transform:uppercase;letter-spacing:.045em;color:var(--surface);
+    padding:8px 14px 9px;white-space:normal;line-height:1.25;
+    vertical-align:bottom}
+  .dt th .den{color:rgba(255,255,255,.72)}
+  /* Every header sorts. The hover must stay DARK: an earlier pale hover
+     left white header text on a near-white background, i.e. invisible.
+     So hover only lifts the blue slightly and the text colour is pinned. */
+  .dt thead th{cursor:pointer;user-select:none;position:relative;
+    transition:background .12s}
+  .dt thead th:hover{background:var(--blue-700,#2F35C7);color:var(--surface)}
+  .dt thead th:hover .hsub,.dt thead th:hover .usub{color:var(--surface);opacity:.85}
+  .dt thead th.sa::after,.dt thead th.sd::after{
+    content:'';position:absolute;right:5px;top:50%;margin-top:-2px;
+    border-left:4px solid transparent;border-right:4px solid transparent}
+  .dt thead th.sd::after{border-top:5px solid var(--surface)}
+  .dt thead th.sa::after{border-bottom:5px solid var(--surface)}
+  .dt thead th.sa,.dt thead th.sd{padding-right:18px}
+  .dt tbody tr:nth-child(even) td{background:var(--blue-50)}
+  .dt td{padding:8px 14px;box-shadow:inset 0 -1px 0 var(--line);
+    color:var(--ink-2);font-weight:500;white-space:nowrap}
+  /* Centred, not right-aligned. Right alignment is the convention for a
+     narrow figure column, where it puts digits of the same magnitude under
+     one another. These columns are wide - they share the frame between four
+     or five of them - so right alignment shoved every value to the far edge
+     of its column, a long way from the heading it belongs to and reading as
+     if the table ran right to left. Centring keeps each figure under its own
+     head; tabular-nums still keeps the digits in line. */
+  .dt th.num,.dt td.num{text-align:center}
+  .dt th.num{min-width:84px;cursor:pointer;transition:color .12s}
+  /* white stays white on hover - brand blue on the blue header made the
+     heading vanish under the mouse */
+  .dt th.num:hover{color:#fff;background:var(--blue-700)}
+  #headrow th.num,#t5_head th.num,#t6_head th.num,#t3_head th.num{cursor:default}
+  #headrow th.num:hover,#t5_head th.num:hover,#t6_head th.num:hover,#t3_head th.num:hover{background:var(--blue)}
+  .dt th em{font-style:normal;margin-left:3px;color:var(--brand)}
+
+  /* band row sits above the measure names */
+  /* top:0 now the band strip above it is gone - it left a white gap */
+  .dt tr.head th{position:sticky;top:0;z-index:5}
+
+  /* The two label columns pin to the left. Both are fixed width and the
+     second is offset by exactly the first, otherwise it rides over the
+     first measure column and clips its digits. */
+  /* These no longer pin. Pinning existed so the labels stayed visible while
+     26 measure columns scrolled past; with the source groups gone nothing
+     scrolls, and two fixed 160/200px columns just left a wide empty band
+     under the headings. They now size to their content. */
+  /* Holds the AM Date label. 150px fitted a month ("Oct 2026") but clipped
+     every week, which is the longer form the same column has to carry when
+     View by is set to Week. Sized for the worst week instead. */
+  .dt .c0{width:196px;min-width:196px;background:var(--surface);
+    box-shadow:inset 0 -1px 0 var(--line)}
+  .dt .c1{width:210px;min-width:210px;background:var(--surface);
+    box-shadow:inset 0 -1px 0 var(--line)}
+  .dt thead .c0,.dt thead .c1{background:var(--blue);color:var(--surface);
+    box-shadow:inset 0 -1px 0 var(--line-2)}
+  /* a group's first measure carries the divider */
+  .dt .sep{border-left:1px solid var(--line)}
+
+  tr.gs td{background:var(--brand-soft);color:var(--ink);font-weight:500;
+    box-shadow:inset 0 -1px 0 var(--line-2)}
+  tr.gs .c0,tr.gs .c1{background:var(--brand-soft)}
+  tr.mon td{background:var(--surface-2);font-weight:500;color:var(--ink)}
+  tr.mon .c0,tr.mon .c1{background:var(--surface-2)}
+  tr.poc .c0{color:transparent}
+  tr.poc .c1{padding-left:28px;color:var(--ink);font-weight:500}
+  tbody tr:hover td{background:var(--surface-2)}
+  tbody tr.gs:hover td{background:var(--brand-soft)}
+
+  .tog{display:inline-grid;place-items:center;width:15px;height:15px;
+    border:1px solid var(--line-2);border-radius:4px;background:var(--surface);
+    color:var(--muted);font-size:10px;font-weight:500;line-height:1;
+    margin-right:9px;cursor:pointer;vertical-align:-2px}
+  .tog:hover{border-color:var(--brand);color:var(--brand);
+    background:var(--brand-soft)}
+  /* Performance is never shown by hue: no red / amber / green. The system's
+     rule is blue at or above target, grey-400 below, "—" where there is no
+     target - and because grey-400 is only 2.5:1 on white, the number itself
+     always carries the meaning and the colour is a second cue at most.
+     There is no target on this page, so every rate is simply blue. */
+  .pc{color:var(--blue)}
+  .pc.lo{color:var(--grey-400)}
+  .empty{padding:40px;text-align:center;color:var(--muted);font-size:13px}
+
+  @media(max-width:760px){
+    :root{--gut:14px}
+    .idrow{flex-wrap:wrap}
+    .tscroll{max-height:none}
+    .dt .c1{position:static;min-width:170px}
+  }
+
+  /* ── Clickable figures ─────────────────────────────────────────────
+     Every count is a number of leads, so every count opens them. The
+     affordance stays quiet - a cursor and a tint on hover - because making
+     40 figures per table look like buttons would be louder than the data. */
+  .dt td.num.hit{cursor:pointer}
+  .dt td.num.hit:hover{background:var(--brand-soft);color:var(--brand);
+    font-weight:500}
+  .dt tr.gs td.num.hit:hover{background:var(--brand);color:#fff}
+  /* the percentage, % sign and bracketed count carry their own colours -
+     without this they stayed blue on the blue hover and vanished */
+  .dt tr.gs td.num.hit:hover *{color:#fff!important;opacity:1}
+
+  /* ── Drill-down sheet ──────────────────────────────────────────────
+     A side sheet, not a modal: the table it came from stays visible, so the
+     figure you clicked is still on screen behind it. */
+  .drill-wrap{position:fixed;inset:0;z-index:90;background:rgba(19,26,46,.28);
+    opacity:0;pointer-events:none;transition:opacity .2s}
+  .drill-wrap.open{opacity:1;pointer-events:auto}
+  /* A centred box, not a side panel: these sheets are read as a table -
+     several timestamp columns side by side - and a 780px rail cut them
+     off. Sized to the viewport so a long list scrolls inside the box
+     rather than pushing it off screen. */
+  .drill{position:fixed;top:50%;left:50%;z-index:91;
+    width:min(1040px,94vw);max-height:88vh;
+    background:var(--surface);border:1px solid var(--line-2);
+    border-radius:var(--r);
+    box-shadow:0 24px 60px -18px rgba(19,26,46,.42);
+    display:flex;flex-direction:column;overflow:hidden;
+    transform:translate(-50%,-48%) scale(.98);opacity:0;
+    pointer-events:none;
+    transition:transform .2s cubic-bezier(.4,0,.2,1),opacity .2s}
+  .drill.open{transform:translate(-50%,-50%) scale(1);opacity:1;
+    pointer-events:auto}
+  .drill-hd{display:flex;align-items:center;gap:12px;padding:16px 18px;
+    border-bottom:1px solid var(--line);flex:none}
+  .drill-title{font-weight:500;font-size:15px;letter-spacing:-.01em}
+  .drill-sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .drill-hd .btn{margin-left:auto;flex:none}
+  .drill-hd .btn.icon{margin-left:0;font-size:17px;line-height:1;
+    padding:5px 11px}
+  /* Filter within the sheet. The drill-down can hold 500 rows; this finds
+     one of them without closing the sheet and starting over. */
+  .drill-find{display:flex;align-items:center;gap:10px;padding:10px 18px;
+    border-bottom:1px solid var(--line);background:var(--surface);flex:none}
+  .drill-find input{flex:1 1 auto;min-width:0;padding:7px 11px;border-radius:9px;
+    border:1px solid var(--line-2);background:var(--surface-2);
+    color:var(--ink);font:500 12.5px Mont,"Century Gothic","Avenir Next",sans-serif}
+  .drill-find input:focus{outline:2px solid var(--brand-soft);
+    border-color:var(--brand);background:var(--surface)}
+  .drill-find input::placeholder{color:var(--faint)}
+  .drill-count{flex:none;font-size:11.5px;color:var(--muted);
+    font-variant-numeric:tabular-nums}
+  .drill-empty{padding:26px 18px;font-size:12.5px;color:var(--muted)}
+  .drill-body{overflow:auto;flex:1}
+  /* Deliberately NOT .dt.flat. The report tables use table-layout:fixed with
+     clipping so their columns stay on one grid; a lookup list wants the
+     opposite - size to the content and show every value in full. Inheriting
+     them truncated "myHQLS451447" to "myHQLS45…". */
+  .drill-tbl{width:100%;border-collapse:separate;border-spacing:0;
+    font-size:13px;font-variant-numeric:tabular-nums;table-layout:auto}
+  .drill-tbl th{font-size:10px;font-weight:500;text-transform:uppercase;
+    letter-spacing:.045em;color:var(--muted);padding:9px 14px;
+    white-space:nowrap;box-shadow:inset 0 -1px 0 var(--line-2)}
+  .drill-tbl td{color:var(--ink-2);box-shadow:inset 0 -1px 0 var(--line)}
+  .drill-tbl tbody tr:hover td{background:var(--surface-2)}
+  .drill-tbl .rn{width:44px;min-width:44px;text-align:right;
+    padding-right:10px;color:var(--faint);font-weight:500}
+  .drill-tbl th{background:var(--surface-2);font-size:10px;
+    position:sticky;top:0;z-index:2;text-align:left}
+  .drill-tbl th.rn{text-align:right}
+  /* Sortable, same as every .dt header on the page - but this one is dark
+     text on a light grey, not white on blue, so it cannot reuse the .dt
+     arrow rule: --surface there is white and would be invisible here.
+     Same geometry, ink-coloured. */
+  .drill-tbl thead th{cursor:pointer;user-select:none;position:relative;
+    transition:color .12s}
+  .drill-tbl thead th:hover{color:var(--ink)}
+  .drill-tbl thead th.sa::after,.drill-tbl thead th.sd::after{
+    content:'';position:absolute;right:5px;top:50%;margin-top:-2px;
+    border-left:4px solid transparent;border-right:4px solid transparent}
+  .drill-tbl thead th.sd::after{border-top:5px solid var(--ink-2)}
+  .drill-tbl thead th.sa::after{border-bottom:5px solid var(--ink-2)}
+  .drill-tbl thead th.sa,.drill-tbl thead th.sd{
+    padding-right:18px;color:var(--ink)}
+  .drill-tbl td{white-space:nowrap;padding:8px 14px}
+  .drill-tbl td.co{white-space:normal;min-width:150px;
+    color:var(--ink-2);font-weight:500}
+  /* the lead number is the thing being looked up, so it never wraps or clips */
+  .drill-tbl td:nth-child(2){font-variant-numeric:tabular-nums}
+  .drill-tbl a{color:var(--brand);font-weight:500;text-decoration:none}
+  .drill-tbl a:hover{text-decoration:underline}
+  @media(max-width:760px){.drill{width:96vw;max-height:92vh}}
+
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* readability pass: Mont at 400 reads too thin on screen */
+  body{-webkit-font-smoothing:antialiased;font-weight:500}
+  .dt td{color:#0f1360}
+  .dt th{font-weight:600;letter-spacing:.05em}
+  .fl{font-weight:600;font-size:10.5px}
+  .ms-btn .ms-val{color:#0f1360}
+  .pnote{color:var(--grey-600)}
+  .sg:disabled{opacity:.45;cursor:not-allowed}
+  tr.kmore td{text-align:center;color:var(--muted);font-size:12px;padding:9px;background:var(--surface)}
+  tr.kmore a{color:var(--brand);cursor:pointer;text-decoration:underline}
+  .kcnt{font-size:11px;color:var(--ink-2);font-weight:600;margin-left:3px;
+    font-variant-numeric:tabular-nums}
+  .dt .hsub{display:block;font-size:9.5px;letter-spacing:.03em;opacity:.75;text-transform:none;font-weight:500;margin-top:2px}
+
+  /* ── Touchpoint Journey ──────────────────────────────────
+     Each column is a cohort of leads - those whose calling stopped at that
+     attempt - so the columns are a scale, not a path. Equal widths, one
+     short label each, and the three lines in a cell on a fixed grid so
+     every row sits on the same baselines whichever measure is selected. */
+  #t9_filters .fg{flex:1 1 150px}
+  #t9_table .step{border-left:1px solid var(--line)}
+  #t9_table thead .step{border-left:1px solid rgba(255,255,255,.28)}
+  #t9_table thead th{vertical-align:bottom;white-space:nowrap}
+  #t9_table thead th.step{text-align:center;font-weight:700;letter-spacing:.01em}
+  #t9_table thead th.c0,#t9_table thead th.num{vertical-align:bottom}
+  /* Headline figure, its count, then the running total: three fixed rows,
+     so switching measure never shifts the baselines. */
+  #t9_table .med{display:block;font-variant-numeric:tabular-nums;
+    font-weight:650;line-height:1.25}
+  #t9_table .cnt{display:block;font-size:10px;color:var(--muted);
+    margin-top:2px;line-height:1.3;font-variant-numeric:tabular-nums}
+  #t9_table tr.gs .cnt{color:var(--ink-2)}
+  /* The running total to this attempt, quieter than the column's own
+     figure so the cohort number stays the one you read first. */
+  #t9_table .cum{display:block;font-size:9.5px;color:var(--muted);
+    opacity:.75;margin-top:2px;line-height:1.3;
+    font-variant-numeric:tabular-nums}
+  #t9_table td.step{text-align:center;vertical-align:top;padding-top:9px;
+    padding-bottom:9px}
+  #t9_table thead th.num{text-align:center}
+  #t9_table td.num{text-align:center}
+  #t9_table .cn{display:block;text-align:center}
+  /* The fold / expand column, matching the reason tables' Others. */
+  /* Fixed layout so the expanded width is honoured and the row scrolls
+     sideways, rather than auto-layout squeezing nine columns into the
+     card. AM Date stays pinned, as on the wait-bucket table. */
+  #t9_table{table-layout:fixed}
+  #t9_table .c0{position:sticky;left:0;z-index:3;background:var(--surface)}
+  #t9_table thead .c0{background:var(--blue);z-index:4}
+  #t9_table tr.gs .c0{background:var(--blue-100)}
+  /* The sticky column needs an opaque fill or scrolled cells show through
+     it, but that fill also beat the row-hover rule - so the row tinted and
+     this one column stayed white, reading as a blank band. It follows the
+     hover now. */
+  #t9_table tbody tr:hover .c0{background:var(--surface-2)}
+  #t9_table tbody tr.gs:hover .c0{background:var(--brand-soft)}
+  #t9_table th.kx{cursor:pointer}
+  /* the expanded attempt headers stay brand blue on hover; the old
+     near-transparent hover showed the white card through, blanking them */
+  #t9_table thead th.kx{background:var(--blue-700)}
+  #t9_table thead th.kx:hover{background:#4a4fd6;color:#fff}
+  #t9_table td.step .cnt,#t9_table td.step .cum{white-space:normal;overflow-wrap:anywhere}
+  #t9_table .kplus{font-weight:700}
+  /* the filter strip carries nine controls; let it wrap rather than
+     squeeze every label to an ellipsis */
+  .frow{row-gap:10px}
+  /* The Other Metrics strips carry six or seven controls and were
+     wrapping to three rows. The pickers there hold short values - a
+     month, a source, "All" - so they need far less than the 124px
+     minimum the lead-table pickers use, and the segments can lose a
+     little padding. One row each, without clipping any label. */
+  /* ── DID tracker: benchmark + hour strip ─────────────────────── */
+  /* The two benchmark bars are distinguished by row and label, never by
+     hue alone - performance is not shown by colour anywhere in the KRA.
+     The AI bar is hatched so it still separates in greyscale and for a
+     colour-blind reader. */
+  #t16_bench{margin:0 0 14px}
+  #t16_bench .bench{margin:0;width:auto}
+  #t16_bench .bench .c0{width:92px}
+  /* The finding, written out. A table of eight attempt rows did not say
+     it; a sentence does, and the cards carry the figures it refers to. */
+  .bnx{border:1px solid var(--line);border-radius:8px;padding:13px 15px;
+    margin:0 0 12px}
+  .bnhd{font-size:11px;font-weight:700;color:#0f1360;letter-spacing:.02em;
+    text-transform:uppercase;margin:0 0 7px}
+  .bnlede{margin:0 0 8px;font-size:13px;line-height:1.55;color:#0f1360;
+    max-width:76ch}
+  .bnlede b{font-weight:700}
+  .bnlede.dim2{color:var(--grey-600);font-size:12.5px}
+  .bncards{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 0}
+  .bnc{flex:1 1 150px;min-width:0;border:1px solid var(--line);
+    border-radius:8px;padding:9px 11px}
+  .bnck{font-size:10px;font-weight:600;letter-spacing:.03em;
+    text-transform:uppercase;color:var(--grey-600)}
+  .bncv{font-size:21px;font-weight:700;color:#0f1360;line-height:1.2;
+    margin-top:3px;font-variant-numeric:tabular-nums}
+  .bncv i{font-style:normal;font-size:11px;font-weight:600;
+    color:var(--grey-600);margin-left:2px}
+  .bncs{font-size:11px;color:var(--grey-600);margin-top:2px}
+  .bntog{margin:11px 0 0;appearance:none;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);
+    color:var(--blue);font:600 11.5px Mont,"Century Gothic","Avenir Next",sans-serif;
+    padding:6px 12px;border-radius:7px}
+  .bntog:hover{border-color:var(--blue);background:var(--blue-50)}
+  .bnwrap{margin-top:11px}
+  .bnwrap[hidden]{display:none}
+  /* Which system is which. Stated once, above the table, because the
+     two cannot be told apart from a phone number. */
+  .syssplit{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+  .sysr{flex:1 1 260px;min-width:0;border:1px solid var(--line);
+    border-left:3px solid var(--blue);border-radius:7px;
+    padding:8px 11px;font-size:12px;line-height:1.5;color:var(--grey-600)}
+  .sysr b{color:#0f1360;font-weight:700}
+  .hrlede{margin:0 0 9px;font-size:12.5px;color:var(--grey-600)}
+  .hrlede b{color:#0f1360}
+  .gpos{color:#0f1360}
+  .gneg{color:#0f1360}
+  .gpos::before{content:"\25B2";font-size:8px;margin-right:3px;
+    vertical-align:1px}
+  .gneg::before{content:"\25BC";font-size:8px;margin-right:3px;
+    vertical-align:1px}
+  /* 24-hour pickup strip. Bar height = volume, shade = pickup rate, so
+     a tall pale bar (lots of dials, badly picked up) is visibly the
+     problem hour. */
+  .hrstrip{border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+    margin:0 0 12px}
+  .hrttl{font-size:11px;font-weight:700;color:#0f1360;letter-spacing:.02em;
+    text-transform:uppercase;margin:0 0 8px}
+  .hrsub{font-weight:500;text-transform:none;letter-spacing:0;
+    color:#6a6f9c;margin-left:8px}
+  .hrrow{display:flex;align-items:flex-end;gap:3px;height:62px}
+  .hrc{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+    justify-content:flex-end;height:100%;cursor:default}
+  .hrb{width:100%;max-width:18px;background:#1E22AA;border-radius:3px 3px 0 0}
+  .hrx{font-size:9px;color:#6a6f9c;margin-top:3px;height:11px;
+    font-variant-numeric:tabular-nums}
+  #t16_filters,#t17_filters{gap:7px}
+  #t16_filters .fg,#t17_filters .fg{flex:0 1 auto;min-width:0}
+  #t16_filters select.pick,#t17_filters select.pick{min-width:96px}
+  #t16_filters .ms-btn,#t17_filters .ms-btn{min-width:84px}
+  #t16_filters .sg,#t17_filters .sg{padding:5px 8px}
+  .frow > .fg[style*="0 0 auto"]{max-width:100%}
+  .seg{flex-wrap:wrap}
+  /* a quiet "?" beside a label whose meaning needs one sentence */
+  .fl .hint{display:inline-grid;place-items:center;width:13px;height:13px;
+    border:1px solid var(--line-2);border-radius:50%;font-size:9px;
+    color:var(--muted);cursor:help;vertical-align:1px;margin-left:3px;
+    font-weight:500;letter-spacing:0}
+  .fl .hint:hover{border-color:var(--brand);color:var(--brand)}
+  /* the move picker holds five options, so it may wrap on its own */
+  /* a plain one-of-N dropdown, styled to match the .ms-btn beside it */
+  select.pick{appearance:none;-webkit-appearance:none;
+    font:500 12.5px Mont,"Century Gothic","Avenir Next",sans-serif;
+    color:var(--ink);background:var(--surface);
+    border:1px solid var(--line-2);border-radius:var(--r-sm);
+    padding:7px 26px 7px 10px;cursor:pointer;min-width:124px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%236b6f8a'/></svg>");
+    background-repeat:no-repeat;background-position:right 9px center}
+  select.pick:hover{border-color:var(--brand)}
+  select.pick:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+  .pnote a.kevery{color:var(--brand);cursor:pointer;text-decoration:underline;margin-left:2px}
+  #t5_head th.kx,#t6_head th.kx{cursor:pointer;background:var(--blue-700)}
+  #t5_head th.kx:hover,#t6_head th.kx:hover{background:#4a4fd6}
+  .kplus{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:4px;
+    border:1px solid rgba(255,255,255,.7);border-radius:4px;font-size:12px;line-height:1;font-weight:600}
+  /* Week labels are the longest thing this column holds; the generic
+     .dt .c0 width of 150px clipped them. Month labels leave slack. */
+  /* Sized for the longest week label - "W44 · 26 Oct – 1 Nov", the one
+     that straddles a month and so cannot drop a month name. The shorter
+     in-month form ("W45 · 2–8 Nov") then sits comfortably inside it. */
+  #t5_table .c0,#t6_table .c0{width:196px;min-width:196px;white-space:nowrap}
+  #t5_table .c0,#t6_table .c0{position:sticky;left:0;z-index:3}
+  #t5_table thead .c0,#t6_table thead .c0{z-index:6}
+  #t5_table tr.gs .c0,#t6_table tr.gs .c0{background:var(--brand-soft)}
+  #t5_table tr.mon .c0,#t6_table tr.mon .c0{background:var(--surface);box-shadow:inset -1px 0 0 var(--line),inset 0 -1px 0 var(--line)}
+  #t3_table b.cn{font-weight:600;color:var(--ink)}
+  /* A month opens to the DIDs behind it: the detail rows are indented
+     and set on the tinted ground so they read as belonging to the row
+     above rather than as more months. */
+  #t16_table tr.t16m,#t17_table tr.t17m{cursor:pointer}
+  #t16_table tr.t16m.on td,#t17_table tr.t17m.on td{background:var(--brand-soft)}
+  #t16_table tr.t16d td,#t17_table tr.t17d td{background:var(--surface-2);font-size:12px;
+    color:var(--muted);box-shadow:inset 0 -1px 0 var(--line)}
+  #t16_table tr.t16d td.c0,#t17_table tr.t17d td.c0{padding-left:34px;color:var(--ink-2);
+    background:var(--surface-2)}
+  #t16_table tr.t16d:hover td,#t17_table tr.t17d:hover td{background:var(--blue-100)}
+  #t16_table tr.t16d b,#t17_table tr.t17d b{color:var(--ink)}
+  #t16_table .c0,#t17_table .c0{width:auto;min-width:190px;white-space:nowrap;
+    position:sticky;left:0;z-index:3}
+  /* vs-peers rank. Red / amber / green, because the column exists to be
+     scanned rather than read: the eye finds the burnt numbers before the
+     words are parsed. The word stays inside the pill so the meaning does
+     not depend on colour alone - colour-blind readers and greyscale
+     printouts still get the rank. */
+  /* The funnel table changes denominator halfway across: the first three
+     columns are per DIAL, the last three per LEAD. A lead dialled six
+     times carries its verdict on all six rows, so the two halves can
+     never share a base. The divider is the warning - without it 33%
+     pickup and 40% qualified read as the same kind of number. */
+  #t19_table .split{border-left:2px solid var(--brand-soft)}
+  #t19_table thead .split{border-left:2px solid var(--brand)}
+  #t19_table .usub{display:block;font-size:9.5px;font-weight:700;
+    letter-spacing:.04em;text-transform:uppercase;
+    color:rgba(255,255,255,.82);margin-top:2px}
+  #t16_table .vp{display:inline-block;padding:2px 9px;border-radius:999px;
+    font-size:11px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+  #t16_table .vp-bad{background:#FDE4E4;color:#A11212}
+  #t16_table .vp-warn{background:#FDF0D6;color:#8A5A00}
+  #t16_table .vp-ok{background:var(--surface-2);color:var(--ink-2)}
+  #t16_table .vp-good{background:#DFF3E4;color:#116A2B}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) #t16_table .vp-bad{background:#4A1414;color:#FFB4B4}
+    :root:not([data-theme="light"]) #t16_table .vp-warn{background:#43300A;color:#F5CE7A}
+    :root:not([data-theme="light"]) #t16_table .vp-good{background:#11341C;color:#8FDCA4}
+  }
+  :root[data-theme="dark"] #t16_table .vp-bad{background:#4A1414;color:#FFB4B4}
+  :root[data-theme="dark"] #t16_table .vp-warn{background:#43300A;color:#F5CE7A}
+  :root[data-theme="dark"] #t16_table .vp-good{background:#11341C;color:#8FDCA4}
+  #t16_table thead .c0,#t17_table thead .c0{z-index:6}
+  #t16_table tr.gs .c0,#t17_table tr.gs .c0{background:var(--brand-soft)}
+  #t16_table .kcnt,#t17_table .kcnt{display:block;margin-left:0;
+    margin-top:1px;font-size:10px}
+  /* The column that carries the finding - late, or never dialled - is
+     set apart by weight and a divider, not by colour: the system is
+     explicit that performance is never shown by hue. */
+  /* Campaign names run to 45 characters and are the row label, so this
+     column is wide, wraps rather than truncating, and pins while the
+     outcome columns scroll. */
+  #t13_table .c0{width:auto;min-width:260px;white-space:normal;
+    line-height:1.3;font-size:12px;position:sticky;left:0;z-index:3}
+  #t13_table thead .c0{z-index:6}
+  #t13_table tr.gs .c0{background:var(--brand-soft)}
+  #t13_table .kcnt{display:block;margin-left:0;margin-top:1px;font-size:10px}
+
+  /* ── Highlight cards ──────────────────────────────────────────────
+     The headline figures above the first table. Each is a button: the
+     whole page opens its leads on click, and these are no exception.
+     Auto-fit rather than a fixed count, so five cards sit on one row on
+     a wide screen and reflow rather than shrinking past readability. */
+  /* One row, always: the set is read across in a glance and a card
+     wrapping to a second line breaks the comparison. The two tabs carry
+     different counts - eight outbound, six inbound - so the column count
+     comes from the grid itself rather than a fixed number. Below 1100px
+     they go to three and then two, where one row would make each card
+     narrower than its own number. */
+  /* A thin strip above the headline, lighter than a table's filter row:
+     fewer controls, no card around it, so it reads as a qualifier on the
+     cards rather than as a panel of its own. */
+  .hbar{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;
+    margin:0 0 10px;padding:8px 12px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--r);
+    position:relative;z-index:30}
+  .hbar:has(.ms-pop.open){z-index:95}
+  .hbar .fg{flex:0 1 auto;min-width:0}
+  .hbar .fl{font-size:9.5px}
+  .hbar .ms-btn{min-width:96px;padding:6px 9px;font-size:12px}
+  .hbar .hb-reset{margin-left:auto;align-self:center}
+  /* Action tab: a filter strip and a caption under each card block.
+     The cards themselves reuse .hcards/.hcard so Action, Outbound and
+     Inbound stay visibly the same control. */
+  .acbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;
+    margin:0 0 12px}
+  .hcards{display:grid;gap:10px;margin:0 0 12px;
+    grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  @media(max-width:1100px){.hcards{grid-auto-flow:row;
+    grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:680px){.hcards{grid-auto-flow:row;
+    grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .hcard{display:flex;flex-direction:column;gap:3px;text-align:left;
+    background:var(--surface);border:1px solid var(--line);
+    border-left:3px solid var(--blue);border-radius:var(--r);
+    padding:13px 13px 12px;cursor:pointer;font:inherit;color:inherit;
+    min-width:0;overflow:hidden;
+    transition:border-color .12s,box-shadow .12s}
+  .hcard:hover{border-color:var(--blue);
+    box-shadow:0 2px 10px rgba(30,34,170,.12)}
+  .hc-l{font-size:10px;font-weight:600;letter-spacing:.045em;
+    text-transform:uppercase;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hc-v{font-size:21px;font-weight:600;letter-spacing:-.02em;
+    color:var(--blue);line-height:1.15;font-variant-numeric:tabular-nums;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hc-s{font-size:10.5px;color:var(--faint);font-variant-numeric:tabular-nums;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hcard.nolink{cursor:default}
+  .hcard.nolink:hover{border-color:var(--line);box-shadow:none}
+  .hcard.nolink{border-left-color:var(--blue-700)}
+  /* The tab-wide date picker sits above the cards it governs, set apart
+     from a table's own filter strip by having no card around it. */
+  .ibbar{display:flex;align-items:center;gap:9px;margin:0 0 12px;
+    padding:10px 14px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--r)}
+  .ibbar .fl{flex:none}
+  .ib-note{font-size:11.5px;color:var(--faint)}
+  @media(max-width:680px){.ib-note{display:none}}
+  /* ── Action tab panels ──────────────────────────────────────────
+     Outbound and Inbound were two bare card rows under thin section
+     rules, each trailed by a four-line grey caption. The captions are
+     read once and then sit there; they now live behind the panel's own
+     "i". What is left is one framed block per direction, with the
+     scope - the only part of the note that changes as you filter -
+     kept visible as a chip row in the header. */
+  .apanel{background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r);box-shadow:var(--shadow-sm);
+    margin:0 0 20px;overflow:visible}
+  .apanel + .apanel{margin-top:22px}
+  /* One flex row: the title block on the left, the scope chips on the
+     right, both vertically centred. A grid with a spanning column let
+     the chips wrap into a stair-step; a single wrap-anywhere flex row
+     keeps them on one line until the panel is genuinely too narrow,
+     and then drops them whole. */
+  .ap-hd{display:flex;align-items:center;justify-content:space-between;
+    gap:10px 20px;flex-wrap:wrap;
+    padding:14px 18px;border-bottom:1px solid var(--blue);
+    background:var(--blue);
+    border-radius:var(--r) var(--r) 0 0}
+  .ap-ttl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    min-width:0}
+  .ap-t{font-size:12px;font-weight:600;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--surface);white-space:nowrap;
+    display:inline-flex;align-items:center}
+  .ap-t .info{margin:0 0 0 7px;transform:translateY(1px)}
+  .ap-sub{font-size:11.5px;color:rgba(255,255,255,.72);line-height:1.4}
+  /* The "i" sits on navy here, so it inverts: a light ring on the dark
+     bar rather than a grey ring on a white one. */
+  .ap-hd .info-btn{border-color:rgba(255,255,255,.45);
+    background:transparent;color:var(--surface)}
+  .ap-hd .info-btn:hover{border-color:var(--surface);
+    background:rgba(255,255,255,.16);color:var(--surface)}
+  .ap-hd .info-btn.on{border-color:var(--surface);
+    background:var(--surface);color:var(--blue)}
+  .ap-scope{display:none}
+  .ap-chip{font-size:10.5px;font-weight:500;letter-spacing:.01em;
+    padding:4px 10px;border-radius:999px;white-space:nowrap;
+    background:rgba(255,255,255,.12);color:rgba(255,255,255,.88);
+    border:1px solid rgba(255,255,255,.28)}
+  .ap-chip.plain{background:rgba(255,255,255,.12);
+    color:rgba(255,255,255,.88);border-color:rgba(255,255,255,.28)}
+  /* A verdict chip is solid white on the navy, so it reads first. */
+  .ap-chip.lead,.ap-chip.good{background:var(--surface);
+    color:var(--blue);border-color:transparent;font-weight:600}
+  /* A miss is still not red - it is the same white chip, outlined
+     rather than filled, so it reads as the exception without colour. */
+  .ap-chip.bad{background:transparent;color:var(--surface);
+    border-color:var(--surface);font-weight:600}
+  .ap-body{padding:16px 18px 18px}
+  /* Inside a panel the cards already have a frame around them, so they
+     drop their own bottom margin and gain a little air between them. */
+  .ap-body .hcards{gap:12px;margin:0}
+  .ap-body .acbar{margin:0 0 14px}
+  .ap-body .hcard{padding:15px 15px 14px;gap:4px}
+  .ap-body .hc-v{font-size:25px}
+  .ap-body .hc-s{font-size:10.5px;white-space:normal;line-height:1.4}
+  @media(max-width:860px){
+    .ap-scope{justify-content:flex-start}}
+  /* The note inside the "i" wants a little more structure than a
+     paragraph: a short lead line, then the caveats. */
+  .info-pop .ip-h{font-weight:600;color:var(--ink);display:block;
+    margin:0 0 6px}
+  .info-pop p{margin:0 0 9px}
+  .info-pop p:last-child{margin-bottom:0}
+
+  /* ── The date picker ────────────────────────────────────────────
+     One control, used by both Action panels and built once. A grain
+     segment (Daily / Weekly / Monthly / All / Custom) decides what a
+     step MEANS, and the stepper beside it walks the data one grain at
+     a time. It replaces the old Window segment, which could only
+     express six fixed spans relative to today and had no way to reach
+     a particular day. */
+  /* Period picker: the grain pills reuse .seg/.sg from the other
+     filter strips, so only the period dropdown needs styling here. It
+     sits flush against the pills as one control, which is what makes
+     "Weekly, week 50" read as a single answer rather than two filters. */
+  .pd-sel{display:inline-flex;align-items:center;gap:6px;margin-left:8px;
+    padding:0 9px;background:var(--surface);border:1px solid var(--line-2);
+    border-radius:10px;height:30px}
+  .pd-cal{width:14px;height:14px;color:var(--brand);flex:0 0 auto}
+  .pd-in{border:0;background:transparent;cursor:pointer;color:var(--ink-2);
+    font:500 12.5px Mont,"Century Gothic","Avenir Next",sans-serif;
+    padding:4px 2px;max-width:230px}
+  .pd-in:focus{outline:none}
+  .pd-sel:focus-within{border-color:var(--brand);
+    box-shadow:0 0 0 3px var(--brand-soft)}
+  .dpick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .dp-seg{display:inline-flex;padding:3px;gap:2px;background:var(--surface);
+    border:1px solid var(--line-2);border-radius:11px}
+  .dp-g{border:0;background:transparent;color:var(--muted);cursor:pointer;
+    font:500 12px Mont,"Century Gothic","Avenir Next",sans-serif;
+    padding:5px 12px;border-radius:8px;transition:.12s;white-space:nowrap}
+  .dp-g:hover{color:var(--ink-2)}
+  .dp-g.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+  /* The stepper: arrows either side of the span it is sitting on. */
+  .dp-nav{display:inline-flex;align-items:center;gap:2px;
+    background:var(--surface);border:1px solid var(--line-2);
+    border-radius:11px;padding:3px}
+  .dp-ar{border:0;background:transparent;color:var(--muted);cursor:pointer;
+    width:26px;height:26px;border-radius:8px;display:grid;
+    place-items:center;font:600 14px Mont,sans-serif;transition:.12s;
+    line-height:1}
+  .dp-ar:hover:not(:disabled){background:var(--brand-soft);
+    color:var(--brand)}
+  .dp-ar:disabled{opacity:.3;cursor:default}
+  .dp-lab{font:500 12.5px Mont,"Century Gothic","Avenir Next",sans-serif;
+    color:var(--ink);padding:0 10px;white-space:nowrap;
+    font-variant-numeric:tabular-nums;min-width:132px;text-align:center}
+  /* Custom mode swaps the stepper for two native date inputs - the
+     only mode where an arbitrary span is possible, so the only one
+     that needs them. */
+  .dp-cust{display:inline-flex;align-items:center;gap:7px}
+  .dp-in{font:500 12.5px Mont,"Century Gothic","Avenir Next",sans-serif;
+    color:var(--ink);background:var(--surface);
+    border:1px solid var(--line-2);border-radius:9px;padding:6px 9px}
+  .dp-in:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+  .dp-to{font-size:11.5px;color:var(--faint)}
+  /* On the navy panel header the picker inverts, like the chips did. */
+  .ap-hd .dp-seg,.ap-hd .dp-nav{background:rgba(255,255,255,.12);
+    border-color:rgba(255,255,255,.28)}
+  .ap-hd .dp-g,.ap-hd .dp-ar{color:rgba(255,255,255,.80)}
+  .ap-hd .dp-g:hover,.ap-hd .dp-ar:hover:not(:disabled){
+    background:rgba(255,255,255,.18);color:var(--surface)}
+  .ap-hd .dp-g.on{background:var(--surface);color:var(--blue)}
+  .ap-hd .dp-lab{color:var(--surface)}
+  .ap-hd .dp-in{background:rgba(255,255,255,.12);color:var(--surface);
+    border-color:rgba(255,255,255,.28)}
+  .ap-hd .dp-to{color:rgba(255,255,255,.72)}
+  @media(max-width:860px){.dp-lab{min-width:0}}
+
+  .hc-empty{padding:18px;color:var(--muted);font-size:13px;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r)}
+
+  /* The funnel: five outcomes as one length. Shares the card surface so
+     it reads as part of the same headline block, not a sixth card. */
+  .funnel{background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r);padding:14px 16px 15px;margin:0 0 4px}
+  .funnel:empty{display:none}
+  .fn-h{font-size:11.5px;font-weight:600;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .fn-bar{display:flex;height:22px;border-radius:6px;overflow:hidden;
+    background:var(--blue-50)}
+  .fn-bar i{display:block;min-width:2px}
+  /* One hue, five steps. The system's rule is that performance is never
+     shown by hue, so the segments are shades of the brand rather than a
+     green-to-red ramp that would score the outcomes. */
+  /* Prefixed: a bare .fl collided with the filter-label class and
+     painted every "VIEW AM DATE BY" strip blue. */
+  .sg-q{background:var(--blue)}
+  .sg-f{background:var(--blue-700)}
+  .sg-l{background:#6b6fd8}
+  .sg-j{background:#9ba0e6}
+  .sg-d{background:#c3c6f1}
+  .fn-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;
+    font-size:11.5px;color:var(--muted)}
+  .fn-key span{display:inline-flex;align-items:center;gap:6px}
+  .fn-key i{width:9px;height:9px;border-radius:2px;flex:none}
+  .fn-key b{color:var(--ink);font-weight:600;
+    font-variant-numeric:tabular-nums}
+
+
+  /* ── Speed of First Callback ──────────────────────────────────────
+     Eight wait buckets share the frame, so a share and its count cannot
+     sit side by side on one line - four-digit counts like (1,735) ran
+     past the column and truncated to "(1…". The count drops beneath its
+     percentage instead: same information, no width pressure, and a
+     column of shares that reads straight down. */
+  /* "Median = 12.1 hours" is a sentence, not a figure, so it is allowed
+     to wrap onto a second line. Without this it inherits the table's
+     nowrap + ellipsis and clips to "Median = 12.1 hou". The value and
+     its unit carry a non-breaking space, so a wrap can only fall after
+     the "=" - never between the number and "hours". */
+  #t11_table .kcnt{display:block;margin-left:0;margin-top:1px;
+    font-size:11.5px;line-height:1.25;white-space:normal;
+    overflow-wrap:normal;word-break:keep-all}
+  #t11_table tr.gs .kcnt{color:var(--ink-2)}
+  /* The running total. Same role as #t9_table .cum, but a size larger:
+     this table carries five or six columns against the touchpoint
+     table's eight-plus, so the cells are wider and 9.5px read as
+     needlessly small here. Without any rule it inherited the full cell
+     size and truncated mid-word ("67 · 35.64% by h…"). Wrapping is
+     allowed rather than clipped - a short second line beats an ellipsis
+     that hides the number. */
+  #t11_table .cum{display:block;font-size:11px;color:var(--muted);
+    opacity:.85;margin-top:3px;line-height:1.3;
+    font-variant-numeric:tabular-nums;white-space:normal;
+    overflow-wrap:normal;word-break:keep-all;hyphens:none}
+  #t11_table tr.gs .cum{color:var(--ink-2)}
+  /* Outreach. The month toggle and the Booked link are the only two
+     things on the page you can click into, so both look like controls
+     rather than text. City rows sit indented and a shade quieter - they
+     are detail under the month, not peers of it. */
+  #t18_table .otog{display:inline-block;width:15px;text-align:center;
+    text-decoration:none;color:var(--blue);font-weight:700;
+    border:1px solid var(--line);border-radius:4px;margin-right:6px;
+    line-height:1.35}
+  #t18_table .otog:hover{border-color:var(--blue);background:var(--blue-50)}
+  #t18_table tr.ocity td{background:var(--surface-2)}
+  #t18_table tr.ocity .c0{padding-left:34px;color:var(--grey-600);
+    font-size:12.5px}
+  #t18_table tr.ocity .cn{font-weight:600}
+  #t18_table .kcnt{display:block;margin-left:0;margin-top:1px;
+    font-size:11px;line-height:1.25}
+  #t18_table .olink{color:var(--blue);text-decoration:none;
+    border-bottom:1px dashed var(--blue)}
+  #t18_table .olink:hover{border-bottom-style:solid}
+
+/* ── Callback funnel ladder, ported from inbound-dashboard-v2 ──────────
+   The ladder's three outcomes are a judgement (reached / still trying /
+   abandoned), which the page's blue-grey scale cannot carry - every bar
+   would read the same weight. The ladder now ranks them by DEPTH of the
+   house blue instead, so it needs no colour from outside the palette. */
+/* The ladder is divs, not a table, so nothing gives it the inset that
+   td padding gives every other table on the page - the row label and the
+   "out of" figure sat hard against the card's edges. 16px matches .phdr,
+   so the ladder lines up with the card's own title above it. The rule
+   lines still run the full width, as a table's row borders do. */
+.lad{padding:11px 16px;border-bottom:1px solid var(--line)}
+.lad:last-child{border-bottom:0}
+/* myHQ blue, same as the Answer Rate heatmap: severity is DEPTH, not
+   hue. Reached is the lightest fill, the hold segment sits mid-scale,
+   and "never attempted again" takes the deepest blue on the page - the
+   one row-level number here worth acting on.
+
+   The three outcomes are not peers. "Called again" is 51-82% of every
+   row and is work in progress, not an outcome, so it must not be the
+   loudest thing on screen; "never attempted again" is 0.5-3.4% and is
+   the failure. Depth carries that ranking where a red/amber/green
+   scheme both broke the palette and pointed the eye at the wrong
+   segment. */
+.lad-ok{--seg:#C3CBF2;--seg-fg:var(--blue-900)}
+.lad-mid{--seg:#EEF0FB;--seg-fg:#4a5280}
+.lad-bad{--seg:var(--blue);--seg-fg:#fff}
+/* Both light fills sit close to the empty track, so each needs an edge
+   to read as a filled part of the bar at all. */
+.lad-s.lad-ok{box-shadow:inset 0 0 0 1px rgba(30,34,170,.16)}
+.lad-s.lad-mid{box-shadow:inset 0 0 0 1px rgba(30,34,170,.12)}
+.lad-main{display:flex;align-items:center;gap:12px}
+.lad-name{font-size:12.5px;font-weight:700;color:var(--ink);
+  min-width:66px;flex-shrink:0}
+.lad-lane{flex:1;min-width:0}
+.lad-track{display:flex;height:28px;border-radius:6px;overflow:hidden;
+  background:var(--surface-2);transition:width .25s;max-width:100%}
+/* The lane must be allowed to be narrower than its contents, or the flex
+   row grows and the whole ladder spills out of the card. */
+.lad-main{min-width:0}
+/* flex-basis carries the width and min-width:0 lets it hold: with plain
+   `width` the label's min-content size floors each segment, so three
+   segments could not shrink to fit and pushed out past the track's
+   rounded corners. */
+.lad-s{display:flex;align-items:center;justify-content:center;
+  overflow:hidden;font-size:11.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;transition:flex-basis .25s;
+  flex-grow:0;flex-shrink:1;min-width:0;white-space:nowrap;
+  background:var(--seg);color:var(--seg-fg)}
+.lad-s.hit{cursor:pointer}
+.lad-s.hit:hover{filter:brightness(1.08)}
+.lad-side{font-size:11.5px;color:var(--muted);white-space:nowrap;
+  flex-shrink:0;text-align:right;min-width:74px}
+.lad-side b{color:var(--ink);font-weight:700;font-size:14px}
+.lad-sub{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;
+  color:var(--muted);margin:6px 0 0 78px;line-height:1.5}
+/* Bottom row would otherwise sit flush against the card's lower edge. */
+.lad:last-child{padding-bottom:14px}
+.lad-sub span{display:inline-flex;align-items:center;gap:5px}
+.lad-sub b{color:var(--ink);font-weight:700;
+  font-variant-numeric:tabular-nums}
+.lad-sub .sw{width:8px;height:8px;border-radius:2px;display:block;
+  flex-shrink:0}
+.lad-sub .sw.c{background:#C3CBF2;box-shadow:inset 0 0 0 1px rgba(30,34,170,.16)}
+.lad-sub .sw.a{background:#EEF0FB;box-shadow:inset 0 0 0 1px rgba(30,34,170,.18)}
+.lad-sub .sw.d{background:var(--blue)}
+.lad-sub .drop{color:var(--blue);font-weight:600}
+.lad-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;
+  color:var(--muted);margin:0;padding:10px 16px 4px}
+.lad-key i{width:9px;height:9px;border-radius:2px;display:inline-block;
+  margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+  <div class="idrow">
+    <div class="brand">
+      <div class="brand-mark">myHQ</div>
+      <div class="brand-name">Lead Qualification Dashboard</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="meta" id="meta"></div>
+  </div>
+</div></div>
+
+<!-- Jump to any table on the active tab. Lives in the page margin, so
+     it costs the tables no width; it is built from the DOM at runtime,
+     which keeps it correct when tables are added or reordered. -->
+<nav class="rail" id="rail" aria-label="Jump to table"></nav>
+
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="outbound" role="tab">Outbound</button>
+    <button class="tab" data-tab="inbound" role="tab">Inbound</button>
+    <button class="tab" data-tab="outreach" role="tab">Outreach</button>
+    <button class="tab" data-tab="metrics" role="tab">Other Metrics</button>
+    <button class="tab" data-tab="action" role="tab">Action</button>
+  </div>
+
+  <!-- Outbound: everything keyed on the leads we worked. -->
+  <div class="tabpanel on" id="tab-outbound">
+    <!-- The headline, above the table that explains it. Built from the
+         same rows and the same filters as Qualification Rate. -->
+    <!-- The headline's own filters. Deliberately NOT the Qualification
+         Rate table's: the cards and funnel answer "how is the book
+         doing", which is a different question from whatever that table
+         is currently narrowed to. Defaults to the two sales products in
+         the month now running. -->
+    <div class="hbar" id="hbar"></div>
+    <div class="hcards" id="cards"></div>
+    <div class="funnel" id="funnel"></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Qualification Rate</span><span class="info"><button class="info-btn" type="button" data-info="note" aria-label="About this table">i</button><span class="info-pop" id="note"></span></span>
+        <span class="pnote" id="pnote"></span>
+      </div>
+      <div class="frow" id="t1_filters"></div>
+      <div class="tscroll tall"><table class="dt" id="dt">
+        <thead>
+          <tr class="head" id="headrow"></tr>
+        </thead>
+        <tbody id="body"></tbody>
+      </table></div>
+    </div>
+
+
+    <div class="sect-h sub"><span class="tag bad">Not_Qualified</span> why we lost them <span class="info"><button class="info-btn" type="button" data-info="t5_about" aria-label="About this table">i</button><span class="info-pop" id="t5_about"></span></span><span class="n" id="t5_caption">drilling into the Not_Qualified row above</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Not Qualified Analysis</span>
+        <span class="pnote" id="t5_note"></span>
+      </div>
+      <div class="frow" id="t5_filters"></div>
+      <div class="tscroll"><table class="dt flat stage reason" id="t5_table">
+        <colgroup></colgroup>
+        <thead><tr class="head" id="t5_head"></tr></thead>
+        <tbody id="t5_body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="sect-h sub"><span class="tag mute">Junk</span> what it actually was <span class="info"><button class="info-btn" type="button" data-info="t6_about" aria-label="About this table">i</button><span class="info-pop" id="t6_about"></span></span><span class="n" id="t6_caption">drilling into the Junk row above</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Junk Analysis</span>
+        <span class="pnote" id="t6_note"></span>
+      </div>
+      <div class="frow" id="t6_filters"></div>
+      <div class="tscroll"><table class="dt flat stage reason" id="t6_table">
+        <colgroup></colgroup>
+        <thead><tr class="head" id="t6_head"></tr></thead>
+        <tbody id="t6_body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Touchpoint Journey</span>
+        <span class="info"><button class="info-btn" type="button" data-info="t9_about" aria-label="About this table">i</button><span class="info-pop" id="t9_about"></span></span>
+        <span class="pnote" id="t9_note"></span>
+      </div>
+      <div class="frow" id="t9_filters"></div>
+      <div class="tscroll"><table class="dt flat" id="t9_table">
+        <colgroup>
+          <col style="width:16%"><col style="width:12%">
+          <col style="width:18%"><col style="width:18%">
+          <col style="width:18%"><col style="width:18%">
+        </colgroup>
+        <thead><tr id="t9_head"></tr></thead>
+        <tbody id="t9_body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="sect-h">Campaign Performance <span class="info"><button class="info-btn" type="button" data-info="t13_about" aria-label="About this table">i</button><span class="info-pop" id="t13_about"></span></span><span class="n">which campaigns bring leads that qualify</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Campaign Performance</span>
+        <span class="pnote" id="t13_note"></span>
+      </div>
+      <div class="frow" id="t13_filters"></div>
+      <div class="tscroll"><table class="dt flat" id="t13_table">
+        <!-- Eight columns, eight cols. The list held seven, so the last
+             one - No value - was laid out at zero width and pushed off
+             the table: its figures rendered but could not be seen. -->
+        <colgroup>
+          <col style="width:26%"><col style="width:8%">
+          <col style="width:11%"><col style="width:11%"><col style="width:11%">
+          <col style="width:11%"><col style="width:11%"><col style="width:11%">
+        </colgroup>
+        <thead><tr id="t13_head"></tr></thead>
+        <tbody id="t13_body"></tbody>
+      </table></div>
+    </div>
+
+  </div>
+
+  <!-- Inbound: leads that came to us, from the call records. -->
+  <div class="tabpanel" id="tab-inbound">
+    <!-- The inbound headline: how well we pick up, and how fast we ring
+         back. Not a lead funnel - that is the Outbound tab's question. -->
+    <!-- One AM Date for the whole tab: the cards and every table below
+         read the same month, so the page is one report rather than
+         several with different scopes. -->
+    <div class="ibbar" id="ib_filters"></div>
+    <div class="hcards" id="icards"></div>
+    <div class="sect-h">Missed Call Breakdown <span class="info"><button class="info-btn" type="button" data-info="t10_about" aria-label="About this table">i</button><span class="info-pop" id="t10_about"></span></span><span class="n">every inbound call, answered and missed</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Missed Call Breakdown</span>
+        <span class="pnote" id="t10_note"></span>
+      </div>
+      <div class="frow" id="t10_filters"></div>
+      <div class="tscroll"><table class="dt flat" id="t10_table">
+        <colgroup>
+          <col style="width:22%">
+          <col style="width:12%"><col style="width:16.5%">
+          <col style="width:16.5%"><col style="width:16.5%"><col style="width:16.5%">
+        </colgroup>
+        <thead><tr id="t10_head"></tr></thead>
+        <tbody id="t10_body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="sect-h">Answer Rate by Hour <span class="info"><button class="info-btn" type="button" data-info="hm_about" aria-label="About this table">i</button><span class="info-pop" id="hm_about"></span></span><span class="n">where in the day we stop picking up</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Answer Rate by Hour</span>
+        <span class="pnote" id="hm_note"></span>
+      </div>
+      <div class="frow" id="hm_filters"></div>
+      <div class="tscroll" id="hm_table"></div>
+    </div>
+
+    <div class="sect-h">Hourly Breakdown <span class="info"><button class="info-btn" type="button" data-info="hb_about" aria-label="About this table">i</button><span class="info-pop" id="hb_about"></span></span><span class="n">every inbound call by hour of day</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Hourly Breakdown</span>
+        <span class="pnote" id="hb_note"></span>
+      </div>
+      <div class="frow" id="hb_filters"></div>
+      <div class="tscroll" id="hb_table"></div>
+    </div>
+
+    <div class="sect-h">Callback Funnel <span class="info"><button class="info-btn" type="button" data-info="fn_about" aria-label="About this table">i</button><span class="info-pop" id="fn_about"></span></span><span class="n">every missed caller, by the attempt they were on</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Callback Funnel</span>
+        <span class="pnote" id="fn_note"></span>
+      </div>
+      <div class="frow" id="fn_filters"></div>
+      <div class="tscroll" id="fn_table"></div>
+    </div>
+
+    <div class="sect-h">Speed of First Callback <span class="info"><button class="info-btn" type="button" data-info="t11_about" aria-label="About this table">i</button><span class="info-pop" id="t11_about"></span></span><span class="n">how long a missed caller waits to hear back</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Speed of First Callback</span>
+        <span class="pnote" id="t11_note"></span>
+      </div>
+      <div class="frow" id="t11_filters"></div>
+      <div class="tscroll"><table class="dt flat" id="t11_table">
+        <colgroup>
+          <col style="width:13%">
+          <col style="width:8%"><col style="width:9%">
+          <col style="width:8.75%"><col style="width:8.75%">
+          <col style="width:8.75%"><col style="width:8.75%">
+          <col style="width:8.75%"><col style="width:8.75%">
+          <col style="width:8.75%"><col style="width:8.75%">
+        </colgroup>
+        <thead><tr id="t11_head"></tr></thead>
+        <tbody id="t11_body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="sect-h">Inbound Disposition <span class="info"><button class="info-btn" type="button" data-info="t12_about" aria-label="About this table">i</button><span class="info-pop" id="t12_about"></span></span><span class="n">answered calls by product and call disposition</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Inbound Disposition</span>
+        <span class="pnote" id="t12_note"></span>
+      </div>
+      <div class="frow" id="t12_filters"></div>
+      <div class="tscroll"><table class="dt flat" id="t12_table">
+        <thead><tr id="t12_head"></tr></thead>
+        <tbody id="t12_body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="sect-h">New Leads via Inbound <span class="info"><button class="info-btn" type="button" data-info="t3_about" aria-label="About this table">i</button><span class="info-pop" id="t3_about"></span></span><span class="n">unique leads created from inbound calls</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">New Leads via Inbound</span>
+        <span class="pnote" id="t3_note"></span>
+      </div>
+      <div class="frow" id="t3_filters"></div>
+      <div class="tscroll"><table class="dt" id="t3_table">
+        <thead><tr class="head" id="t3_head"></tr></thead>
+        <tbody id="t3_body"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- Outreach: nothing here yet. The tab exists so the shape of the
+       page is settled before the work lands. -->
+  <div class="tabpanel" id="tab-outreach">
+    <div class="sect-h">Outreach Leads <span class="info"><button class="info-btn" type="button" data-info="t18_about" aria-label="About this table">i</button><span class="info-pop" id="t18_about"></span></span><span class="n">resurrected leads the team called again and qualified</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Outreach Leads</span>
+        <span class="pnote" id="t18_note"></span>
+      </div>
+      <div class="tscroll"><table class="dt flat" id="t18_table">
+        <colgroup>
+          <col style="width:22%">
+          <col style="width:13%"><col style="width:13%">
+          <col style="width:13%"><col style="width:13%">
+          <col style="width:13%"><col style="width:13%">
+        </colgroup>
+        <thead><tr id="t18_head"></tr></thead>
+        <tbody id="t18_body"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- Other metrics: things that read the call records rather than the
+       leads, and do not belong to either direction on its own. -->
+  <div class="tabpanel" id="tab-metrics">
+    <div class="sect-h">Origa Call Funnel <span class="info"><button class="info-btn" type="button" data-info="t19_about" aria-label="About this table">i</button><span class="info-pop" id="t19_about"></span></span><span class="n">dial to verdict, in one line per month</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Origa Call Funnel</span>
+        <span class="pnote" id="t19_note"></span>
+      </div>
+      <div class="frow" id="t19_filters"></div>
+      <div class="tscroll"><table class="dt flat" id="t19_table">
+        <colgroup>
+          <col style="width:16%"><col style="width:12%"><col style="width:14%"><col style="width:16%">
+          <col style="width:14%"><col style="width:14%"><col style="width:14%">
+        </colgroup>
+        <thead><tr id="t19_head"></tr></thead>
+        <tbody id="t19_body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="sect-h">DID Spam Rate <span class="info"><button class="info-btn" type="button" data-info="t16_about" aria-label="About this table">i</button><span class="info-pop" id="t16_about"></span></span><span class="n">which numbers are still being picked up</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">DID Spam Rate</span>
+        <span class="pnote" id="t16_note"></span>
+      </div>
+      <div class="frow" id="t16_filters"></div>
+      <div id="t16_bench"></div>
+      <div class="tscroll tall"><table class="dt flat" id="t16_table">
+        <thead><tr id="t16_head"></tr></thead>
+        <tbody id="t16_body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="sect-h">Agent Productivity <span class="info"><button class="info-btn" type="button" data-info="t17_about" aria-label="About this table">i</button><span class="info-pop" id="t17_about"></span></span><span class="n">calls handled, time on the phone, by agent</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Agent Productivity</span>
+        <span class="pnote" id="t17_note"></span>
+      </div>
+      <div class="frow" id="t17_filters"></div>
+      <div class="tscroll"><table class="dt flat" id="t17_table">
+        <thead><tr id="t17_head"></tr></thead>
+        <tbody id="t17_body"></tbody>
+      </table></div>
+    </div>
+  </div>
+  <!-- ══ ACTION ══════════════════════════════════════════════════════
+       The worklist tab: what is breaching, and who. Outbound first -
+       the SLA on how fast a new lead gets called - then Inbound, which
+       is the callback worklist carried over from Inbound Flow v2.
+       Every card opens the leads (or numbers) behind it; a count you
+       cannot action is just a number. -->
+  <div class="tabpanel" id="tab-action">
+    <section class="apanel">
+      <div class="ap-hd">
+        <div class="ap-ttl">
+          <span class="ap-t">Outbound<span class="info"><button
+            class="info-btn" type="button" data-info="ac_about"
+            aria-label="How this is measured">i</button><span
+            class="info-pop" id="ac_about"></span></span></span>
+          <span class="ap-sub">Lead response SLA &middot; click any card for the leads behind it</span>
+        </div>
+        <div class="dpick" id="ac_dp"></div>
+      </div>
+      <div class="ap-body">
+        <div class="acbar" id="ac_filters"></div>
+        <div class="hcards" id="ocards"></div>
+      </div>
+    </section>
+
+    <section class="apanel">
+      <div class="ap-hd">
+        <div class="ap-ttl">
+          <span class="ap-t">Inbound<span class="info"><button
+            class="info-btn" type="button" data-info="ai_about"
+            aria-label="How this is measured">i</button><span
+            class="info-pop" id="ai_about"></span></span></span>
+          <span class="ap-sub">Callback worklist &middot; click any card for the numbers behind it</span>
+        </div>
+        <div class="dpick" id="ai_dp"></div>
+      </div>
+      <div class="ap-body">
+        <div class="hcards" id="acards"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Drill-down: the leads behind a figure. A side sheet rather than a modal,
+     so the table stays visible and you can see what you clicked. -->
+<div class="drill-wrap" id="drillWrap"></div>
+<aside class="drill" id="drill" aria-label="Leads behind this figure">
+  <div class="drill-hd">
+    <div>
+      <div class="drill-title" id="dTitle"></div>
+      <div class="drill-sub" id="dSub"></div>
+    </div>
+    <button class="btn" id="dCopy">Copy lead IDs</button>
+    <button class="btn icon" id="dClose" aria-label="Close">&times;</button>
+  </div>
+  <div class="drill-find">
+    <input id="dFind" type="search" autocomplete="off" spellcheck="false"
+      placeholder="Filter these leads — lead ID, company, POC, product, status">
+    <span class="drill-count" id="dCount"></span>
+  </div>
+  <div class="drill-body">
+    <table class="drill-tbl">
+      <thead><tr id="dHead">
+        <th>Lead ID</th><th>Company</th>
+        <th id="dPocHead">POC</th><th>Product</th><th>Status</th><th>Month</th>
+      </tr></thead>
+      <tbody id="dBody"></tbody>
+    </table>
+  </div>
+</aside>
+
+<script id="data" type="application/json">__DATA__</script>
+<script src="kra.js"></script>
+</body></html>
