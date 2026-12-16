@@ -6415,7 +6415,12 @@ const FN = D.cb.funnel || [], FN_LAD = D.cb.lad || 5;
 // the page, which is not a performance fact - nobody is on. They are
 // kept in full on their own row below, where they read as the staffing
 // question they are.
-const HR_FROM = 9, HR_TO = 18;
+// 9 AM to 7 PM, matching WORK_FROM/WORK_TO in build_kra.py. HR_TO is
+// INCLUSIVE here (isOffice tests h <= HR_TO) where the Python pair is
+// half-open, so 19 in both places means the same last hour: 7 PM.
+// This used to be 18, which dropped the 7 PM hour out of the graded
+// grid while build_kra.py was still counting it as working time.
+const HR_FROM = 9, HR_TO = 19;
 const isOffice = h => h >= HR_FROM && h <= HR_TO;
 const hr1 = h => {
   const ap = h < 12 ? 'AM' : 'PM', t = h % 12 || 12;
@@ -6536,14 +6541,18 @@ function renderHM() {
       '"><span class="hmt hm' + s + (extra ? ' ' + extra : '') + '">' +
       Math.round(pc) + '<small>%</small></span></td>';
   };
-  // After-6 PM cell: the call count, with how many got answered beneath.
+  // After-hours cell: the call count alone. It used to print "N missed"
+  // underneath, but outside working hours nobody is on, so the miss count
+  // is always the call count - two lines saying one thing. The tooltip
+  // still carries the answered/missed split for the rare hour that has
+  // one.
   const lateCell = c => {
     if (!c || !c[0]) return '<td class="hmc hmlate"><span class="hmt hmx">–</span></td>';
     const miss = c[0] - c[1];
     return '<td class="hmc hmlate" title="' + num(c[0]) + ' calls after ' +
       hr1(HR_TO) + ', ' + num(c[1]) + ' answered, ' + num(miss) + ' missed">' +
       '<span class="hmt hmoff">' + num(c[0]) + '<small> calls</small>' +
-      '<em>' + num(miss) + ' missed</em></span></td>';
+      '</span></td>';
   };
   // Weakest hour across the selection (min 20 calls), ringed in the grid.
   let worst = null;
