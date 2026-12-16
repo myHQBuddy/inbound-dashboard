@@ -1454,26 +1454,6 @@
       </table></div>
     </div>
 
-    <div class="sect-h">Campaign Performance <span class="info"><button class="info-btn" type="button" data-info="t13_about" aria-label="About this table">i</button><span class="info-pop" id="t13_about"></span></span><span class="n">which campaigns bring leads that qualify</span></div>
-    <div class="pcard">
-      <div class="phdr">
-        <span class="lbl">Campaign Performance</span>
-        <span class="pnote" id="t13_note"></span>
-      </div>
-      <div class="frow" id="t13_filters"></div>
-      <div class="tscroll"><table class="dt flat" id="t13_table">
-        <!-- Eight columns, eight cols. The list held seven, so the last
-             one - No value - was laid out at zero width and pushed off
-             the table: its figures rendered but could not be seen. -->
-        <colgroup>
-          <col style="width:26%"><col style="width:8%">
-          <col style="width:11%"><col style="width:11%"><col style="width:11%">
-          <col style="width:11%"><col style="width:11%"><col style="width:11%">
-        </colgroup>
-        <thead><tr id="t13_head"></tr></thead>
-        <tbody id="t13_body"></tbody>
-      </table></div>
-    </div>
 
     <!-- When the Lead Qualification campaign's dials actually connect.
          The Inbound tab asks the same question of calls coming in; this
@@ -1618,9 +1598,33 @@
     </div>
   </div>
 
-  <!-- Other metrics: things that read the call records rather than the
-       leads, and do not belong to either direction on its own. -->
+  <!-- Other metrics: the tables that do not belong to one direction on
+       its own. Mostly these read the call records rather than the
+       leads; Campaign Performance is the exception - it is lead-side,
+       but a campaign spans both directions, so it reads here rather
+       than under Outbound. -->
   <div class="tabpanel" id="tab-metrics">
+    <div class="sect-h">Campaign Performance <span class="info"><button class="info-btn" type="button" data-info="t13_about" aria-label="About this table">i</button><span class="info-pop" id="t13_about"></span></span><span class="n">which campaigns bring leads that qualify</span></div>
+    <div class="pcard">
+      <div class="phdr">
+        <span class="lbl">Campaign Performance</span>
+        <span class="pnote" id="t13_note"></span>
+      </div>
+      <div class="frow" id="t13_filters"></div>
+      <div class="tscroll"><table class="dt flat" id="t13_table">
+        <!-- Eight columns, eight cols. The list held seven, so the last
+             one - No value - was laid out at zero width and pushed off
+             the table: its figures rendered but could not be seen. -->
+        <colgroup>
+          <col style="width:26%"><col style="width:8%">
+          <col style="width:11%"><col style="width:11%"><col style="width:11%">
+          <col style="width:11%"><col style="width:11%"><col style="width:11%">
+        </colgroup>
+        <thead><tr id="t13_head"></tr></thead>
+        <tbody id="t13_body"></tbody>
+      </table></div>
+    </div>
+
     <div class="sect-h">Origa Call Funnel <span class="info"><button class="info-btn" type="button" data-info="t19_about" aria-label="About this table">i</button><span class="info-pop" id="t19_about"></span></span><span class="n">dial to verdict, in one line per month</span></div>
     <div class="pcard">
       <div class="phdr">

@@ -503,7 +503,14 @@ const RNG = Object.create(null);
 // supporting. Every KRA-tab table is one report read at one grain and
 // filters through a single chokepoint, so they all share one range -
 // splitting them would let a table and its own drill-down disagree.
-const RNG_OWN = new Set(['ib', 't10', 't11', 't12', 'hm', 'hb', 'fn']);
+// 'ob' is the Outbound Hourly panel and 't16' the DID Spam Rate: both
+// read a real day calendar of their own, so both own their range. An id
+// left out of this set silently falls back to the SHARED range, which
+// reads as "one table's date box moves every table" - the bug this set
+// exists to prevent, so a table gaining a range control must be added
+// here at the same time.
+const RNG_OWN = new Set(['ib', 't10', 't11', 't12', 'hm', 'hb', 'fn',
+                         'ob', 't16']);
 const rngShared = id => !RNG_OWN.has(id);
 const rngOf = id => RNG[id] || (RNG[id] = { from: null, to: null });
 // The shared range, which every KRA-tab reader tests directly.
@@ -4542,6 +4549,26 @@ document.getElementById('t16_filters').innerHTML =
     '<button class="sg" data-m="500">500 +</button>' +
   '</div></div>');
 
+// The DID rows carry a month INDEX and a day-of-month rather than a
+// date, so a day range has to rebuild the date before it can test it.
+// The table carried a Custom range box from the day it was built - it
+// came free with the shared filter strip - but nothing ever read it, so
+// picking dates there changed nothing on screen.
+//
+// Rows with no day (dom 0) cannot be placed inside a range. They are
+// kept when no range is set and dropped when one is, which is the only
+// honest answer: counting them would put calls of unknown date inside a
+// window the reader named.
+const ddDate = r => {
+  const ym = DIM.month[r[DDC.MON]], dom = r[DDC.DOM];
+  return (ym && dom) ? ym + '-' + String(dom).padStart(2, '0') : null;
+};
+const ddKeep = r => {
+  if (!rngOn('t16')) return true;
+  const d = ddDate(r);
+  return d ? rngKeep('t16', d) : false;
+};
+
 const ddVol = a => t16st.dir === 'in' ? a[2] : a[0];
 const ddAns = a => t16st.dir === 'in' ? a[3] : a[1];
 
@@ -4553,6 +4580,7 @@ function renderDD() {
   const byDid = new Map();
   for (const r of DD.rows) {
     if (monSel && !monSel.has(r[DDC.MON])) continue;
+    if (!ddKeep(r)) continue;
     if (campSel && !campSel.has(r[DDC.CAMP])) continue;
     let b = byDid.get(r[DDC.DID]);
     if (!b) { b = [0, 0, 0, 0, new Set()]; byDid.set(r[DDC.DID], b); }
@@ -4566,13 +4594,17 @@ function renderDD() {
   const hrAll = new Array(24).fill(null).map(() => [0, 0, 0, 0]);
   for (const r of (DD.hours || [])) {
     if (monSel && !monSel.has(r[1])) continue;
+    // Same range as the rows above, so the hour columns narrow with the
+    // row beside them instead of staying month-wide.
+    if (!ddKeep(r)) continue;
     let m = byDidHr.get(r[0]);
     if (!m) { m = new Map(); byDidHr.set(r[0], m); }
-    let b = m.get(r[2]);
-    if (!b) { b = [0, 0, 0, 0]; m.set(r[2], b); }
+    // Columns shifted by one when the day was added: hour is at 3.
+    let b = m.get(r[3]);
+    if (!b) { b = [0, 0, 0, 0]; m.set(r[3], b); }
     for (let k = 0; k < 4; k++) {
-      b[k] += r[3 + k];
-      hrAll[r[2]][k] += r[3 + k];
+      b[k] += r[4 + k];
+      hrAll[r[3]][k] += r[4 + k];
     }
   }
 
@@ -4582,9 +4614,11 @@ function renderDD() {
   const byDidFirst = new Map();
   for (const r of (DD.first || [])) {
     if (monSel && !monSel.has(r[1])) continue;
+    if (!ddKeep(r)) continue;
     let a = byDidFirst.get(r[0]);
     if (!a) { a = []; byDidFirst.set(r[0], a); }
-    a.push([r[2], r[3]]);
+    // Shifted by one for the same reason: median and n are at 3 and 4.
+    a.push([r[3], r[4]]);
   }
   const firstOf = di => {
     const a = byDidFirst.get(di);

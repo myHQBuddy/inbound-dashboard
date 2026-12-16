@@ -733,7 +733,7 @@ try:
                 a = did_agg[(did, m, dom, dcamp)]
                 hr = (r.get('hour_of_day') or '').strip()
                 hr = int(hr) if hr.isdigit() and 0 <= int(hr) <= 23 else None
-                h = hour_agg[(did, m, hr)] if hr is not None else None
+                h = hour_agg[(did, m, dom, hr)] if hr is not None else None
                 if inbound:
                     a[2] += 1
                     if h:
@@ -811,7 +811,9 @@ try:
 except FileNotFoundError:
     pass
 
-# (did, month) -> list of latencies in seconds, for a median per cell.
+# (did, month, day) -> list of latencies in seconds, for a median per
+# cell. The day rides along so a custom date range narrows this column
+# with the rest of the table instead of staying month-wide.
 _first_lat = collections.defaultdict(list)
 _first_seen = {}
 for (_cn, _m), _seq in _dial_seq.items():
@@ -830,7 +832,7 @@ for (_cn, _m), _seq in _dial_seq.items():
     # A dial before the lead exists is a data fault, not a fast desk;
     # beyond 90 days it is a re-engagement, not a first response.
     if 0 <= _sec <= 90 * 86400:
-        _first_lat[(_did, _m)].append(_sec)
+        _first_lat[(_did, _m, _t.day)].append(_sec)
 
 def _median(v):
     v = sorted(v)
@@ -980,11 +982,11 @@ did_camp_names = sorted(did_camps)
 _dci = {c: i for i, c in enumerate(did_camp_names)}
 did_packed = [[_ddi[d], mi[m], dom, _dci[c]] + v
               for (d, m, dom, c), v in sorted(did_agg.items()) if m in mi]
-hour_packed = [[_ddi[d], mi[m], h] + v
-               for (d, m, h), v in sorted(hour_agg.items())
+hour_packed = [[_ddi[d], mi[m], dom, h] + v
+               for (d, m, dom, h), v in sorted(hour_agg.items())
                if m in mi and d in _ddi and h is not None]
-first_packed = [[_ddi[d], mi[m]] + v
-                for (d, m), v in sorted(first_agg.items())
+first_packed = [[_ddi[d], mi[m], dom] + v
+                for (d, m, dom), v in sorted(first_agg.items())
                 if m in mi and d in _ddi and v[1]]
 
 # Origa's own side of the benchmark. It records attemptNo itself, so
@@ -2057,9 +2059,10 @@ payload = {
         'names': did_names,
         'camps': did_camp_names,
         'rows': did_packed,
-        # [didIdx, monthIdx, hour, out, outAns, in, inAns]
+        # [didIdx, monthIdx, dayOfMonth, hour, out, outAns, in, inAns]
         'hours': hour_packed,
-        # [didIdx, monthIdx, medianSecs, n] - median, never mean: the
+        # [didIdx, monthIdx, dayOfMonth, medianSecs, n] - median, never
+        # mean: the
         # distribution is bimodal (most dials inside minutes, a long
         # overnight tail) and a mean reports neither mode.
         'first': first_packed,
