@@ -327829,3 +327829,63 @@ HYD14-T5-1797343584.104213,2026-12-15,19:36:24,Tuesday,19,+919392975838,,missed,
 HYD14-T5-1797343534.104188,2026-12-15,19:35:34,Tuesday,19,+919581801561,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065077214,Andhra Pradesh & Telangana,
 HYD14-T5-1797342826.103809,2026-12-15,19:23:46,Tuesday,19,+918468030789,,missed,inbound,Queue Missed - After Hours,Yes,1,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Andhra Pradesh & Telangana,
 HYD14-T5-1797342343.103614,2026-12-15,19:15:43,Tuesday,19,+919912289111,,missed,inbound,Queue Missed - After Hours,Yes,17,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Andhra Pradesh & Telangana,
+HYD14-T5-1797393198.110037,2026-12-16,09:23:18,Wednesday,9,+917022112026,Sushmita pathak,answered,inbound,Answered,No,20,34,2,Incoming Call,Dialer,Existing,AM,AM Existing,+918065077214,Karnataka,Incoming Campagin
+HYD14-T5-1797392997.109946,2026-12-16,09:19:57,Wednesday,9,+917022112026,,missed,inbound,Queue Missed - Within Hours,No,24,0,24,Incoming Call,Dialer,,,Queue Missed,+918065077214,Karnataka,Incoming Campagin
+HYD14-T5-1797392639.109862,2026-12-16,09:13:59,Wednesday,9,+919380409945,,missed,inbound,Queue Missed - Within Hours,No,9,0,9,Incoming Call,Dialer,,,Queue Missed,+918065061035,Karnataka,Incoming Campagin
+HYD14-T5-1797391985.109758,2026-12-16,09:03:05,Wednesday,9,+919319407133,,missed,inbound,Queue Missed - Within Hours,No,176,0,175,Incoming Call,Dialer,,,Queue Missed,+918065076198,Delhi,Incoming Campagin
+HYD14-T5-1797391898.109748,2026-12-16,09:01:38,Wednesday,9,+919082308700,,missed,inbound,Queue Missed - Within Hours,No,92,0,92,Incoming Call,Dialer,,,Queue Missed,+918065915384,UP (West),Incoming Campagin
+8ad85b1c-6e1b-494b-aff4-73aa4be6f398,2026-12-16,09:28:54,Wednesday,9,+919319407133,,missed,callback,Callback Missed,No,33,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Afghanistan,Incoming Campagin
+fb92d702-296a-4e1e-88cd-8b342982d26f,2026-12-16,09:28:51,Wednesday,9,+919019694999,,missed,callback,Callback Missed,No,3,0,0,,Dialer,Busy,,Receiver is Busy,+918065061035,Turkey,Incoming Campagin
+519aeef7-3bc7-44d4-a3e6-75d136e5b4ca,2026-12-16,09:28:19,Wednesday,9,+919148512584,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065061035,,Incoming Campagin
+c00d7d64-98ba-47ae-bc88-af1892921fc4,2026-12-16,09:27:50,Wednesday,9,+918179874200,,missed,callback,Callback Missed,No,29,0,0,,Dialer,Busy,,Receiver is Busy,+918065061035,Japan,Incoming Campagin
+0cc6b040-700a-498b-a9c7-d4ee37b6b676,2026-12-16,09:27:18,Wednesday,9,+919901645117,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065061035,,Incoming Campagin
+481a324a-5e50-489e-b739-049749d93685,2026-12-16,09:26:55,Wednesday,9,+918015852221,,missed,callback,Callback Missed,No,21,0,0,,Dialer,No Answer,,No Answer,+918065061035,,Incoming Campagin
+c707ea9d-10c5-4636-85bf-caeff2efa94d,2026-12-16,09:26:40,Wednesday,9,+919690640808,,missed,callback,Callback Missed,No,13,0,0,,Dialer,No Answer,,No Answer,+918065061035,,Incoming Campagin
+35681e1a-46d1-46a4-86e8-c92442a3f4dd,2026-12-16,09:26:34,Wednesday,9,+919990209449,Gagan Preet,answered,callback,Answered,No,271,261,2,,Dialer,New,OD,OD New,+918065061035,,Incoming Campagin
+dd1ee6bb-4fc9-4901-bcd0-9160af7ca2ca,2026-12-16,09:26:18,Wednesday,9,+918904531082,,missed,callback,Callback Missed,No,14,0,0,,Dialer,No Answer,,No Answer,+918065061035,,Incoming Campagin
+349fe1bd-3945-4bb7-bc96-42e5bcb471bd,2026-12-16,09:26:13,Wednesday,9,+919005882703,Gagan Preet,answered,callback,Answered,No,17,7,2,,Dialer,Other,,Others,+918065061035,Turkey,Incoming Campagin
+b47bbc53-3ef0-403f-b0b7-7765d1ad2a06,2026-12-16,09:26:03,Wednesday,9,+919667972951,,missed,callback,Callback Missed,No,14,0,0,,Dialer,Busy,,Receiver is busy,+918065061035,Saudi Arabia,Incoming Campagin
+b1cfe128-2b49-412a-b5a6-7cabb5ceca9b,2026-12-16,09:25:48,Wednesday,9,+917858004525,,missed,callback,Callback Missed,No,15,0,0,,Dialer,Busy,,Receiver is busy,+918065061035,Russia,Incoming Campagin
+93c4c325-2c6e-4f4c-ab3a-0f2aae50d33d,2026-12-16,09:25:41,Wednesday,9,+919758957900,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Bhutan,Incoming Campagin
+4848d42f-7270-406d-a6b6-4b27bc98bd2f,2026-12-16,09:25:23,Wednesday,9,+919990477096,,missed,callback,Callback Missed,No,18,0,0,,Dialer,Busy,,Receiver is busy,+918065061035,,Incoming Campagin
+dd5e0979-d655-4d52-9af8-86068ad3cf84,2026-12-16,09:25:16,Wednesday,9,+919334043989,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Afghanistan,Incoming Campagin
+cbb01e13-b07f-490c-8f17-1fd508b0c2b3,2026-12-16,09:24:53,Wednesday,9,+919818978527,,missed,callback,Callback Missed,No,29,0,0,,Dialer,Busy,,Receiver is Busy,+918065061035,Iran,Incoming Campagin
+88900d94-edcd-4cc0-9910-fd52c66e7d32,2026-12-16,09:24:44,Wednesday,9,+918867687010,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,Taiwan,Incoming Campagin
+9f9220bf-eaab-4ad1-b07e-3680462e2750,2026-12-16,09:24:42,Wednesday,9,+917396116329,,missed,callback,Callback Missed,No,1,0,0,,Dialer,No Answer,,No Answer,+918065061035,Russia,Incoming Campagin
+4b01e6f7-aa34-440d-9610-d4eb7aafcf6b,2026-12-16,09:24:21,Wednesday,9,+917715867400,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Russia,Incoming Campagin
+02667ff0-ba1f-4c26-9ce0-60abd885b19a,2026-12-16,09:24:20,Wednesday,9,+91.71562E+11,,missed,callback,Callback Missed,No,0,0,0,,Dialer,No Answer,,No Answer,+918065061035,,Incoming Campagin
+232693d0-8c39-4dfd-a32d-5ab709e84026,2026-12-16,09:24:19,Wednesday,9,+91.42071E+11,,missed,callback,Callback Missed,No,0,0,0,,Dialer,No Answer,,No Answer,+918065061035,,Incoming Campagin
+eabac4a9-b510-46f0-9f63-b7a587c23708,2026-12-16,09:24:10,Wednesday,9,+917838258296,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Russia,Incoming Campagin
+9df74931-edfe-4f0f-8808-97edc94682f7,2026-12-16,09:24:07,Wednesday,9,+919986621360,,missed,callback,Callback Missed,No,2,0,0,,Dialer,No Answer,,No Answer,+918065061035,Uzbekistan,Incoming Campagin
+e6bac272-3d44-41bc-8e59-be64f2f56c3c,2026-12-16,09:23:47,Wednesday,9,+917337655219,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065061035,Russia,Incoming Campagin
+7235593f-b771-4f38-869a-234d4034af8b,2026-12-16,09:23:41,Wednesday,9,+919980945112,,missed,callback,Callback Missed,No,25,0,0,,Dialer,Busy,,Receiver is Busy,+918065061035,Uzbekistan,Incoming Campagin
+0d5b6c8b-3b43-4a40-abdf-6fe54579b8c1,2026-12-16,09:23:09,Wednesday,9,+919153637825,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,,Incoming Campagin
+7d7ff8e1-b01a-454a-9c00-5f50e2dc14ff,2026-12-16,09:23:07,Wednesday,9,+912035588452,,missed,callback,Callback Missed,No,1,0,0,,Dialer,Unallocated,,Unallocated Number,+918065061035,Egypt,Incoming Campagin
+9a7a4dee-f0d0-4497-a847-801259fa8403,2026-12-16,09:23:03,Wednesday,9,+919110685690,,missed,callback,Callback Missed,No,21,0,0,,Dialer,Busy,,Receiver is Busy,+918065061035,,Incoming Campagin
+a01dda08-13f1-4ce6-b700-2da9db08c36b,2026-12-16,09:22:34,Wednesday,9,+919150712485,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065061035,,Incoming Campagin
+d290f5d4-e5fc-4788-9058-49d8fbe1c12b,2026-12-16,09:22:31,Wednesday,9,+919912289111,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,,Incoming Campagin
+05b7e347-63d7-4fb3-ad5b-031a8a94d768,2026-12-16,09:22:02,Wednesday,9,+918468030789,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Vietnam,Incoming Campagin
+507ddc27-e2db-422f-923b-5edcb76e10bc,2026-12-16,09:21:57,Wednesday,9,+919392975838,Gagan Preet,answered,callback,Answered,No,25,11,2,,Dialer,Outreach Leads,,Outreach Leads,+918065061035,Afghanistan,Incoming Campagin
+d9ad20e8-b5d4-4dcf-80c4-62e1bd74c303,2026-12-16,09:21:25,Wednesday,9,+918448376607,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065061035,Vietnam,Incoming Campagin
+e65f56d9-1aac-4811-a4ae-a768a47662f1,2026-12-16,09:20:58,Wednesday,9,+919999169363,,missed,callback,Callback Missed,No,26,0,0,,Dialer,No Answer,,No Answer,+918065061035,,Incoming Campagin
+1ef1b8c1-0c1e-4cb1-aab5-329563d042e8,2026-12-16,09:20:38,Wednesday,9,+919769194433,Gagan Preet,answered,callback,Answered,No,10,7,1,,Dialer,Outreach Leads,,Outreach Leads,+918065061035,Mongolia,Incoming Campagin
+57d9d1e2-181d-42b6-85ff-61d33300085b,2026-12-16,09:17:52,Wednesday,9,+919281466280,Gagan Preet,answered,callback,Answered,No,155,147,1,,Dialer,Existing,AM,AM Existing,+918065061035,Pakistan,Incoming Campagin
+13f5565b-c5a3-4a1f-871f-7a25a0034e76,2026-12-16,09:17:20,Wednesday,9,+919220374700,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,Pakistan,Incoming Campagin
+d00ae660-5d99-4a92-94e8-f466f71fdd53,2026-12-16,09:17:04,Wednesday,9,+917351533218,,missed,callback,Callback Missed,No,15,0,0,,Dialer,No Answer,,No Answer,+918065061035,Russia,Incoming Campagin
+95fc09f9-ef04-4bf4-8a02-e4cbb69e626a,2026-12-16,09:16:44,Wednesday,9,+917947070998,,missed,callback,Callback Missed,No,20,0,0,,Dialer,Busy,,Receiver is busy,+918065061035,Russia,Incoming Campagin
+fd9fdacd-83d1-45f9-b7ef-9c1483a178a2,2026-12-16,09:16:12,Wednesday,9,+919967782367,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Kyrgyzstan,Incoming Campagin
+4f0269b9-c405-4e40-b202-5a726d221192,2026-12-16,09:15:48,Wednesday,9,+918125961298,,missed,callback,Callback Missed,No,22,0,0,,Dialer,No Answer,,No Answer,+918065061035,Japan,Incoming Campagin
+1e205813-1a9e-4b2b-8a7b-065b12995861,2026-12-16,09:15:19,Wednesday,9,+919466824357,,missed,callback,Callback Missed,No,28,0,0,,Dialer,Busy,,Receiver is Busy,+918065061035,Sri Lanka,Incoming Campagin
+62d18951-7d9a-4f76-9801-d0608de19fb5,2026-12-16,09:14:47,Wednesday,9,+919540665556,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Myanmar,Incoming Campagin
+84579ca8-ebcf-48e7-9c1e-0c424d2de090,2026-12-16,09:14:15,Wednesday,9,+919560629526,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Myanmar,Incoming Campagin
+20bb6b15-3c3b-492d-9f57-a40da2d5db1c,2026-12-16,09:13:38,Wednesday,9,+919653703286,Gagan Preet,answered,callback,Answered,No,28,5,2,,Dialer,Voice Mail,,Voice Mail,+918065061035,Kuwait,Incoming Campagin
+cbf1b53d-203a-4d28-bb90-69587b675541,2026-12-16,09:12:58,Wednesday,9,+916282725350,Gagan Preet,answered,callback,Answered,No,28,5,1,,Dialer,Existing,AM,AM Existing,+918065061035,Indonesia,Incoming Campagin
+4bf2a853-e28d-4468-b1b1-3bfc950d408d,2026-12-16,09:12:26,Wednesday,9,+919380409945,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Afghanistan,Incoming Campagin
+9adc7d92-97ea-47f3-8c71-ae2af23c8499,2026-12-16,09:10:48,Wednesday,9,+917019360218,Gagan Preet,answered,callback,Answered,No,93,84,1,,Dialer,Existing,VO,VO Existing,+918065061035,Russia,Incoming Campagin
+458f6cec-fa62-4983-ba57-583be44574b6,2026-12-16,09:10:22,Wednesday,9,+919845719303,,missed,callback,Callback Missed,No,25,0,0,,Dialer,Busy,,Receiver is Busy,+918065061035,Iran,Incoming Campagin
+8907ce72-bcdc-4a46-bb95-1e41642cbd13,2026-12-16,09:08:45,Wednesday,9,+919050819693,Gagan Preet,answered,callback,Answered,No,91,84,1,,Dialer,Existing,AM,AM Existing,+918065061035,Turkey,Incoming Campagin
+HYD14-T5-1797391747.109705,2026-12-16,08:59:07,Wednesday,8,+919845719303,,missed,inbound,Queue Missed - After Hours,Yes,8,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
+HYD14-T5-1797391441.109682,2026-12-16,08:54:01,Wednesday,8,+919050819693,,missed,inbound,Queue Missed - After Hours,Yes,7,0,0,,Auto Attendant: After office Hours,,,,+918065077886,Haryana,
+HYD14-T5-1797391396.109671,2026-12-16,08:53:16,Wednesday,8,+919845719303,,missed,inbound,Queue Missed - After Hours,Yes,8,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
+HYD14-T5-1797390461.109582,2026-12-16,08:37:41,Wednesday,8,+917019360218,,missed,inbound,Queue Missed - After Hours,Yes,13,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
+HYD14-T5-1797378369.109188,2026-12-16,05:16:09,Wednesday,5,+919380409945,,missed,inbound,Queue Missed - After Hours,Yes,1,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
