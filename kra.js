@@ -4518,7 +4518,7 @@ const DDC = { DID: 0, MON: 1, DOM: 2, CAMP: 3, OUT: 4, OUTA: 5, IN: 6, INA: 7 };
 // renderer produces: weakest pickup first, which is the number worth
 // investigating. A header click sorts from there; a third click comes
 // back to this.
-const t16st = { dir: 'out', min: 100, gran: 'month', span: 'full',
+const t16st = { dir: 'out', min: 0, gran: 'month', span: 'full',
                 mon: '', camp: '', sort: 'rate', lim: K_LIMIT };
 
 // This table opens on the CURRENT month, not the default last-5. A DID
@@ -4544,8 +4544,8 @@ document.getElementById('t16_filters').innerHTML =
     ' <span class="hint" title="A pickup rate over a handful of dials ' +
     'is noise.">?</span></span>' +
   '<div class="seg" data-t16min="1">' +
-    '<button class="sg" data-m="0">All</button>' +
-    '<button class="sg on" data-m="100">100 +</button>' +
+    '<button class="sg on" data-m="0">All</button>' +
+    '<button class="sg" data-m="100">100 +</button>' +
     '<button class="sg" data-m="500">500 +</button>' +
   '</div></div>');
 
@@ -4628,7 +4628,12 @@ function renderDD() {
     return n ? tot / n : null;
   };
 
-  let rows = [...byDid.entries()].filter(([, b]) => ddVol(b) >= t16st.min);
+  // A DID is kept when it clears the floor on the direction shown, OR
+  // when it has traffic on the other one. The table is outbound-only,
+  // so a number that only ever RECEIVES calls used to be missing from
+  // it altogether - invisible rather than shown as having no dials.
+  let rows = [...byDid.entries()].filter(([, b]) =>
+    ddVol(b) >= t16st.min || (ddVol(b) === 0 && (b[2] || b[3])));
   const grand = [0, 0, 0, 0];
   for (const [, b] of byDid) for (let k = 0; k < 4; k++) grand[k] += b[k];
 
@@ -4702,8 +4707,13 @@ function renderDD() {
       : r0 < med * 0.9 ? '<span class="vp vp-warn">below</span>'
       : r0 > med * 1.1 ? '<span class="vp vp-good">above</span>'
       : '<span class="vp vp-ok">typical</span>';
-    html += '<tr><td class="c0">' + esc(DD.names[di]) + '</td>' +
-      '<td class="num">' + num(n) + '</td>' +
+    // A number we never dial from reads as a dash plus what it DOES
+    // carry, so an empty row cannot be mistaken for a dead number.
+    const other = b[2] + b[3] ? b[2] : 0;
+    html += '<tr><td class="c0">' + esc(DD.names[di]) +
+      (!n && other ? '<span class="hsub">inbound only · ' +
+        num(other) + ' in</span>' : '') + '</td>' +
+      '<td class="num">' + (n ? num(n) : '<span class="dim">—</span>') + '</td>' +
       pcCell(a, n) +
       '<td class="num">' + tag + '</td>' +
       '<td class="num">' + hrPick(di, 'hi') + '</td>' +
@@ -4712,8 +4722,8 @@ function renderDD() {
 
   html += moreRow(NC, rows.length, rowsAll.length, 't16all');
   document.getElementById('t16_body').innerHTML = rows.length ? html :
-    '<tr><td colspan="' + NC + '" class="empty">No DID reaches the ' +
-    'minimum for this selection.</td></tr>';
+    '<tr><td colspan="' + NC + '" class="empty">No DID carries a call ' +
+    'in this selection.</td></tr>';
 
   document.getElementById('t16_note').textContent =
     num(rows.length) + ' of ' + num(DD.names.length) + ' DIDs shown · ' +

@@ -691,8 +691,13 @@ _dial_seq = collections.defaultdict(list)
 # could never reproduce.
 def did_camp(v):
     c = (v or '').strip()
+    # A blank campaign used to return None, and the caller dropped the
+    # call entirely. That removed 16,096 calls spread over 44 DIDs that
+    # otherwise appear in the table - so those numbers reported short
+    # totals with nothing on screen to say so. They are their own bucket
+    # now: a call with no campaign is still a call that DID placed.
     if not c:
-        return None
+        return '(no campaign)'
     low = c.lower()
     if 'outreach' in low:
         return 'Outreach'
