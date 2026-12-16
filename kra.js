@@ -483,6 +483,30 @@ function add(acc, r) {
 let kGran = 'month', kLim = 6, kSpan = 'full';
 // The custom date range. Null means no range - every table shows its
 // full window, which is the behaviour before this existed.
+//
+// Ranges are held PER CONTROL, keyed by the id rangeMarkup was given.
+// They used to be two globals, which meant every range box on the page
+// was the same box wearing different hats: setting a date on the volume
+// table silently moved the heatmap and the callback ladder with it.
+// Reading one table against a different window is the whole point of
+// having the control on each table, so each one now owns its dates.
+//
+// The KRA tab is the exception, on purpose: its tables are one report
+// read at one grain and filter through a single chokepoint, so every
+// control there writes one shared range and they move together as
+// before. kFrom/kTo ARE that shared range, which is why every reader on
+// that tab needs no change.
+const RNG = Object.create(null);
+// Which controls own a private range. Only the Inbound tab's do: its
+// tables answer different questions off a real day calendar, so reading
+// one week's ladder against another week's volume is a comparison worth
+// supporting. Every KRA-tab table is one report read at one grain and
+// filters through a single chokepoint, so they all share one range -
+// splitting them would let a table and its own drill-down disagree.
+const RNG_OWN = new Set(['ib', 't10', 't11', 't12', 'hm', 'hb', 'fn']);
+const rngShared = id => !RNG_OWN.has(id);
+const rngOf = id => RNG[id] || (RNG[id] = { from: null, to: null });
+// The shared range, which every KRA-tab reader tests directly.
 let kFrom = null, kTo = null;
 // A row's own date, needed by the range filter at every grain: the
 // range is in days, so it is tested against the day column whatever
@@ -561,7 +585,19 @@ const pKeyM = (g, v) => {
 // Both halves of the pair have to agree, or a table keys by RNG_KEY and
 // then asks pLabelG for a month label and renders "Invalid date".
 const RNG_KEY = '§rng';
-const rngOn = () => !!(kFrom || kTo);
+// With no id this asks about the shared KRA range, which is what every
+// existing caller on that tab means.
+const rngOn = id => id === undefined ? !!(kFrom || kTo)
+  : !!(rngOf(id).from || rngOf(id).to);
+// Does one day fall inside a named control's range? The per-table twin
+// of the kFrom/kTo test inRange() does for KRA rows.
+const rngKeep = (id, day) => {
+  const r = RNG[id];
+  if (!r) return true;
+  if (r.from && day < r.from) return false;
+  if (r.to && day > r.to) return false;
+  return true;
+};
 const pKeyG = (g, r) => rngOn() ? RNG_KEY
   : g === 'day' ? DIM.day[r[DAY]]
   : g === 'week' ? DIM.week[r[WEEK]]
@@ -575,8 +611,11 @@ const pWeek = k => {
 };
 // The single range row says which range it is - the caption that used to
 // sit under the inputs, moved to where it labels the number it describes.
-const rngLabel = () => (kFrom ? dLabel(kFrom) : 'start') +
-                       ' – ' + (kTo ? dLabel(kTo) : 'today');
+const rngLabel = id => {
+  const r = id === undefined ? { from: kFrom, to: kTo } : rngOf(id);
+  return (r.from ? dLabel(r.from) : 'start') +
+         ' – ' + (r.to ? dLabel(r.to) : 'today');
+};
 const pLabelG = (g, k) => k === RNG_KEY ? rngLabel()
   : g === 'day' ? dLabel(k)
   : g === 'week' ? pWeek(k)
@@ -618,16 +657,21 @@ const viewByMarkup = (id, weekOK, st) => {
 // cannot be picked and silently return nothing.
 const DAY_MIN = DIM.day && DIM.day.length ? DIM.day[DIM.day.length - 1] : '';
 const DAY_MAX = DIM.day && DIM.day.length ? DIM.day[0] : '';
-const rangeMarkup = id =>
-  '<div class="fg rng" style="flex:0 0 auto"><span class="fl">Custom range</span>' +
+const rangeMarkup = (id, min, max) => {
+  const r = rngShared(id) ? { from: kFrom, to: kTo } : rngOf(id);
+  // A table whose data starts later than the KRA calendar gets its own
+  // bounds, so a date it cannot answer is not offered.
+  const lo = min || DAY_MIN, hi = max || DAY_MAX;
+  return '<div class="fg rng" style="flex:0 0 auto"><span class="fl">Custom range</span>' +
   '<div class="rngbox" data-rng="' + id + '">' +
-    '<input type="date" class="rin" data-r="from" value="' + (kFrom || '') + '"' +
-      ' min="' + DAY_MIN + '" max="' + DAY_MAX + '" aria-label="From date">' +
+    '<input type="date" class="rin" data-r="from" value="' + (r.from || '') + '"' +
+      ' min="' + lo + '" max="' + hi + '" aria-label="From date">' +
     '<span class="rsep">to</span>' +
-    '<input type="date" class="rin" data-r="to" value="' + (kTo || '') + '"' +
-      ' min="' + DAY_MIN + '" max="' + DAY_MAX + '" aria-label="To date">' +
+    '<input type="date" class="rin" data-r="to" value="' + (r.to || '') + '"' +
+      ' min="' + lo + '" max="' + hi + '" aria-label="To date">' +
     '<button class="rclr" data-r="clear" title="Clear the range">Clear</button>' +
   '</div></div>';
+};
 // Both Other Metrics tables are keyed by month. Rolling a month index up
 // to a quarter or a financial year is the same job the lead tables do
 // with pKeyM, so it is borrowed here rather than reimplemented. Week is
@@ -854,7 +898,7 @@ function bindViewBy(id, st, redraw) {
   // why the filter looked like it only worked after a reset. Registering
   // here rather than at each call site means every table that carries the
   // control is covered, and a table added later is covered by construction.
-  rangeRedraws.push(redraw);
+  (rangeRedraws[id] || (rangeRedraws[id] = [])).push(redraw);
   strip.addEventListener('click', e => {
     const b = e.target.closest('.sg');
     if (!b || b.disabled) return;
@@ -879,34 +923,62 @@ function bindViewBy(id, st, redraw) {
 // Range inputs are bound once, on document: several strips carry a
 // range box and some are rebuilt on a filter change, which would kill
 // a handler bound to the box itself.
-let rangeRedraws = [];
-const onRangeChange = () => rangeRedraws.forEach(f => { try { f(); } catch (e) {} });
+// Redraws are registered against the id of the control that should
+// trigger them, so a date set on one table repaints that table alone.
+const rangeRedraws = Object.create(null);
+const onRangeChange = id => {
+  // A private range repaints its own table. A shared one repaints every
+  // table on the shared range, since they all read the same two dates.
+  const run = f => { try { f(); } catch (e) {} };
+  if (!rngShared(id)) return (rangeRedraws[id] || []).forEach(run);
+  for (const k in rangeRedraws) if (rngShared(k)) rangeRedraws[k].forEach(run);
+};
+// Read a box's id off the DOM, so one delegated listener serves every
+// control however many are on the page.
+const rngIdOf = el => (el.closest('.rngbox') || {}).dataset
+  ? el.closest('.rngbox').dataset.rng : 'k';
+// Write a value back, keeping the KRA tab's shared pair in step: its
+// readers test kFrom/kTo directly and would otherwise not see the change.
+function rngSet(id, which, v) {
+  const r = rngOf(id);
+  r[which] = v;
+  // A backwards range returns nothing and reads as a bug, so the two
+  // values are swapped rather than left to produce an empty table.
+  if (r.from && r.to && r.from > r.to) { const t = r.from; r.from = r.to; r.to = t; }
+  if (rngShared(id)) { kFrom = r.from; kTo = r.to; }
+}
 document.addEventListener('change', e => {
   const inp = e.target.closest('.rngbox .rin');
   if (!inp) return;
-  const v = inp.value || null;
-  if (inp.dataset.r === 'from') kFrom = v; else kTo = v;
-  // A backwards range returns nothing and reads as a bug, so the two
-  // values are swapped rather than left to produce an empty table.
-  if (kFrom && kTo && kFrom > kTo) { const t = kFrom; kFrom = kTo; kTo = t; }
-  syncRangeInputs();
-  onRangeChange();
+  const id = rngIdOf(inp);
+  rngSet(id, inp.dataset.r === 'from' ? 'from' : 'to', inp.value || null);
+  syncRangeInputs(id);
+  onRangeChange(id);
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('.rngbox .rclr');
   if (!b) return;
-  kFrom = kTo = null;
-  syncRangeInputs();
-  onRangeChange();
+  const id = rngIdOf(b), r = rngOf(id);
+  r.from = r.to = null;
+  if (rngShared(id)) kFrom = kTo = null;
+  syncRangeInputs(id);
+  onRangeChange(id);
 });
-// Every range box shows the same range, so they all follow a change
-// made in any one of them.
-function syncRangeInputs() {
+// Only the boxes sharing this id follow the change. Boxes on other
+// tables keep their own dates, which is the point of the per-table
+// range: two tables can sit side by side on different windows.
+function syncRangeInputs(id) {
+  // A shared change reaches every shared box; a private one reaches only
+  // the boxes carrying that id. Two tables can then sit side by side on
+  // different windows, which is the point of the per-table range.
+  const shared = rngShared(id), r = rngOf(id);
   document.querySelectorAll('.rngbox').forEach(box => {
+    const bid = box.dataset.rng;
+    if (shared ? !rngShared(bid) : bid !== id) return;
     const f = box.querySelector('[data-r="from"]');
     const t = box.querySelector('[data-r="to"]');
-    if (f) f.value = kFrom || '';
-    if (t) t.value = kTo || '';
+    if (f) f.value = r.from || '';
+    if (t) t.value = r.to || '';
   });
 }
 let kKept = null;   // the periods currently shown, for the drill-down
@@ -2979,6 +3051,38 @@ const monMarkup = (id, st) =>
   ssMarkup(id + 'mon', 'AM Date', 'All months', IB_MONTHS.map(mLabel), st, 'mon',
     'This table only. The AM Date picker at the top of the tab applies ' +
     'to every table; this one narrows further inside it.');
+
+// ── Segment: which DID the call came in on ─────────────────────────────
+//
+// Every inbound number routes to the same desk, so the DID is the only
+// record of WHERE the caller found us. The seven landing-page numbers
+// went live together, so this filter reads as a split of new traffic
+// rather than a history: before they existed every call arrived on the
+// main website number, which is why that number still carries ~72% of
+// the calls and stays in the list rather than being folded into Other.
+//
+// 'Other' is the 35-odd DIDs that are not part of the register - older
+// campaign numbers, direct lines. It is kept visible so the segments on
+// screen always sum to the total the table above reports; a filter whose
+// parts do not add up to the whole is a filter people stop trusting.
+// The inbound calendar's own span. The KRA tab's DAY_MIN/DAY_MAX come
+// from the lead dimension, which starts elsewhere; pinning the inbound
+// date inputs to the days these tables actually hold stops a reader
+// picking a date that can only ever return nothing.
+const IB_SORTED = [...IB.days].sort();
+const IB_DAY_MIN = IB_SORTED[0] || '';
+const IB_DAY_MAX = IB_SORTED[IB_SORTED.length - 1] || '';
+
+const IB_SEGS = IB.segs || [];
+// Held as indexes into IB_SEGS, matching segIdx in the rows exactly, so
+// the test is a set lookup with no string compare per row.
+const segKeep = (st, si) => !(st.seg instanceof Set) || !st.seg.size ||
+  st.seg.has(si);
+const segMarkup = (id, st) =>
+  ssMarkup(id + 'seg', 'Segment', 'All segments', IB_SEGS, st, 'seg',
+    'Which number the call came in on. The landing-page DIDs went live ' +
+    'together, so earlier calls all sit under the main website number. ' +
+    'Other is every DID outside the register.');
 // The control each inbound table carries, written once.
 const dowMarkup = (id, st) =>
   ssMarkup(id + 'dow', 'Weekday', 'All days', IB_DOW, st, 'dow',
@@ -2994,8 +3098,9 @@ const ibKeep = day => {
   // test here covers the lot - the volume tables, the callback ladder,
   // the funnel, the answer-rate heatmap and the AI cards alike - instead
   // of ten separate filters that could drift apart.
-  if (kFrom && day < kFrom) return false;
-  if (kTo && day > kTo) return false;
+  // The tab-wide range, which the strip at the top of the tab owns. A
+  // table's OWN range is applied in its render, on top of this one.
+  if (!rngKeep('ib', day)) return false;
   const m = ibst.mon, w = ibst.dow;
   if (m.size) {
     const ym = day.slice(0, 7);
@@ -3129,10 +3234,11 @@ ssBind('ibdow', ibRedraw);
 // The range drives the same redraw the month and weekday pickers do. This
 // tab builds its strip by hand rather than through bindViewBy, so it
 // registers here instead of being picked up there.
-rangeRedraws.push(ibRedraw);
+(rangeRedraws.ib || (rangeRedraws.ib = [])).push(ibRedraw);
 
 const ibDate = i => IB.days[i];
-const t10st = { gran: 'month', lim: limFor('month'), span: 'full', dow: new Set() };
+const t10st = { gran: 'month', lim: limFor('month'), span: 'full', dow: new Set(),
+                seg: new Set() };
 // This table's own period picker - see pdInit. Independent of the
 // other inbound tables, so volume can sit on one week while the
 // ladder below sits on another.
@@ -3156,26 +3262,37 @@ document.getElementById('t10_filters').innerHTML =
   '</div></div>' +
   pdMarkup('t10pd', t10pd, IB.days) +
   monMarkup('t10', t10st) +
-  dowMarkup('t10', t10st);
+  dowMarkup('t10', t10st) +
+  segMarkup('t10', t10st) +
+  rangeMarkup('t10', IB_DAY_MIN, IB_DAY_MAX);
 pdBind('t10pd', t10pd, IB.days,
        () => { t10st.lim = limFor(t10st.gran); renderIB(); });
 
 // This table's own weekday picker; the tab's applies to every table.
 ssBind('t10dow', () => { t10st.lim = limFor(t10st.gran); renderIB(); });
+// This table's own range, independent of the tab-wide one above.
+(rangeRedraws.t10 || (rangeRedraws.t10 = [])).push(() => { t10st.lim = limFor(t10st.gran); renderIB(); });
+ssBind('t10seg', () => { t10st.lim = limFor(t10st.gran); renderIB(); });
 ssBind('t10mon', () => { t10st.lim = limFor(t10st.gran); renderIB(); });
+
+// A table collapses to one range row when EITHER the tab-wide range or
+// its own range is set. The label names the narrower of the two, since
+// that is the window the single row actually covers.
+const ibRngOn = id => rngOn('ib') || rngOn(id);
+const ibRngLabel = id => rngOn(id) ? rngLabel(id) : rngLabel('ib');
 
 // Range-aware, like pKeyG on the KRA tab: a custom range is ONE period,
 // so the table shows a single row for it rather than re-splitting the
 // span into the months or weeks it happens to cover.
 const ibKey = i => {
-  if (rngOn()) return RNG_KEY;
+  if (ibRngOn('t10')) return RNG_KEY;
   const d = ibDate(i);
   if (t10st.gran === 'day') return d;
   if (t10st.gran === 'month') return d.slice(0, 7);
   if (t10st.gran === 'week') return isoWeekOf(d);
   return pKeyM('quarter', d.slice(0, 7));
 };
-const ibLabel = k => k === RNG_KEY ? rngLabel()
+const ibLabel = k => k === RNG_KEY ? ibRngLabel('t10')
   : t10st.gran === 'day' ? dLabel(k)
   : t10st.gran === 'week' ? pWeek(k)
   : t10st.gran === 'month' ? mLabel(k)
@@ -3189,13 +3306,15 @@ function renderIB() {
   // Also suppressed while a period is picked, for the same reason the
   // range suppresses it: inside a week or month the reader named,
   // cutting at today's day-of-month would drop days they asked for.
-  const cut = t10st.span === 'ytd' && !rngOn() && !pdOn(t10pd);
+  const cut = t10st.span === 'ytd' && !ibRngOn('t10') && !pdOn(t10pd);
   const acc = new Map();
   for (const r of IB.rows) {
     const d10 = ibDate(r[0]);
     if (!ibKeep(d10)) continue;              // the tab's AM Date picker
     // This table's own period pick - the chosen day, week or month.
+    if (!rngKeep('t10', d10)) continue;   // this table's own range
     if (!pdKeep(t10pd, d10)) continue;
+    if (!segKeep(t10st, r[1])) continue;     // this table's segment
     if (!dowKeep(t10st, d10)) continue;      // this table's weekday
 
     if (!monKeep(t10st, d10)) continue;      // this table's AM Date
@@ -3209,7 +3328,8 @@ function renderIB() {
     const k = ibKey(r[0]);
     let a = acc.get(k);
     if (!a) { a = [0, 0, 0, 0]; acc.set(k, a); }
-    for (let i = 0; i < 4; i++) a[i] += r[1 + i];
+    // Buckets start at 2: the row carries dayIdx then segIdx before them.
+    for (let i = 0; i < 4; i++) a[i] += r[2 + i];
   }
   const keysAll = [...acc.keys()].sort((a, b) => a < b ? 1 : -1);
   const keys = keysAll.slice(0, t10st.lim);
@@ -3279,7 +3399,7 @@ document.getElementById('t10_body').addEventListener('click', e => {
 
 document.getElementById('t10_about').innerHTML = (() => {
   const t = [0, 0, 0, 0];
-  for (const r of IB.rows) for (let i = 0; i < 4; i++) t[i] += r[1 + i];
+  for (const r of IB.rows) for (let i = 0; i < 4; i++) t[i] += r[2 + i];
   const tot = t[0] + t[1] + t[2] + t[3];
   return '<b>What this counts.</b> Every <b>inbound call</b> in the window — ' +
     '<b>' + num(tot) + '</b> across ' + IB.days.length + ' days, straight ' +
@@ -3306,9 +3426,16 @@ renderIB();
 // buckets are the Inbound Call Flow dashboard's own, so the two pages
 // cannot disagree about what "within the hour" means.
 const CB = D.cb;
+// One row per missed NUMBER, carrying both clocks and the attempt count:
+//   [number, dayIdx, attempts, reached, waitSecs, missMin, [attemptMins],
+//    reconnectSecs, reconnectAttempt, missedInWorkingHours]
+// Declared here rather than down in the Inbound section because the
+// Speed of First Callback table reads it too, and a const read above
+// its declaration throws in its TDZ.
+const WL = D.cb.work || [];
 const t11pd = pdInit();
 const t11st = { gran: 'month', lim: limFor('month'), span: 'full', work: '',
-                dow: new Set(), every: false };
+                dow: new Set(), every: false, meas: 'first' };
 const MIN_ = 60, HR_ = 3600;
 // Eight buckets, the same ladder the Inbound Call Flow dashboard's speed
 // chart uses. Fine inside the first hour, where the difference between
@@ -3335,15 +3462,67 @@ const CB_BUCKETS = [
 // lines without the numbers breaking apart. The fold header labels
 // itself from CB_BUCKETS[cShown], so it follows this number on its own.
 const CB_COLS = 6;
+
+// ── The three measures this table can read ─────────────────────────────
+//
+// 'first' is the original question: how long until somebody dialled the
+// missed caller back. It stops at the first ATTEMPT, so a number dialled
+// four minutes after the miss scores four minutes even if nobody ever
+// actually spoke to them.
+//
+// 'reconnect' stops at the moment contact was re-established - our dial
+// that connected, or the customer ringing back in and being answered.
+// That is the gap the caller experiences, and it is the longer of the
+// two by design: every reconnect is at or after its first attempt.
+//
+// 'attempt' asks the same question in tries rather than time: how many
+// dials it took to get through. A number reached on the customer's own
+// callback has no attempt count - nothing of ours connected - so it
+// falls into Never alongside the genuinely unreached.
+//
+// All three are read off cb.work, which carries one row per missed
+// number with both clocks on it, so switching measure never changes
+// WHICH numbers are counted - only what is measured about them.
+const CB_MEAS = [['first', 'First callback'], ['reconnect', 'Reconnect'],
+                 ['attempt', 'Attempts to connect']];
+// Attempt-wise bands. Small integers, so the ladder is 1, 2, 3 and then
+// grouped - the difference between one dial and two is the interesting
+// one, between eleven and twelve is not.
+const CB_ATT_BUCKETS = [
+  ['1 dial',   a => a === 1],
+  ['2',        a => a === 2],
+  ['3',        a => a === 3],
+  ['4–5',    a => a >= 4 && a <= 5],
+  ['6–10',   a => a >= 6 && a <= 10],
+  ['11 +',     a => a > 10],
+  ['Never',    a => a < 0],
+];
+// Which bucket list and value the current measure reads.
+const cbBuckets = () => t11st.meas === 'attempt' ? CB_ATT_BUCKETS : CB_BUCKETS;
+// The worklist row's columns: waitSecs, reconnectSecs, reconnectAttempt.
+const WLWAIT = 4, WLRCW = 7, WLRCA = 8, WLWORK = 9;
+const cbValOf = r => t11st.meas === 'first' ? r[WLWAIT]
+  : t11st.meas === 'reconnect' ? r[WLRCW] : r[WLRCA];
+// Two of the measures are durations in seconds; the third is a count of
+// dials, which longDur would print as "3 seconds".
+const cbIsDur = () => t11st.meas !== 'attempt';
+const cbLongVal = v => cbIsDur() ? longDur(v)
+  : (Math.round(v * 10) / 10) + (v === 1 ? ' dial' : ' dials');
+const cbShortVal = v => cbIsDur() ? human(v)
+  : (Math.round(v * 10) / 10) + ' dials';
+// What the row count means, which changes with the measure: a number can
+// be called back without ever being reconnected.
+const cbReachedWord = () => t11st.meas === 'first' ? 'called back'
+  : t11st.meas === 'reconnect' ? 'reconnected' : 'connected on a dial';
 const cbKeyOf = i => {
-  if (rngOn()) return RNG_KEY;
+  if (ibRngOn('t11')) return RNG_KEY;
   const d = CB.days[i];
   if (t11st.gran === 'day') return d;
   if (t11st.gran === 'month') return d.slice(0, 7);
   if (t11st.gran === 'week') return isoWeekOf(d);
   return pKeyM('quarter', d.slice(0, 7));
 };
-const cbLabelOf = k => k === RNG_KEY ? rngLabel()
+const cbLabelOf = k => k === RNG_KEY ? ibRngLabel('t11')
   : t11st.gran === 'day' ? dLabel(k)
   : t11st.gran === 'week' ? pWeek(k)
   : t11st.gran === 'month' ? mLabel(k) : pLabelG('quarter', k);
@@ -3364,6 +3543,18 @@ document.getElementById('t11_filters').innerHTML =
       'this one has reached (today is ' + (TODAY.label || '') + ').">Till date</button>' +
   '</div></div>' +
   monMarkup('t11', t11st) +
+  '<div class="fg" style="flex:0 0 auto"><span class="fl">Measure' +
+    ' <span class="hint" title="First callback stops at the first dial ' +
+    'we placed. Reconnect stops when contact was actually ' +
+    're-established — our dial that connected, or the customer ' +
+    'ringing back in and being answered — so it is the gap the ' +
+    'caller experiences. Attempts to connect asks the same question in ' +
+    'dials rather than time.">?</span></span>' +
+  '<div class="seg" data-t11meas="1">' +
+    CB_MEAS.map(([k, lab]) => '<button class="sg' +
+      (t11st.meas === k ? ' on' : '') + '" data-m="' + k + '">' + lab +
+      '</button>').join('') +
+  '</div></div>' +
   '<div class="fg" style="flex:0 0 auto"><span class="fl">Missed during' +
     ' <span class="hint" title="Judged on when the MISS landed (' +
     esc(M.work || '') + '), not the callback — a call missed at 9pm ' +
@@ -3374,12 +3565,15 @@ document.getElementById('t11_filters').innerHTML =
     '<button class="sg" data-w="out">Outside</button>' +
   '</div></div>' +
   pdMarkup('t11pd', t11pd, CB.days) +
-  dowMarkup('t11', t11st);
+  dowMarkup('t11', t11st) +
+  rangeMarkup('t11', IB_DAY_MIN, IB_DAY_MAX);
 pdBind('t11pd', t11pd, CB.days,
        () => { t11st.lim = limFor(t11st.gran); renderCB(); });
 
 // This table's own weekday picker; the tab's applies to every table.
 ssBind('t11dow', () => { t11st.lim = limFor(t11st.gran); renderCB(); });
+// This table's own range, independent of the tab-wide one above.
+(rangeRedraws.t11 || (rangeRedraws.t11 = [])).push(() => { t11st.lim = limFor(t11st.gran); renderCB(); });
 ssBind('t11mon', () => { t11st.lim = limFor(t11st.gran); renderCB(); });
 
 function renderCB() {
@@ -3392,15 +3586,20 @@ function renderCB() {
   // Also suppressed while a period is picked, for the same reason the
   // range suppresses it: inside a week or month the reader named,
   // cutting at today's day-of-month would drop days they asked for.
-  const cut = t11st.span === 'ytd' && !rngOn() && !pdOn(t11pd);
+  const cut = t11st.span === 'ytd' && !ibRngOn('t11') && !pdOn(t11pd);
   const wantWork = t11st.work === 'in' ? 1 : t11st.work === 'out' ? 0 : -1;
+  // Every measure reads cb.work, one row per missed number carrying both
+  // clocks and the attempt count, so switching measure changes what is
+  // measured and never which numbers are in the table.
+  const BK = cbBuckets();
   const acc = new Map();
-  for (const r of CB.rows) {
-    if (wantWork >= 0 && r[2] !== wantWork) continue;
-    const d = CB.days[r[0]];
+  for (const r of WL) {
+    if (wantWork >= 0 && r[WLWORK] !== wantWork) continue;
+    const d = CB.days[r[1]];
     if (!ibKeep(d)) continue;                // the tab's AM Date picker
     // This table's own period pick - the chosen day, week or month.
     if (!pdKeep(t11pd, d)) continue;
+    if (!rngKeep('t11', d)) continue;   // this table's own range
     if (!dowKeep(t11st, d)) continue;        // this table's weekday
 
     if (!monKeep(t11st, d)) continue;      // this table's AM Date
@@ -3411,16 +3610,21 @@ function renderCB() {
         : null;
       if (el !== null && c !== undefined && el > c) continue;
     }
-    const k = cbKeyOf(r[0]);
+    const k = cbKeyOf(r[1]);
     let a = acc.get(k);
-    if (!a) { a = { n: 0, b: CB_BUCKETS.map(() => 0), w: [] }; acc.set(k, a); }
+    if (!a) { a = { n: 0, b: BK.map(() => 0), w: [] }; acc.set(k, a); }
     a.n++;
-    CB_BUCKETS.forEach(([, f], i) => { if (f(r[1])) a.b[i]++; });
-    if (r[1] >= 0) a.w.push(r[1]);
+    const v = cbValOf(r);
+    BK.forEach(([, f], i) => { if (f(v)) a.b[i]++; });
+    // Negative means it never happened - never called back, never
+    // reconnected, never connected on a dial of ours. Those belong in
+    // the Never column, not in the median, which would otherwise read
+    // an unreached number as instant.
+    if (v >= 0) a.w.push(v);
   }
   const keysAll = [...acc.keys()].sort((a, b) => a < b ? 1 : -1);
   const keys = keysAll.slice(0, t11st.lim);
-  const grand = { n: 0, b: CB_BUCKETS.map(() => 0), w: [] };
+  const grand = { n: 0, b: BK.map(() => 0), w: [] };
   for (const k of keys) {
     const a = acc.get(k);
     grand.n += a.n;
@@ -3431,9 +3635,9 @@ function renderCB() {
   // Shown bands, then the fold, then Never. Ten columns never fitted the
   // frame, so the middle bands collapse into one that opens on click -
   // the same control the Touchpoint table uses.
-  const cShown = t11st.every ? CB_BUCKETS.length
-    : Math.min(CB_COLS, CB_BUCKETS.length);
-  const cFold = cShown < CB_BUCKETS.length;
+  const cShown = t11st.every ? BK.length
+    : Math.min(CB_COLS, BK.length);
+  const cFold = cShown < BK.length;
   const NC = 2 + cShown + (cFold ? 1 : 0);
   const t11tbl = document.getElementById('t11_table');
   t11tbl.style.minWidth = '';
@@ -3449,15 +3653,15 @@ function renderCB() {
   document.getElementById('t11_head').innerHTML =
     '<th class="c0">AM Date</th>' +
     '<th class="num">Missed<span class="hsub">numbers</span></th>' +
-    CB_BUCKETS.slice(0, cShown).map(([l], i) =>
+    BK.slice(0, cShown).map(([l], i) =>
       '<th class="num' + (t11st.every && i >= CB_COLS ? ' kx' : '') + '"' +
       (t11st.every && i >= CB_COLS
         ? ' data-t11every="0" title="Click to fold back"' : '') +
       '>' + l + '<span class="hsub">' +
       (i ? '&nbsp;' : 'share (count)') + '</span></th>').join('') +
     (cFold ? '<th class="num kx" data-t11every="1" title="Click to show ' +
-      'every band">' + CB_BUCKETS[cShown][0] + '–' +
-      CB_BUCKETS[CB_BUCKETS.length - 1][0] + ' <b class="kplus">+</b>' +
+      'every band">' + BK[cShown][0] + '–' +
+      BK[BK.length - 1][0] + ' <b class="kplus">+</b>' +
       '<span class="hsub">or never · click to open</span></th>' : '');
 
   // Each cell carries the running total to that point - "by here"
@@ -3488,7 +3692,7 @@ function renderCB() {
     // non-breaking space keeps the number and its unit on one line.
     return '<td class="num"><b class="cn">' + num(a.n) + '</b>' +
       '<span class="kcnt">' + (a.w.length
-        ? 'Median = ' + longDur(median(a.w)) : 'Median = —') +
+        ? 'Median = ' + cbLongVal(median(a.w)) : 'Median = —') +
       '</span></td>' +
       parts.map((v, i) => {
         run += v;
@@ -3510,8 +3714,9 @@ function renderCB() {
   const unit = { day: 'days', week: 'weeks', month: 'months',
                  quarter: 'quarters' }[t11st.gran];
   document.getElementById('t11_note').textContent =
-    num(grand.n) + ' missed numbers · ' + num(grand.w.length) + ' called back · ' +
-    (grand.w.length ? 'median ' + human(median(grand.w)) : 'none') +
+    num(grand.n) + ' missed numbers · ' + num(grand.w.length) + ' ' +
+    cbReachedWord() + ' · ' +
+    (grand.w.length ? 'median ' + cbShortVal(median(grand.w)) : 'none') +
     ' · ' + keys.length + ' ' + unit;
 }
 
@@ -3539,6 +3744,18 @@ document.querySelector('[data-t11span="1"]').addEventListener('click', e => {
   b.parentNode.querySelectorAll('.sg').forEach(x => x.classList.toggle('on', x === b));
   renderCB();
 });
+document.querySelector('[data-t11meas="1"]').addEventListener('click', e => {
+  const b = e.target.closest('.sg');
+  if (!b || b.dataset.m === t11st.meas) return;
+  e.stopPropagation();
+  t11st.meas = b.dataset.m;
+  b.parentNode.querySelectorAll('.sg').forEach(x => x.classList.toggle('on', x === b));
+  // The fold is reset: the two bucket lists are different lengths, so a
+  // table left open on band 7 would ask for a band the new list lacks.
+  t11st.every = false;
+  renderCB();
+});
+
 document.querySelector('[data-t11work="1"]').addEventListener('click', e => {
   const b = e.target.closest('.sg');
   if (!b || (b.dataset.w || '') === t11st.work) return;
@@ -3609,23 +3826,26 @@ document.getElementById('t12_filters').innerHTML =
   ssMarkup('t12ct', 'Disposition', 'All dispositions', LD.cts, t12st, 'ct') +
   ssMarkup('t12prod', 'Product', 'All products', LD.prods, t12st, 'prod') +
   pdMarkup('t12pd', t12pd, LD.days) +
-  dowMarkup('t12', t12st);
+  dowMarkup('t12', t12st) +
+  rangeMarkup('t12', IB_DAY_MIN, IB_DAY_MAX);
 pdBind('t12pd', t12pd, LD.days,
        () => { t12st.lim = limFor(t12st.gran); renderLD(); });
 
 // This table's own weekday picker; the tab's applies to every table.
 ssBind('t12dow', () => { t12st.lim = limFor(t12st.gran); renderLD(); });
+// This table's own range, independent of the tab-wide one above.
+(rangeRedraws.t12 || (rangeRedraws.t12 = [])).push(() => { t12st.lim = limFor(t12st.gran); renderLD(); });
 ssBind('t12mon', () => { t12st.lim = limFor(t12st.gran); renderLD(); });
 
 const ldKey = i => {
-  if (rngOn()) return RNG_KEY;
+  if (ibRngOn('t12')) return RNG_KEY;
   const d = LD.days[i];
   if (t12st.gran === 'day') return d;
   if (t12st.gran === 'month') return d.slice(0, 7);
   if (t12st.gran === 'week') return isoWeekOf(d);
   return pKeyM('quarter', d.slice(0, 7));
 };
-const ldLabel = k => k === RNG_KEY ? rngLabel()
+const ldLabel = k => k === RNG_KEY ? ibRngLabel('t12')
   : t12st.gran === 'day' ? dLabel(k)
   : t12st.gran === 'week' ? pWeek(k)
   : t12st.gran === 'month' ? mLabel(k)
@@ -3639,7 +3859,7 @@ function renderLD() {
   // Also suppressed while a period is picked, for the same reason the
   // range suppresses it: inside a week or month the reader named,
   // cutting at today's day-of-month would drop days they asked for.
-  const cut = t12st.span === 'ytd' && !rngOn() && !pdOn(t12pd);
+  const cut = t12st.span === 'ytd' && !ibRngOn('t12') && !pdOn(t12pd);
   const ctSel = ssPick(t12st, 'ct');
   const prSel = ssPick(t12st, 'prod');
   // Columns follow the product filter: exactly ONE product selected and
@@ -3654,6 +3874,7 @@ function renderLD() {
     if (!ibKeep(d12)) continue;              // the tab's AM Date picker
     // This table's own period pick - the chosen day, week or month.
     if (!pdKeep(t12pd, d12)) continue;
+    if (!rngKeep('t12', d12)) continue;   // this table's own range
     if (!dowKeep(t12st, d12)) continue;      // this table's weekday
 
     if (!monKeep(t12st, d12)) continue;      // this table's AM Date
@@ -4030,12 +4251,14 @@ renderCards();
 // ring back. Each card reads from the block that owns that number, so a
 // card and the table under it cannot disagree.
 function renderICards() {
-  // Calls, from the volume rows: [dayIdx, answered, agentMissed,
+  // Calls, from the volume rows: [dayIdx, segIdx, answered, agentMissed,
   // queueWithin, queueAfter]
   const v = [0, 0, 0, 0];
   for (const r of IB.rows) {
     if (!ibKeep(ibDate(r[0]))) continue;
-    for (let i = 0; i < 4; i++) v[i] += r[1 + i];
+    // The cards read every segment: they are the tab's headline, and the
+    // per-table segment pickers narrow their own table, not these.
+    for (let i = 0; i < 4; i++) v[i] += r[2 + i];
   }
   const calls = v[0] + v[1] + v[2] + v[3];
   // Missed inside working hours is the actionable number: a call that
@@ -6189,11 +6412,10 @@ ssBind('acprod', renderActionCards);
 // opens the MOBILE NUMBERS behind it, which is the whole point: a count
 // of unreached callers you cannot dial is just a number.
 //
-// Built from cb.work, one row per missed NUMBER:
-//   [number, dayIdx, attempts, reached, waitSecs]
-// Keyed off the same miss-to-callback walk as the Speed of First
-// Callback table above, so the two cannot disagree about who was missed.
-const WL = D.cb.work || [];
+// Built from cb.work - declared up by the Speed of First Callback table,
+// which reads the same rows: one row per missed NUMBER, keyed off the
+// same miss-to-callback walk, so the two cannot disagree about who was
+// missed.
 
 // The four buckets v2 uses. Each is a different failure, and they want
 // different things done about them, which is why they are four cards
@@ -6437,7 +6659,8 @@ const HB_SHORT = ['Answered', 'Agent missed',
 // rate, shaded by how far it falls - the point is to find the hour that
 // goes dark, not to read a precise number out of a cell.
 const hmpd = pdInit();
-const hmst = { gran: 'month', dow: new Set(), mon: new Set(), lim: K_LIMIT };
+const hmst = { gran: 'month', dow: new Set(), mon: new Set(), seg: new Set(),
+               lim: K_LIMIT };
 
 document.getElementById('hm_filters').innerHTML =
   '<div class="fg" style="flex:0 0 auto"><span class="fl">View by</span>' +
@@ -6449,9 +6672,14 @@ document.getElementById('hm_filters').innerHTML =
   '</div></div>' +
   pdMarkup('hmpd', hmpd, IB.days) +
   monMarkup('hm', hmst) +
-  dowMarkup('hm', hmst);
+  dowMarkup('hm', hmst) +
+  segMarkup('hm', hmst) +
+  rangeMarkup('hm', IB_DAY_MIN, IB_DAY_MAX);
 pdBind('hmpd', hmpd, IB.days, () => renderHM());
 ssBind('hmdow', () => renderHM());
+// This table's own range, independent of the tab-wide one above.
+(rangeRedraws.hm || (rangeRedraws.hm = [])).push(() => renderHM());
+ssBind('hmseg', () => renderHM());
 ssBind('hmmon', () => renderHM());
 
 const HM_DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -6475,7 +6703,9 @@ function renderHM() {
     const d = ibDate(r[0]);
     if (!ibKeep(d)) continue;
     // This table's own period pick - the chosen day, week or month.
+    if (!rngKeep('hm', d)) continue;   // this table's own range
     if (!pdKeep(hmpd, d)) continue;
+    if (!segKeep(hmst, r[2])) continue;
     if (!dowKeep(hmst, d)) continue;
     if (!monKeep(hmst, d)) continue;
     // After office hours is counted, not graded: it goes in its own column
@@ -6486,8 +6716,9 @@ function renderHM() {
     let a = acc.get(k);
     if (!a) { a = {}; acc.set(k, a); }
     const c = a[late ? 'late' : r[1]] || (a[late ? 'late' : r[1]] = [0, 0]);
-    const tot = r[2] + r[3] + r[4] + r[5];
-    c[0] += tot; c[1] += r[2];
+    // Buckets start at 3: dayIdx, hour, segIdx come first.
+    const tot = r[3] + r[4] + r[5] + r[6];
+    c[0] += tot; c[1] += r[3];
   }
   const box = document.getElementById('hm_table');
   if (!acc.size) {
@@ -6646,7 +6877,7 @@ document.getElementById('hm_about').innerHTML =
 // splits them. This is the answer to "I am looking at one day, how do I
 // see that day by hour" - pick the day above, read it here.
 const hbpd = pdInit();
-const hbst = { dow: new Set(), mon: new Set(), per: 'total' };
+const hbst = { dow: new Set(), mon: new Set(), seg: new Set(), per: 'total' };
 
 document.getElementById('hb_filters').innerHTML =
   '<div class="fg" style="flex:0 0 auto"><span class="fl">Show</span>' +
@@ -6657,9 +6888,14 @@ document.getElementById('hb_filters').innerHTML =
   '</div></div>' +
   pdMarkup('hbpd', hbpd, IB.days) +
   monMarkup('hb', hbst) +
-  dowMarkup('hb', hbst);
+  dowMarkup('hb', hbst) +
+  segMarkup('hb', hbst) +
+  rangeMarkup('hb', IB_DAY_MIN, IB_DAY_MAX);
 pdBind('hbpd', hbpd, IB.days, () => renderHB());
 ssBind('hbdow', () => renderHB());
+// This table's own range, independent of the tab-wide one above.
+(rangeRedraws.hb || (rangeRedraws.hb = [])).push(() => renderHB());
+ssBind('hbseg', () => renderHB());
 ssBind('hbmon', () => renderHB());
 
 function renderHB() {
@@ -6669,12 +6905,15 @@ function renderHB() {
     const d = ibDate(r[0]);
     if (!ibKeep(d)) continue;
     // This table's own period pick - the chosen day, week or month.
+    if (!rngKeep('hb', d)) continue;   // this table's own range
     if (!pdKeep(hbpd, d)) continue;
+    if (!segKeep(hbst, r[2])) continue;
     if (!dowKeep(hbst, d)) continue;
     if (!monKeep(hbst, d)) continue;
     days.add(d);
     const a = byHour[r[1]] || (byHour[r[1]] = [0, 0, 0, 0]);
-    for (let i = 0; i < 4; i++) a[i] += r[2 + i];
+    // Buckets start at 3: dayIdx, hour, segIdx come first.
+    for (let i = 0; i < 4; i++) a[i] += r[3 + i];
   }
   const box = document.getElementById('hb_table');
   if (!days.size) {
@@ -6769,10 +7008,13 @@ const fnst = { mon: new Set(), dow: new Set() };
 document.getElementById('fn_filters').innerHTML =
   pdMarkup('fnpd', fnpd, IB.days) +
   monMarkup('fn', fnst) +
-  dowMarkup('fn', fnst);
+  dowMarkup('fn', fnst) +
+  rangeMarkup('fn', IB_DAY_MIN, IB_DAY_MAX);
 pdBind('fnpd', fnpd, IB.days, () => renderFN());
 ssBind('fnmon', () => renderFN());
 ssBind('fndow', () => renderFN());
+// This table's own range, independent of the tab-wide one above.
+(rangeRedraws.fn || (rangeRedraws.fn = [])).push(() => renderFN());
 
 function renderFN() {
   // Ported from inbound-dashboard-v2: a ladder of bars, not a table. The
@@ -6787,6 +7029,7 @@ function renderFN() {
     if (!ibKeep(d)) continue;
     // This table's own period pick - the chosen day, week or month.
     if (!pdKeep(fnpd, d)) continue;
+    if (!rngKeep('fn', d)) continue;   // this table's own range
     if (!monKeep(fnst, d)) continue;
     if (!dowKeep(fnst, d)) continue;
     const a = acc[r[1]];
@@ -6964,3 +7207,146 @@ renderFN();
 // Bound last, so the worklist exists before the picker first draws it.
 dpBind(aidp, 'ai_dp', renderAICards);
 renderAICards();
+
+
+// ── Outbound Hourly Breakdown ──────────────────────────────────────────
+//
+// When the Lead Qualification campaign's dials actually get picked up.
+// The Inbound tab asks this of calls coming in; this asks it of calls
+// going out, and both sit on the same 9 AM - 7 PM working window, so an
+// hour that is bad for one can be read against the other.
+//
+// Rows are [dayIdx, hour, dialled, answered], built in the SAME pass
+// over the call records as the callback figures, so this table and the
+// callback ladder can never disagree about a day's dials.
+const OBH = (D.obh && D.obh.rows) || [];
+const OBH_DAYS = (D.obh && D.obh.days) || [];
+const OBH_CAMP = (D.obh && D.obh.campaign) || 'Lead Qualification';
+const OBH_MONTHS = [...new Set(OBH_DAYS.map(d => d.slice(0, 7)))].sort().reverse();
+const OBH_SORTED = [...OBH_DAYS].sort();
+const OBH_MIN = OBH_SORTED[0] || '';
+const OBH_MAX = OBH_SORTED[OBH_SORTED.length - 1] || '';
+
+const obpd = pdInit();
+// This table lives on the Outbound tab and owns every one of its
+// filters: there is no tab-wide inbound strip above it to inherit from.
+const obst = { dow: new Set(), mon: new Set(), per: 'total' };
+// Its AM Date list is the outbound calendar's, not the inbound one's.
+const obMonKeep = day => !obst.mon.size ||
+  obst.mon.has(OBH_MONTHS.indexOf(day.slice(0, 7)));
+
+document.getElementById('ob_filters').innerHTML =
+  '<div class="fg" style="flex:0 0 auto"><span class="fl">Show</span>' +
+  '<div class="seg" data-obper="1">' +
+    '<button class="sg on" data-p="total">Total</button>' +
+    '<button class="sg" data-p="avg">Per day</button>' +
+  '</div></div>' +
+  pdMarkup('obpd', obpd, OBH_DAYS) +
+  ssMarkup('obmon', 'AM Date', 'All months', OBH_MONTHS.map(mLabel), obst, 'mon',
+    'This table only.') +
+  ssMarkup('obdow', 'Weekday', 'All days', IB_DOW, obst, 'dow',
+    'Compares like days against each other \u2014 every Monday against every Tuesday.') +
+  rangeMarkup('ob', OBH_MIN, OBH_MAX);
+
+pdBind('obpd', obpd, OBH_DAYS, () => renderOB());
+ssBind('obmon', () => renderOB());
+ssBind('obdow', () => renderOB());
+(rangeRedraws.ob || (rangeRedraws.ob = [])).push(() => renderOB());
+
+function renderOB() {
+  const byHour = {};
+  const days = new Set();
+  for (const r of OBH) {
+    const d = OBH_DAYS[r[0]];
+    if (!d) continue;
+    if (!rngKeep('ob', d)) continue;
+    if (!pdKeep(obpd, d)) continue;
+    if (!dowKeep(obst, d)) continue;
+    if (!obMonKeep(d)) continue;
+    days.add(d);
+    const a = byHour[r[1]] || (byHour[r[1]] = [0, 0]);
+    a[0] += r[2]; a[1] += r[3];
+  }
+  const box = document.getElementById('ob_table');
+  const note = document.getElementById('ob_note');
+  if (!days.size) {
+    box.innerHTML = '<div class="empty">No ' + esc(OBH_CAMP) +
+      ' calls in this period.</div>';
+    note.textContent = '';
+    return;
+  }
+  const nDays = days.size;
+  const per = obst.per === 'avg';
+  // Per-day figures keep one decimal, for the same reason the inbound
+  // table does: rounding 0.4 dials an hour to 0 reads as "never".
+  const f = v => per ? (Math.round(v / nDays * 10) / 10).toFixed(1) : num(v);
+
+  const grand = [0, 0];
+  for (const h in byHour) { grand[0] += byHour[h][0]; grand[1] += byHour[h][1]; }
+
+  const line = (label, a, cls) => {
+    const unans = a[0] - a[1];
+    return '<tr class="' + cls + '"><td class="c0">' + label + '</td>' +
+      '<td class="num"><b class="cn">' + f(a[0]) + '</b></td>' +
+      '<td class="num">' + f(a[1]) + '</td>' +
+      '<td class="num' + (unans ? ' nz' : '') + '"><b class="cn">' +
+      f(unans) + '</b></td>' +
+      '<td class="num"><b class="cn">' +
+      (a[0] ? Math.round(a[1] / a[0] * 100) : 0) + '%</b></td></tr>';
+  };
+
+  let html = '<table class="dt flat"><thead><tr>' +
+    '<th class="c0">Hour</th>' +
+    '<th class="num">Dialled<span class="hsub">outbound</span></th>' +
+    '<th class="num">Picked up</th><th class="num">No answer</th>' +
+    '<th class="num">Pick-up rate</th></tr></thead><tbody>';
+  html += line('Grand Summary:', grand, 'gs');
+  // Working hours first, then anything outside them folded into one row,
+  // so the Total still equals the headline count.
+  const office = [], outside = [0, 0];
+  let anyOut = false;
+  for (let h = 0; h <= 23; h++) {
+    const a = byHour[h]; if (!a) continue;
+    if (isOffice(h)) office.push([h, a]);
+    else { anyOut = true; outside[0] += a[0]; outside[1] += a[1]; }
+  }
+  for (const [h, a] of office) html += line(hr1(h), a, 'mon');
+  if (anyOut) html += line('Outside ' + hr1(HR_FROM) + '\u2013' + hr1(HR_TO),
+                           outside, 'mon dim');
+  html += '</tbody></table>';
+  box.innerHTML = html;
+
+  note.textContent = num(grand[0]) + ' dialled \u00b7 ' + num(grand[1]) +
+    ' picked up \u00b7 ' +
+    (grand[0] ? Math.round(grand[1] / grand[0] * 100) : 0) + '% \u00b7 ' +
+    nDays + (nDays === 1 ? ' day' : ' days') +
+    (per ? ' \u00b7 shown per day' : '');
+}
+
+document.querySelector('[data-obper="1"]').addEventListener('click', e => {
+  const b = e.target.closest('.sg');
+  if (!b || b.dataset.p === obst.per) return;
+  e.stopPropagation();
+  obst.per = b.dataset.p;
+  b.parentNode.querySelectorAll('.sg').forEach(x => x.classList.toggle('on', x === b));
+  renderOB();
+});
+
+document.getElementById('ob_about').innerHTML =
+  '<b>What this counts.</b> Every <b>' + esc(OBH_CAMP) + '</b> call the ' +
+  'team dialled out, laid out by <b>hour of day</b> \u2014 so the question ' +
+  '\u201cwhen do our calls actually get picked up?\u201d has an answer per ' +
+  'hour rather than per month.' +
+  '<br><br><b>Picked up</b> is the dial the other side answered. ' +
+  '<b>Pick-up rate</b> is that as a share of the hour\u2019s dials, which ' +
+  'is the number to compare across hours \u2014 the raw count mostly ' +
+  'tracks how hard the team was dialling that hour, not how reachable ' +
+  'people were.' +
+  '<br><br><b>Read it against the Inbound Hourly Breakdown.</b> Both use ' +
+  'the same ' + hr1(HR_FROM) + '\u2013' + hr1(HR_TO) + ' working window, ' +
+  'so an hour that is bad for picking up is visible beside an hour that ' +
+  'is bad for getting through.' +
+  '<br><br><b>Per day</b> divides by the number of days in the slice, so a ' +
+  'six-month period reads as a typical day rather than a six-month total.';
+
+renderOB();

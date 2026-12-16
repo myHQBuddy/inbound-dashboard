@@ -1521,8 +1521,12 @@ for n, ms in _miss.items():
     # seconds: the page prints to the minute and this rides on 7k rows.
     _mt = int(first.timestamp() // 60)
     _ats = [int(t.timestamp() // 60) for t in sorted(cs)]
+    # `work` rides along so the reconnect view can honour the same
+    # "Missed during" filter the first-callback table uses: without it
+    # the two measures would answer different populations and could not
+    # be read against each other.
     wl_recs.append((n, first.strftime('%Y-%m-%d'), len(_seq), _rch, wait,
-                    _mt, _ats, _rcw, _rca))
+                    _mt, _ats, _rcw, _rca, work))
 
     # ── callback funnel ───────────────────────────────────────────────
     # Walk this number's callback sequence and record the attempt it
@@ -1569,14 +1573,14 @@ _cdi = {d: i for i, d in enumerate(cb_days)}
 cb_packed = [[_cdi[d], w, k_] for d, w, k_ in cb_recs]
 # [dayIdx, attemptIdx, entered, connected, calledAgain, abandoned]
 # [number, dayIdx, attempts, reached, waitSecs, missMin, [attemptMins],
-#  reconnectSecs, reconnectAttempt].
+#  reconnectSecs, reconnectAttempt, missedInWorkingHours].
 # The number is kept as text: it is an identifier to read and dial, not an
 # integer to do arithmetic on, and leading zeros matter.
 # reconnectSecs/reconnectAttempt are -1 when we never got through; see the
 # reconnect block above for why they are measured off the CONNECT rather
 # than off the first dial.
-wl_packed = [[n, _cdi[d], a, rc, w, mt, ats, rcw, rca]
-             for n, d, a, rc, w, mt, ats, rcw, rca in wl_recs
+wl_packed = [[n, _cdi[d], a, rc, w, mt, ats, rcw, rca, wk]
+             for n, d, a, rc, w, mt, ats, rcw, rca, wk in wl_recs
              if d in _cdi]
 print('callback worklist: %d numbers, %d never called back, %d unreached'
       % (len(wl_packed), sum(1 for r in wl_packed if not r[2]),
