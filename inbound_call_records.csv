@@ -332543,3 +332543,60 @@ bc7ef204-6f20-48fa-af13-6e06a84c2473,2026-12-17,17:32:35,Thursday,17,+9185276205
 7bc0688d-c4a4-46c6-a9fa-bef139a83120,2026-12-17,17:31:52,Thursday,17,+917678019543,,missed,callback,Callback Missed,No,27,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Mumbai,Lead Qualification
 61fa9635-cf38-4b8c-98e1-15c67a9e8501,2026-12-17,17:31:51,Thursday,17,+919324243349,,missed,callback,Callback Missed,No,12,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Mumbai,Lead Qualification
 c7347053-bda0-40cb-9d51-ed3e7363c6a7,2026-12-17,17:31:49,Thursday,17,+919182970173,Nitesh Mishra,answered,callback,Answered,No,41,33,0,,Dialer,Completion,,Completion,+918065074646,Andhra Pradesh & Telangana,Hyderabad Outreach
+HYD14-T5-1797513814.43683,2026-12-17,18:53:34,Thursday,18,+917396541110,Nakul verma,answered,inbound,Answered,No,27,49,2,Incoming Call,Dialer,Outreach Leads,,Outreach Leads,+918065061035,Andhra Pradesh & Telangana,Incoming Campagin
+HYD14-T5-1797513609.43511,2026-12-17,18:50:09,Thursday,18,+919818932823,Nakul verma,answered,inbound,Answered,No,119,233,2,Incoming Call,Dialer,New,AM,AM New,+918065915384,Delhi,Incoming Campagin
+HYD14-T5-1797513420.43342,2026-12-17,18:47:00,Thursday,18,+917396541110,,missed,inbound,Queue Missed - Within Hours,No,29,0,29,Incoming Call,Dialer,,,Queue Missed,+918065074646,Andhra Pradesh & Telangana,Incoming Campagin
+HYD14-T5-1797513063.43038,2026-12-17,18:41:03,Thursday,18,+919763834437,,missed,inbound,Queue Missed - Within Hours,No,29,0,29,Incoming Call,Dialer,,,Queue Missed,+918065072512,Rest of Maharashtra,Incoming Campagin
+HYD14-T5-1797513050.43026,2026-12-17,18:40:50,Thursday,18,+919987798111,,missed,inbound,Queue Missed - Within Hours,No,3,0,3,Incoming Call,Dialer,,,Queue Missed,+918065072512,Mumbai,Incoming Campagin
+HYD14-T5-1797513009.42973,2026-12-17,18:40:09,Thursday,18,+918526530007,,missed,inbound,Queue Missed - Within Hours,No,3,0,3,Incoming Call,Dialer,,,Queue Missed,+918065915384,Tamil Nadu,Incoming Campagin
+HYD14-T5-1797512811.42783,2026-12-17,18:36:51,Thursday,18,+917386318448,Nakul verma,answered,inbound,Answered,No,460,915,2,Incoming Call,Dialer,Query,VO,VO Queries,+918065077886,Andhra Pradesh & Telangana,Incoming Campagin
+de3b3bdd-3647-492e-b6bb-2b31b3cca8e1,2026-12-17,18:58:20,Thursday,18,+919773869980,,missed,callback,Callback Missed,No,20,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Delhi,Lead Qualification
+c77d2e3b-be3b-4259-9861-7426478145f8,2026-12-17,18:57:00,Thursday,18,+919172513064,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Rest of Maharashtra,Lead Qualification
+58f4e3cc-2b1b-4eb4-a3c3-3361f827f9cc,2026-12-17,18:55:59,Thursday,18,+918826591126,,missed,callback,Callback Missed,No,12,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Delhi,Lead Qualification
+19d39936-0209-4cb9-b13d-b134ec1c00e7,2026-12-17,18:55:01,Thursday,18,+918130225828,,missed,callback,Callback Missed,No,13,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Delhi,Lead Qualification
+7b763a1e-fd33-47b3-b2eb-7d8caf2fde02,2026-12-17,18:53:23,Thursday,18,+918880144700,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,North East,Lead Qualification
+e5fd4790-d046-4b81-bef6-922b3e39f9a2,2026-12-17,18:52:29,Thursday,18,+916307070077,,missed,callback,Callback Missed,No,16,0,0,,Dialer,Busy,,Receiver is busy,+918065489902,UP (East),Lead Qualification
+36df4b5e-ba94-450f-b26c-f0ebd57d7642,2026-12-17,18:52:29,Thursday,18,+918368065885,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,,Incoming Campagin
+0dbe49a3-9e3a-4a43-925b-8a54a99e73a7,2026-12-17,18:50:32,Thursday,18,+919896717700,,missed,callback,Callback Missed,No,15,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Haryana,Lead Qualification
+f1eb6eb4-cdcd-4f00-860c-75c498041111,2026-12-17,18:49:24,Thursday,18,+918168451011,Jyoti Singh,answered,callback,Answered,No,13,6,0,,Dialer,Voice Mail,,Voice Mail,+918065489902,Haryana,Lead Qualification
+374e3174-0ef0-4e34-bbe7-f9132f59697a,2026-12-17,18:48:31,Thursday,18,+917073113777,Jyoti Singh,answered,callback,Answered,No,10,5,0,,Dialer,Voice Mail,,Voice Mail,+918065489902,Rajasthan,Lead Qualification
+e9aef4ba-0066-4734-b39d-26a0312f9b1d,2026-12-17,18:48:13,Thursday,18,+917396541110,Nakul verma,answered,callback,Answered,No,13,6,1,,Dialer,Voice Mail,,Voice Mail,+918065061035,Russia,Incoming Campagin
+3cf42d83-0f06-4cad-9377-57878ae440e3,2026-12-17,18:47:28,Thursday,18,+918939693969,Jyoti Singh,answered,callback,Answered,No,15,6,0,,Dialer,Voice Mail,,Voice Mail,+918065489902,Chennai,Lead Qualification
+89874fd0-dc1f-4b3b-8cec-6f20b5f62df0,2026-12-17,18:46:47,Thursday,18,+918526530007,Nakul verma,answered,callback,Answered,No,66,59,0,,Dialer,Other,,Others,+918065061035,Tamil Nadu,Incoming Campagin
+1aedd6aa-735e-4c1c-a427-1fc5dcbc4390,2026-12-17,18:46:09,Thursday,18,+917090077827,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Karnataka,Lead Qualification
+3f498557-f0ef-4fa8-bbdf-0ab4cf864f36,2026-12-17,18:45:25,Thursday,18,+918526530007,Nakul verma,answered,callback,Answered,No,50,39,2,,Dialer,Other,,Others,+918065061035,Hong Kong,Incoming Campagin
+1c410245-f55b-42fd-9489-625e7fc5c94e,2026-12-17,18:45:12,Thursday,18,+918802273055,Jyoti Singh,answered,callback,Answered,No,15,3,0,,Dialer,Voice Mail,,Voice Mail,+918065489902,Delhi,Lead Qualification
+450f9b48-e510-4489-9615-61dda09417f3,2026-12-17,18:44:52,Thursday,18,+919987798111,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065061035,Uzbekistan,Incoming Campagin
+9fe9b14f-a91c-49f8-b143-ef757c782a37,2026-12-17,18:44:45,Thursday,18,+919763834437,Nakul verma,answered,callback,Answered,No,10,3,2,,Dialer,Other,,Others,+918065061035,Mongolia,Incoming Campagin
+d871cde3-ea38-41cc-a321-44236660b859,2026-12-17,18:43:53,Thursday,18,+919456447377,Jyoti Singh,answered,callback,Answered,No,13,11,0,,Dialer,Voice Mail,,Voice Mail,+918065489902,UP (West),Lead Qualification
+b0941487-b46d-4c58-9dee-a2415ac4c137,2026-12-17,18:42:57,Thursday,18,+917002754633,Jyoti Singh,answered,callback,Answered,No,19,2,0,,Dialer,Voice Mail,,Voice Mail,+918065489902,Assam,Lead Qualification
+af353a76-a547-4b41-ad43-74dbb9296124,2026-12-17,18:42:22,Thursday,18,+919799406682,,missed,callback,Callback Missed,No,11,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Rajasthan,Lead Qualification
+b0115fb1-bb1c-46bf-af34-fe896495a421,2026-12-17,18:41:20,Thursday,18,+919779068196,,missed,callback,Callback Missed,No,25,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Punjab,Lead Qualification
+ea61135b-16a4-41b4-b80c-83338df21ee0,2026-12-17,18:40:44,Thursday,18,+919845622300,,missed,callback,Callback Missed,No,28,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Karnataka,Lead Qualification
+a8189374-8473-4408-b7e0-9342ddf5f126,2026-12-17,18:39:37,Thursday,18,+919876679729,Jyoti Singh,answered,callback,Answered,No,17,15,0,,Dialer,Voice Mail,,Voice Mail,+918065489902,Punjab,Lead Qualification
+fb99fff0-391b-40c9-a656-3cfffecdce7f,2026-12-17,18:38:45,Thursday,18,+919705120299,,missed,callback,Callback Missed,No,23,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Andhra Pradesh & Telangana,Lead Qualification
+1e7cbb4b-dd67-47ec-9a72-fe991d307e55,2026-12-17,18:37:42,Thursday,18,+917838633369,,missed,callback,Callback Missed,No,17,0,0,,Dialer,Busy,,Receiver is busy,+918065489902,Delhi,Lead Qualification
+7d1d4be5-0615-4d56-8f89-63f01f77c3f6,2026-12-17,18:36:10,Thursday,18,+919811636710,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Delhi,Lead Qualification
+249dcdb1-326f-4119-956f-313e649e5cd9,2026-12-17,18:34:30,Thursday,18,+917011355918,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Delhi,Lead Qualification
+ce747434-c3e9-4565-a923-1e9c1ebf6463,2026-12-17,18:33:27,Thursday,18,+918746020613,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,Karnataka,Lead Qualification
+750bd306-9f4d-44a3-be3c-19cc62d9231e,2026-12-17,18:32:49,Thursday,18,+918796860936,,missed,callback,Callback Missed,No,16,0,0,,Dialer,Busy,,Receiver is Busy,+918065489902,,Lead Qualification
+39bbeeb9-2a13-41ad-8810-dff3ff16aede,2026-12-17,18:32:16,Thursday,18,+919164543456,Jyoti Singh,answered,callback,Answered,No,17,14,0,,Dialer,Voice Mail,,Voice Mail,+918065489902,Karnataka,Lead Qualification
+HYD14-T5-1797524294.47238,2026-12-17,21:48:14,Thursday,21,+919834130232,,missed,inbound,Queue Missed - After Hours,Yes,8,0,0,,Auto Attendant: After office Hours,,,,+918065076198,Rest of Maharashtra,
+HYD14-T5-1797523837.47185,2026-12-17,21:40:37,Thursday,21,+919960236909,,missed,inbound,Queue Missed - After Hours,Yes,6,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Rest of Maharashtra,
+HYD14-T5-1797523573.47163,2026-12-17,21:36:13,Thursday,21,+919673352203,,missed,inbound,Queue Missed - After Hours,Yes,6,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Rest of Maharashtra,
+HYD14-T5-1797522451.46981,2026-12-17,21:17:31,Thursday,21,+919999483005,,missed,inbound,Queue Missed - After Hours,Yes,12,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Delhi,
+HYD14-T5-1797521558.46880,2026-12-17,21:02:38,Thursday,21,+919663502572,,missed,inbound,Queue Missed - After Hours,Yes,0,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
+HYD14-T5-1797521465.46863,2026-12-17,21:01:05,Thursday,21,+918068233803,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
+HYD14-T5-1797519722.46418,2026-12-17,20:32:02,Thursday,20,+919880041200,,missed,inbound,Queue Missed - After Hours,Yes,13,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
+HYD14-T5-1797519038.46293,2026-12-17,20:20:38,Thursday,20,+918019766470,,missed,inbound,Queue Missed - After Hours,Yes,5,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Andhra Pradesh & Telangana,
+HYD14-T5-1797519018.46284,2026-12-17,20:20:18,Thursday,20,+918068233803,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
+HYD14-T5-1797518649.46127,2026-12-17,20:14:09,Thursday,20,+918802763688,,missed,inbound,Queue Missed - After Hours,Yes,7,0,0,,Auto Attendant: After office Hours,,,,+918065077214,Delhi,
+HYD14-T5-1797518521.46114,2026-12-17,20:12:01,Thursday,20,+918800807052,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Delhi,
+HYD14-T5-1797518350.45690,2026-12-17,20:09:10,Thursday,20,+919866423151,,missed,inbound,Queue Missed - After Hours,Yes,2,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Andhra Pradesh & Telangana,
+HYD14-T5-1797517458.45400,2026-12-17,19:54:18,Thursday,19,+919819852927,,missed,inbound,Queue Missed - After Hours,Yes,13,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Mumbai,
+HYD14-T5-1797516694.45164,2026-12-17,19:41:34,Thursday,19,+919999384444,,missed,inbound,Queue Missed - After Hours,Yes,6,0,0,,Auto Attendant: After office Hours,,,,+918065903257,Delhi,
+HYD14-T5-1797516097.44857,2026-12-17,19:31:37,Thursday,19,+919711176936,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065077214,Delhi,
+HYD14-T5-1797515486.44617,2026-12-17,19:21:26,Thursday,19,+919136299551,,missed,inbound,Queue Missed - After Hours,Yes,9,0,0,,Auto Attendant: After office Hours,,,,+918065077886,Mumbai,
+HYD14-T5-1797515316.44573,2026-12-17,19:18:36,Thursday,19,+918409095011,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065903257,Bihar & Jharkhand,
+HYD14-T5-1797514517.44154,2026-12-17,19:05:17,Thursday,19,+919252276597,,missed,inbound,Queue Missed - After Hours,Yes,4,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Rajasthan,
+HYD14-T5-1797514225.44045,2026-12-17,19:00:25,Thursday,19,+919252276597,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Rajasthan,
