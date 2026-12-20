@@ -337527,3 +337527,51 @@ HYD14-T5-1797732147.143739,2026-12-20,07:32:27,Sunday,7,+917738834385,,missed,in
 HYD14-T5-1797731279.143718,2026-12-20,07:17:59,Sunday,7,+917738834385,,missed,inbound,Queue Missed - After Hours,Yes,4,0,0,,Auto Attendant: After office Hours,,,,+918065072148,Mumbai,
 HYD14-T5-1797731252.143715,2026-12-20,07:17:32,Sunday,7,+917738834385,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065072148,Mumbai,
 HYD14-T5-1797731232.143710,2026-12-20,07:17:12,Sunday,7,+917738834385,,missed,inbound,Queue Missed - After Hours,Yes,14,0,0,,Auto Attendant: After office Hours,,,,+918065072148,Mumbai,
+HYD14-T5-1797740870.144813,2026-12-20,09:57:50,Sunday,9,+917042898086,Nitesh Mishra,answered,inbound,Answered,No,41,15,34,Incoming Call,Dialer,Other,,Others,+918065915384,Delhi,Incoming Campagin
+6f56b460-efdf-4144-9d40-b56856c965a0,2026-12-20,10:30:03,Sunday,10,+919991750348,Yash Bisht,answered,callback,Answered,No,50,37,0,,Dialer,Completion,,Completion,+918065488276,Haryana,Lead Qualification
+f39b9519-36af-4bc7-9582-617312852442,2026-12-20,10:28:18,Sunday,10,+919811161900,Yash Bisht,answered,callback,Answered,No,28,4,0,,Dialer,Voice Mail,,Voice Mail,+918065488276,Delhi,Lead Qualification
+14ad4fbb-6915-4588-b5b0-ed8d535d133a,2026-12-20,10:27:16,Sunday,10,+919811161900,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065488276,Delhi,Lead Qualification
+db46c8d7-ea8f-4ecb-8957-3ebf3589901f,2026-12-20,10:26:25,Sunday,10,+919810130548,Yash Bisht,answered,callback,Answered,No,12,4,0,,Dialer,Voice Mail,,Voice Mail,+918065488276,Delhi,Lead Qualification
+a86a98e6-d50f-47da-a73e-f27c7d0610b2,2026-12-20,10:23:48,Sunday,10,+919540979191,Nitesh Mishra,answered,callback,Answered,No,10,6,0,,Dialer,Other,,Others,+918065061035,Delhi,Incoming Campagin
+6d61c54b-8995-4bc5-b054-5649443d32eb,2026-12-20,10:23:12,Sunday,10,+919899904466,Yash Bisht,answered,callback,Answered,No,102,90,0,,Dialer,Undisposed,,Undisposed,+918065488276,Delhi,Lead Qualification
+8812d8bd-0f9b-4522-933f-491628afe60c,2026-12-20,10:23:01,Sunday,10,+917738834385,Nitesh Mishra,answered,callback,Answered,No,34,9,0,,Dialer,Other,,Others,+918065061035,Mumbai,Incoming Campagin
+0ac5d1ec-45b8-4382-9f3e-d0534775f070,2026-12-20,10:22:22,Sunday,10,+918979065592,,missed,callback,Callback Missed,No,25,0,0,,Dialer,Other,,Others,+918065061035,UP (West),Incoming Campagin
+c174b1cf-0bff-4941-aa9f-60163592dec7,2026-12-20,10:21:31,Sunday,10,+919998762881,Nitesh Mishra,answered,callback,Answered,No,25,13,0,,Dialer,Existing,AM,AM Existing,+918065061035,Gujarat,Incoming Campagin
+2a02e173-9de5-4ae0-a6fe-c8bc1de93014,2026-12-20,10:20:40,Sunday,10,+919608913013,,missed,callback,Callback Missed,No,15,0,0,,Dialer,Existing,VO,VO Existing,+918065061035,Bihar & Jharkhand,Incoming Campagin
+c83944e5-5693-4ed2-b198-b97d18d7fc52,2026-12-20,10:19:25,Sunday,10,+919632535662,Nitesh Mishra,answered,callback,Answered,No,46,32,0,,Dialer,Existing,OD,OD Existing,+918065061035,Karnataka,Incoming Campagin
+211c3545-d919-4de0-aeaf-0df1ac142277,2026-12-20,10:18:31,Sunday,10,+918861554869,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Other,,Others,+918065061035,Karnataka,Incoming Campagin
+bed22da7-0c3b-4510-8bad-a2486d25980a,2026-12-20,10:17:12,Sunday,10,+919910367344,Yash Bisht,answered,callback,Answered,No,212,205,0,,Dialer,Completion,,Completion,+918065488276,Delhi,Lead Qualification
+2eb4890c-2368-4f4c-9668-9b14d42fd5ca,2026-12-20,10:15:59,Sunday,10,+916289775125,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065488276,Kolkata,Lead Qualification
+4206a44d-6f5e-4537-ae50-f43e502430b5,2026-12-20,10:14:58,Sunday,10,+919825129991,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065488276,Gujarat,Lead Qualification
+79022910-93d3-46b8-b4e5-22215058b2cb,2026-12-20,10:14:00,Sunday,10,+917040402953,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065488276,Rest of Maharashtra,Lead Qualification
+447f2c09-ca7b-4a4b-badb-67a093c906ba,2026-12-20,10:12:00,Sunday,10,09599470807,,missed,callback,Callback Missed,No,16,0,0,,Dialer,No Answer,,No Answer,+918065061035,Delhi,Incoming Campagin
+be71cee2-9c82-4e25-a315-1f83ab1664ad,2026-12-20,10:11:38,Sunday,10,+917000136015,Yash Bisht,answered,callback,Answered,No,80,62,0,,Dialer,Completion,,Completion,+918065488276,Madhya Pradesh & Chhattisgarh,Lead Qualification
+ea146020-0b84-4006-b39c-385ceb4839c0,2026-12-20,10:11:28,Sunday,10,09004684373,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065061035,Mumbai,Incoming Campagin
+9eccfba0-ea04-4d55-ba3e-1c063c225675,2026-12-20,10:11:15,Sunday,10,+916362146796,,missed,callback,Callback Missed,No,2,0,0,,Dialer,No Answer,,No Answer,+918065488276,Karnataka,Lead Qualification
+34090c71-92d5-468f-b254-ce7f27f4378a,2026-12-20,10:10:56,Sunday,10,09839861776,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,UP (East),Incoming Campagin
+e973daff-5a49-4bda-aa78-df0d3134f268,2026-12-20,10:10:31,Sunday,10,09152146135,,missed,callback,Callback Missed,No,23,0,0,,Dialer,No Answer,,No Answer,+918065061035,Mumbai,Incoming Campagin
+66b13df5-8d91-4c28-81c3-efc0aa043932,2026-12-20,10:10:02,Sunday,10,09702846068,,missed,callback,Callback Missed,No,27,0,0,,Dialer,No Answer,,No Answer,+918065061035,Mumbai,Incoming Campagin
+e7a04e0f-fe47-4dd5-9020-5c5c7a7c23d2,2026-12-20,10:09:30,Sunday,10,09642275678,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,Andhra Pradesh & Telangana,Incoming Campagin
+55c60236-d019-44a5-902d-d01de4c14411,2026-12-20,10:09:27,Sunday,10,+919353038133,,missed,callback,Callback Missed,No,3,0,0,,Dialer,No Answer,,No Answer,+918065488276,Karnataka,Lead Qualification
+1bb8df08-87ea-411b-8cde-c41f00b0de60,2026-12-20,10:09:14,Sunday,10,08178488157,,missed,callback,Callback Missed,No,15,0,0,,Dialer,No Answer,,No Answer,+918065061035,Delhi,Incoming Campagin
+053be59d-002c-4bc8-9cd2-09b8d5f730dc,2026-12-20,10:08:51,Sunday,10,09564659426,,missed,callback,Callback Missed,No,21,0,0,,Dialer,No Answer,,No Answer,+918065061035,Rest of West Bengal,Incoming Campagin
+76f4022e-7723-481c-8a93-7c0faaa128d7,2026-12-20,10:08:44,Sunday,10,+919920352019,Yash Bisht,answered,callback,Answered,No,20,13,0,,Dialer,Disconnected,,Disconnected,+918065488276,Mumbai,Lead Qualification
+ad0f2880-f900-49b3-b439-64bca7fa2ab8,2026-12-20,10:08:19,Sunday,10,09990000654,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,Delhi,Incoming Campagin
+9b13e899-5a41-4318-81c9-03614c2dfceb,2026-12-20,10:08:07,Sunday,10,+917678471184,,missed,callback,Callback Missed,No,10,0,0,,Dialer,Busy,,Receiver is Busy,+918065488276,Delhi,Lead Qualification
+670f96cd-3ea6-4ad0-8d50-f41c55851dfa,2026-12-20,10:07:48,Sunday,10,01206126427,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,UP (West),Incoming Campagin
+84544d97-0db3-41ea-ac53-b4c3c29bce20,2026-12-20,10:07:16,Sunday,10,09911698238,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,Delhi,Incoming Campagin
+98225f7b-899e-4ab5-9c35-033d483860ef,2026-12-20,10:06:54,Sunday,10,+919741614860,,missed,callback,Callback Missed,No,3,0,0,,Dialer,Busy,,Receiver is Busy,+918065488276,Karnataka,Lead Qualification
+b1cbe704-4f5c-4a07-9480-d8dcab73f23d,2026-12-20,10:06:44,Sunday,10,08069435186,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,Karnataka,Incoming Campagin
+6133d738-93cb-42f7-90ce-5479e2b152f3,2026-12-20,10:06:20,Sunday,10,09540979191,Nitesh Mishra,answered,callback,Answered,No,9,5,2,,Dialer,Other,,Others,+918065061035,Delhi,Incoming Campagin
+8347a66d-6f31-4b08-89e2-7860fd31c089,2026-12-20,10:05:48,Sunday,10,09960236909,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,Rest of Maharashtra,Incoming Campagin
+85af75c2-8a0a-49da-9d90-1d57f5d2d481,2026-12-20,10:05:30,Sunday,10,07814616181,,missed,callback,Callback Missed,No,16,0,0,,Dialer,No Answer,,No Answer,+918065061035,Punjab,Incoming Campagin
+eb549669-75f1-4711-8e6a-c2a40be29588,2026-12-20,10:05:02,Sunday,10,+918418841814,Yash Bisht,answered,callback,Answered,No,98,88,0,,Dialer,Completion,,Completion,+918065488276,UP (East),Lead Qualification
+d1b4f452-28ad-4131-a24f-61ddfcb1ad9a,2026-12-20,10:04:40,Sunday,10,09790033533,Nitesh Mishra,answered,callback,Answered,No,41,27,2,,Dialer,Existing,VO,VO Existing,+918065061035,Tamil Nadu,Incoming Campagin
+e5592f72-98f2-4c09-92a1-834a72ff5aa6,2026-12-20,10:04:26,Sunday,10,08800254694,,missed,callback,Callback Missed,No,13,0,0,,Dialer,No Answer,,No Answer,+918065061035,Delhi,Incoming Campagin
+0de1628b-433a-4a02-b0c3-1fedb9e86370,2026-12-20,10:04:15,Sunday,10,+919540979191,Yash Bisht,answered,callback,Answered,No,6,3,0,,Dialer,Voice Mail,,Voice Mail,+918065488276,Delhi,Lead Qualification
+d214bf3a-a35d-4b8d-8aa1-20e54913f50c,2026-12-20,10:03:54,Sunday,10,09560614067,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061035,Delhi,Incoming Campagin
+6dd59866-c35a-4f0c-b74f-c9a94a900a78,2026-12-20,10:03:53,Sunday,10,04169708235,,missed,callback,Callback Missed,No,0,0,0,,Dialer,No Answer,,No Answer,+918065061035,Tamil Nadu,Incoming Campagin
+b02db1d3-1b85-416e-ad8d-39a89e3a03e5,2026-12-20,10:03:11,Sunday,10,+918095948777,Yash Bisht,answered,callback,Answered,No,38,25,0,,Dialer,Disconnected,,Disconnected,+918065488276,Karnataka,Lead Qualification
+ff60da75-68e5-4b84-b35a-566c8fd61950,2026-12-20,10:02:52,Sunday,10,+918095948777,,missed,callback,Callback Missed,No,3,0,0,,Dialer,System Failure,,System Failure,+918065488276,Karnataka,Lead Qualification
+93681b65-330d-4d96-bd5b-b98d24d51456,2026-12-20,10:02:24,Sunday,10,09632535662,Nitesh Mishra,answered,callback,Answered,No,73,65,2,,Dialer,Existing,OD,OD Existing,+918065061035,Karnataka,Incoming Campagin
+8855ff0e-1036-4801-9474-25c756d01266,2026-12-20,09:58:48,Sunday,9,09608913013,Nitesh Mishra,answered,callback,Answered,No,204,184,2,,Dialer,New,VO,VO New,+918065061035,Bihar & Jharkhand,Incoming Campagin
