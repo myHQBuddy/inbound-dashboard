@@ -337520,3 +337520,10 @@ HYD14-T5-1797688200.140230,2026-12-19,19:20:00,Saturday,19,+919998762881,,missed
 HYD14-T5-1797687245.139941,2026-12-19,19:04:05,Saturday,19,+919608913013,,missed,inbound,Queue Missed - After Hours,Yes,17,0,0,,Auto Attendant: After office Hours,,,,+918065903257,Bihar & Jharkhand,
 HYD14-T5-1797687199.139918,2026-12-19,19:03:19,Saturday,19,+919632535662,,missed,inbound,Queue Missed - After Hours,Yes,10,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
 HYD14-T5-1797699218.142704,2026-12-19,22:23:38,Saturday,22,+918068233810,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
+HYD14-T5-1797738221.144564,2026-12-20,09:13:41,Sunday,9,+919540979191,,missed,inbound,Queue Missed - Within Hours,No,42,0,42,Incoming Call,Dialer,,,Queue Missed,+918065076198,Delhi,Incoming Campagin
+40a7bc77-c83d-4ee5-969a-da8dd9aa98a8,2026-12-20,09:02:08,Sunday,9,08979065592,,dropped,callback,Callback Missed,No,37,0,15,,Dialer,Call Drop,,Call Drop,+918065061035,UP (West),Incoming Campagin
+8405a4be-13e3-403c-81b1-9cb16e93ac36,2026-12-20,09:01:38,Sunday,9,07738834385,Nitesh Mishra,answered,callback,Answered,No,19,9,2,,Dialer,Other,,Others,+918065061035,Mumbai,Incoming Campagin
+HYD14-T5-1797732147.143739,2026-12-20,07:32:27,Sunday,7,+917738834385,,missed,inbound,Queue Missed - After Hours,Yes,12,0,0,,Auto Attendant: After office Hours,,,,+918065072148,Mumbai,
+HYD14-T5-1797731279.143718,2026-12-20,07:17:59,Sunday,7,+917738834385,,missed,inbound,Queue Missed - After Hours,Yes,4,0,0,,Auto Attendant: After office Hours,,,,+918065072148,Mumbai,
+HYD14-T5-1797731252.143715,2026-12-20,07:17:32,Sunday,7,+917738834385,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065072148,Mumbai,
+HYD14-T5-1797731232.143710,2026-12-20,07:17:12,Sunday,7,+917738834385,,missed,inbound,Queue Missed - After Hours,Yes,14,0,0,,Auto Attendant: After office Hours,,,,+918065072148,Mumbai,
