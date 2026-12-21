@@ -338070,3 +338070,35 @@ eef6417e-3a49-4964-8223-7e3c9df62d61,2026-12-20,17:33:09,Sunday,17,+918928862196
 7ac0167e-30bd-4b40-8400-b9661c887327,2026-12-20,18:58:04,Sunday,18,+919472709259,Nakul verma,answered,callback,Answered,No,51,45,0,,Dialer,Existing,VO,VO Existing,+918065061035,Bihar & Jharkhand,Incoming Campagin
 HYD14-T5-1797778872.157328,2026-12-20,20:31:12,Sunday,20,+919033066027,,missed,inbound,Queue Missed - After Hours,Yes,7,0,0,,Auto Attendant: After office Hours,,,,+918065061037,Gujarat,
 HYD14-T5-1797773753.156422,2026-12-20,19:05:53,Sunday,19,+916396723021,,missed,inbound,Queue Missed - After Hours,Yes,12,0,0,,Auto Attendant: After office Hours,,,,+918065077214,UP (West),
+HYD14-T5-1797824856.533,2026-12-21,09:17:36,Monday,9,+919958464226,,missed,inbound,Queue Missed - Within Hours,No,10,0,11,Incoming Call,Dialer,,,Queue Missed,+918065076198,Delhi,Incoming Campagin
+HYD14-T5-1797824740.516,2026-12-21,09:15:40,Monday,9,+918851795771,Gagan Preet,answered,inbound,Answered,No,227,276,90,Incoming Call,Dialer,New,AM,AM New,+918065076198,Delhi,Incoming Campagin
+HYD14-T5-1797824674.500,2026-12-21,09:14:34,Monday,9,+919962337342,Gagan Preet,answered,inbound,Answered,No,149,287,6,Incoming Call,Dialer,Query,OD,OD Queries,+918065915384,Chennai,Incoming Campagin
+HYD14-T5-1797824621.493,2026-12-21,09:13:41,Monday,9,+919962337342,Gagan Preet,answered,inbound,Answered,No,47,76,10,Incoming Call,Dialer,Query,OD,OD Queries,+918065915384,Chennai,Incoming Campagin
+6c743c09-d340-4bbb-853f-c42ef6822237,2026-12-21,09:30:50,Monday,9,09564659426,,missed,callback,Callback Missed,No,22,0,0,,Dialer,Busy,,Receiver is busy,+918065061035,Rest of West Bengal,Incoming Campagin
+7e5134ba-5641-4d96-abda-a2930765dfe8,2026-12-21,09:30:31,Monday,9,09990000654,,missed,callback,Callback Missed,No,18,0,0,,Dialer,Busy,,Receiver is busy,+918065061035,Delhi,Incoming Campagin
+1806ef27-825a-443b-8a4c-47a0589322c5,2026-12-21,09:30:00,Monday,9,01206126427,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,UP (West),Incoming Campagin
+9076f95b-3afd-46b1-978e-e0a9aea2b7f3,2026-12-21,09:29:44,Monday,9,09911698238,,missed,callback,Callback Missed,No,15,0,0,,Dialer,Busy,,Receiver is Busy,+918065061035,Delhi,Incoming Campagin
+bc655751-1515-4501-90b5-920d80af8f88,2026-12-21,09:29:12,Monday,9,08069435186,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Karnataka,Incoming Campagin
+1c859bf1-21c3-46b1-b86b-3d586543b6e5,2026-12-21,09:26:32,Monday,9,09899123467,,dropped,callback,Callback Missed,No,25,0,16,,Dialer,Call Drop,,Call Drop,+918065061035,Delhi,Incoming Campagin
+54cb6571-8cae-48e5-a876-9e6cda391073,2026-12-21,09:26:20,Monday,9,09958464226,Gagan Preet,answered,callback,Answered,No,155,143,1,,Dialer,Existing,AM,AM Existing,+918065061035,Delhi,Incoming Campagin
+7bae5547-6382-4a8e-b96a-e583187891bf,2026-12-21,09:25:55,Monday,9,09560614067,Gagan Preet,answered,callback,Answered,No,17,8,1,,Dialer,Existing,VO,VO Existing,+918065061035,Delhi,Incoming Campagin
+5b4e0c77-5d10-43d0-a7d5-89d498eb7b3a,2026-12-21,09:25:54,Monday,9,04169708235,,missed,callback,Callback Missed,No,0,0,0,,Dialer,No Answer,,No Answer,+918065061035,Tamil Nadu,Incoming Campagin
+0657b5a3-2574-4236-a622-f3b3625df34b,2026-12-21,09:25:22,Monday,9,06396723021,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,UP (West),Incoming Campagin
+e3e4f482-09df-4c69-b663-e178a653356f,2026-12-21,09:24:33,Monday,9,09033066027,Gagan Preet,answered,callback,Answered,No,40,15,3,,Dialer,Did Not Respond,,Did Not Respond,+918065061035,Gujarat,Incoming Campagin
+fcadb0bc-d219-4623-8ba4-79c8d801f0a5,2026-12-21,09:24:10,Monday,9,09270174209,,missed,callback,Callback Missed,No,21,0,0,,Dialer,No Answer,,No Answer,+918065061035,Rest of Maharashtra,Incoming Campagin
+ccc61999-3f9c-40f6-8b4b-9f7a4a62c89e,2026-12-21,09:23:38,Monday,9,09082879273,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,UP (West),Incoming Campagin
+a5fff593-0b89-47a9-8080-548ba87be75e,2026-12-21,09:23:24,Monday,9,06207304050,,missed,callback,Callback Missed,No,13,0,0,,Dialer,No Answer,,No Answer,+918065061035,Bihar & Jharkhand,Incoming Campagin
+0bfe2858-37af-4dba-b84a-8cfc63739de1,2026-12-21,09:22:47,Monday,9,09493629659,Gagan Preet,answered,callback,Answered,No,24,5,2,,Dialer,Existing,VO,VO Existing,+918065061035,Andhra Pradesh & Telangana,Incoming Campagin
+9c656b0e-f457-4740-9521-6965f74ce5bc,2026-12-21,09:22:15,Monday,9,07019055377,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061035,Karnataka,Incoming Campagin
+9d665d22-5d70-4f26-a9fb-88f71d15a715,2026-12-21,09:19:32,Monday,9,09342736910,Gagan Preet,answered,callback,Answered,No,157,146,2,,Dialer,New,VO,VO New,+918065061035,Tamil Nadu,Incoming Campagin
+57c69079-3ae2-4f86-b455-2a908216ab4b,2026-12-21,09:10:45,Monday,9,09962337342,Gagan Preet,answered,callback,Answered,No,175,161,3,,Dialer,Query,OD,OD Queries,+918065061035,Chennai,Incoming Campagin
+HYD14-T5-1797824088.446,2026-12-21,09:04:48,Monday,9,+919899123467,,missed,inbound,Queue Missed - Within Hours,No,0,0,0,,Dialer: Inbound Team,,,,+918065074646,Delhi,
+HYD14-T5-1797823485.415,2026-12-21,08:54:45,Monday,8,+919962337342,,missed,inbound,Queue Missed - After Hours,Yes,6,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Chennai,
+HYD14-T5-1797822769.394,2026-12-21,08:42:49,Monday,8,+919342736910,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Tamil Nadu,
+HYD14-T5-1797820474.238,2026-12-21,08:04:34,Monday,8,+917019055377,,missed,inbound,Queue Missed - After Hours,Yes,3,0,0,,Auto Attendant: After office Hours,,,,+918065076198,Karnataka,
+HYD14-T5-1797819452.199,2026-12-21,07:47:32,Monday,7,+917738834385,,missed,inbound,Queue Missed - After Hours,Yes,7,0,0,,Auto Attendant: After office Hours,,,,+918065072148,Mumbai,
+HYD14-T5-1797819122.187,2026-12-21,07:42:02,Monday,7,+919493629659,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065903257,Andhra Pradesh & Telangana,
+HYD14-T5-1797817423.95,2026-12-21,07:13:43,Monday,7,+918068233810,,missed,inbound,Queue Missed - After Hours,Yes,10,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
+HYD14-T5-1797787266.158943,2026-12-20,22:51:06,Sunday,22,+916207304050,,missed,inbound,Queue Missed - After Hours,Yes,8,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Bihar & Jharkhand,
+HYD14-T5-1797782536.158627,2026-12-20,21:32:16,Sunday,21,+919082879273,,missed,inbound,Queue Missed - After Hours,Yes,8,0,0,,Auto Attendant: After office Hours,,,,+918065076198,UP (West),
+HYD14-T5-1797782368.158614,2026-12-20,21:29:28,Sunday,21,+919270174209,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Rest of Maharashtra,
