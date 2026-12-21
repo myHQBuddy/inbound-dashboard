@@ -339665,3 +339665,35 @@ c22f8e67-d9e6-43b2-9e9c-7f754d947789,2026-12-21,15:31:27,Monday,15,09866423151,,
 8e7433bc-28b5-4548-b285-6f57fc232016,2026-12-21,15:31:26,Monday,15,09866423151,,missed,callback,Callback Missed,No,20,0,0,,Dialer,No Answer,,No Answer,+918065061034,Andhra Pradesh & Telangana,Incoming Campagin
 bd7bc6b2-d857-460d-abbb-3a217edeec61,2026-12-21,15:31:25,Monday,15,09866423151,,missed,callback,Callback Missed,No,20,0,0,,Dialer,No Answer,,No Answer,+918065061034,Andhra Pradesh & Telangana,Incoming Campagin
 cce26138-fed5-4e2c-8299-36b64ffcc569,2026-12-21,15:31:23,Monday,15,09866423151,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Andhra Pradesh & Telangana,Incoming Campagin
+HYD14-T5-1797850517.32312,2026-12-21,16:25:17,Monday,16,+918068233813,Sushmita pathak,answered,inbound,Answered,No,51,99,2,Incoming Call,Dialer,Other,,Others,+918065915384,Karnataka,Incoming Campagin
+HYD14-T5-1797850322.32104,2026-12-21,16:22:02,Monday,16,+919082280442,Akansha,answered,inbound,Answered,No,147,289,2,Incoming Call,Dialer,New,VO,VO New,+918065915384,UP (West),Incoming Campagin
+HYD14-T5-1797850115.31768,2026-12-21,16:18:35,Monday,16,+919841381575,Anuj Yadav,answered,inbound,Answered,No,22,41,2,Incoming Call,Dialer,Other,,Others,+918065074646,Chennai,Incoming Campagin
+HYD14-T5-1797849971.31518,2026-12-21,16:16:11,Monday,16,+919958735202,Gagan Preet,answered,inbound,Answered,No,55,109,1,Incoming Call,Dialer,Existing,VO,VO Existing,+918065074646,Delhi,Incoming Campagin
+HYD14-T5-1797849689.31171,2026-12-21,16:11:29,Monday,16,+918179767362,Sushmita pathak,answered,inbound,Answered,No,178,352,2,Incoming Call,Dialer,Query,VO,VO Queries,+918065915384,Andhra Pradesh & Telangana,Incoming Campagin
+HYD14-T5-1797849634.31095,2026-12-21,16:10:34,Monday,16,+917396943126,Gagan Preet,answered,inbound,Answered,No,129,255,2,Incoming Call,Dialer,New,AM,AM New,+918065077214,Andhra Pradesh & Telangana,Incoming Campagin
+HYD14-T5-1797849606.31050,2026-12-21,16:10:06,Monday,16,+919082018460,Sushmita pathak,answered,inbound,Answered,No,21,37,2,Incoming Call,Dialer,Other,,Others,+918065077214,UP (West),Incoming Campagin
+HYD14-T5-1797849154.30456,2026-12-21,16:02:34,Monday,16,+917217645014,Gagan Preet,answered,inbound,Answered,No,24,47,1,Incoming Call,Dialer,Other,,Others,+918065915384,UP (West),Incoming Campagin
+HYD14-T5-1797849043.30308,2026-12-21,16:00:43,Monday,16,+919448105130,Akansha,answered,inbound,Answered,No,3,1,2,Incoming Call,Dialer,Existing,VO,VO Existing,+918065061034,Karnataka,Incoming Campagin
+HYD14-T5-1797848628.29671,2026-12-21,15:53:48,Monday,15,+918068233803,Sushmita pathak,answered,inbound,Answered,No,67,131,2,Incoming Call,Dialer,Other,,Others,+918065915384,Karnataka,Incoming Campagin
+HYD14-T5-1797848150.28930,2026-12-21,15:45:50,Monday,15,+918087168732,Gagan Preet,answered,inbound,Answered,No,31,60,1,Incoming Call,Dialer,Existing,VO,VO Existing,+918065061034,Rest of Maharashtra,Incoming Campagin
+ac9a758e-85b5-4d10-bb95-cd3aa29a42a5,2026-12-21,16:28:32,Monday,16,03185287533,,missed,callback,Callback Missed,No,1,0,0,,Dialer,Unallocated,,Unallocated Number,+918065061034,,Incoming Campagin
+048704da-d968-416e-98e7-ab524d81c1fe,2026-12-21,16:22:04,Monday,16,09082280442,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065061034,UP (West),Incoming Campagin
+1133d060-93dd-4406-84ab-6e04f47cfb82,2026-12-21,16:18:37,Monday,16,09841381575,Gagan Preet,answered,callback,Answered,No,61,54,1,,Dialer,Existing,VO,VO Existing,+918065061034,Chennai,Incoming Campagin
+14e8a245-a593-431a-a284-322828770921,2026-12-21,16:16:12,Monday,16,09958735202,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065061034,Delhi,Incoming Campagin
+d3bb2e9d-e5b1-47ba-be4f-8c8f0afc3f00,2026-12-21,16:12:51,Monday,16,08179767362,Akansha,answered,callback,Answered,No,47,16,1,,Dialer,Existing,VO,VO Existing,+918065061034,Andhra Pradesh & Telangana,Incoming Campagin
+6ea9a4e4-c2b6-4501-a850-e76d0e4ab144,2026-12-21,16:10:37,Monday,16,07396943126,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065061034,Andhra Pradesh & Telangana,Incoming Campagin
+1adc9fc0-259e-485a-b889-4c5fd4230b5b,2026-12-21,16:10:07,Monday,16,09082018460,Akansha,answered,callback,Answered,No,173,157,2,,Dialer,New,OD,OD New,+918065061034,UP (West),Incoming Campagin
+c7424bbc-8238-46d1-ba2b-0ae30ea41224,2026-12-21,16:02:39,Monday,16,07217645014,,missed,callback,Callback Missed,No,29,0,0,,Dialer,No Answer,,No Answer,+918065061034,UP (West),Incoming Campagin
+5abf5b1b-4fb2-4e2d-a8ed-6704eed2ed91,2026-12-21,16:02:39,Monday,16,07217645014,,missed,callback,Callback Missed,No,12,0,0,,Dialer,No Answer,,No Answer,+918065061034,UP (West),Incoming Campagin
+0d8de401-2e86-4868-923b-272e92654b6f,2026-12-21,16:00:59,Monday,16,09448105130,,missed,callback,Callback Missed,No,20,0,0,,Dialer,No Answer,,No Answer,+918065061034,Karnataka,Incoming Campagin
+f977d772-a4f9-4c5e-90d0-4f8f5d4d6eb2,2026-12-21,16:00:57,Monday,16,09448105130,,missed,callback,Callback Missed,No,20,0,0,,Dialer,No Answer,,No Answer,+918065061034,Karnataka,Incoming Campagin
+928ec90a-a117-42c5-a474-515e3c6b8ba5,2026-12-21,16:00:56,Monday,16,09448105130,,missed,callback,Callback Missed,No,25,0,0,,Dialer,No Answer,,No Answer,+918065061034,Karnataka,Incoming Campagin
+6b28fe413db22c960225,2026-12-21,15:54:01,Monday,15,+918068233803,,missed,callback,Callback Missed,No,0,0,0,,Dialer,Number in Account DND List,,Number in Account DND List,+918065061034,,Incoming Campagin
+dbf19e29-31f9-4dd2-a3ca-50d8e5083207,2026-12-21,15:54:01,Monday,15,08068233803,Gagan Preet,answered,callback,Answered,No,5,3,2,,Dialer,Undisposed,,Undisposed,+918065061034,Karnataka,Incoming Campagin
+6b28fe3d326e98840995,2026-12-21,15:53:57,Monday,15,+918068233803,,missed,callback,Callback Missed,No,0,0,0,,Dialer,Number in Account DND List,,Number in Account DND List,+918065061034,,Incoming Campagin
+6b28fe3b3374bc106730,2026-12-21,15:53:55,Monday,15,+918068233803,,missed,callback,Callback Missed,No,0,0,0,,Dialer,Number in Account DND List,,Number in Account DND List,+918065061034,,Incoming Campagin
+6b28fe3a37ced8306346,2026-12-21,15:53:54,Monday,15,+918068233803,,missed,callback,Callback Missed,No,0,0,0,,Dialer,Number in Account DND List,,Number in Account DND List,+918065061034,,Incoming Campagin
+06415de5-dd20-4fe2-af84-c017b91bc968,2026-12-21,15:53:54,Monday,15,08068233803,Akansha,answered,callback,Answered,No,7,5,2,,Dialer,Other,,Others,+918065061034,Karnataka,Incoming Campagin
+6b28fe393b645c800866,2026-12-21,15:53:53,Monday,15,+918068233803,,missed,callback,Callback Missed,No,0,0,0,,Dialer,Number in Account DND List,,Number in Account DND List,+918065061034,,Incoming Campagin
+51bd9fd2-45d6-48bb-b119-28f9157e8419,2026-12-21,15:53:53,Monday,15,08068233803,Gagan Preet,answered,callback,Answered,No,5,4,1,,Dialer,Other,,Others,+918065061034,Karnataka,Incoming Campagin
+8bbeffd1-8bfc-4e2b-a8cc-9b0a5de68cc9,2026-12-21,15:50:56,Monday,15,07678326904,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065061034,Delhi,Incoming Campagin
