@@ -344493,3 +344493,56 @@ HYD14-T5-1798037061.150761,2026-12-23,20:14:21,Wednesday,20,+919532559557,,misse
 HYD14-T5-1798035071.149684,2026-12-23,19:41:11,Wednesday,19,+919971941055,,missed,inbound,Queue Missed - After Hours,Yes,11,0,0,,Auto Attendant: After office Hours,,,,+918065076198,Delhi,
 HYD14-T5-1798033410.149039,2026-12-23,19:13:30,Wednesday,19,+919958704566,,missed,inbound,Queue Missed - After Hours,Yes,8,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Delhi,
 HYD14-T5-1798033062.148709,2026-12-23,19:07:42,Wednesday,19,+919810192253,,missed,inbound,Queue Missed - After Hours,Yes,11,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Delhi,
+HYD14-T5-1798084705.994,2026-12-24,09:28:25,Thursday,9,+919011155521,Gagan Preet,answered,inbound,Answered,No,124,199,25,Incoming Call,Dialer,Existing,AM,AM Existing,+918065915384,Rest of Maharashtra,Incoming Campagin
+HYD14-T5-1798084324.914,2026-12-24,09:22:04,Thursday,9,+916382199661,,missed,inbound,Queue Missed - Within Hours,No,149,0,149,Incoming Call,Dialer,,,Queue Missed,+918065915384,Tamil Nadu,Incoming Campagin
+HYD14-T5-1798084303.910,2026-12-24,09:21:43,Thursday,9,+919370082444,Gagan Preet,answered,inbound,Answered,No,285,542,15,Incoming Call,Dialer,Existing,VO,VO Existing,+918065074646,Rest of Maharashtra,Incoming Campagin
+HYD14-T5-1798084236.900,2026-12-24,09:20:36,Thursday,9,+919819286939,,missed,inbound,Queue Missed - Within Hours,No,1,0,1,Incoming Call,Dialer,,,Queue Missed,+918065915384,Mumbai,Incoming Campagin
+HYD14-T5-1798084147.886,2026-12-24,09:19:07,Thursday,9,+919422033227,Gagan Preet,answered,inbound,Answered,No,120,235,2,Incoming Call,Dialer,New,OD,OD New,+918065915384,,Incoming Campagin
+HYD14-T5-1798083402.748,2026-12-24,09:06:42,Thursday,9,+919819286939,Gagan Preet,answered,inbound,Answered,No,86,159,7,Incoming Call,Dialer,Query,OD,OD Queries,+918065915384,Mumbai,Incoming Campagin
+HYD14-T5-1798083397.743,2026-12-24,09:06:37,Thursday,9,+919011155521,Gagan Preet,answered,inbound,Answered,No,2,1,2,Incoming Call,Dialer,Other,,Others,+918065915384,Rest of Maharashtra,Incoming Campagin
+HYD14-T5-1798083384.738,2026-12-24,09:06:24,Thursday,9,+919819286939,Gagan Preet,answered,inbound,Answered,No,2,3,1,Incoming Call,Dialer,Other,,Others,+918065915384,Mumbai,Incoming Campagin
+300520e9-aa6f-454d-87a8-fea7ff6be5e7,2026-12-24,09:31:06,Thursday,9,09266503421,,missed,callback,Callback Missed,No,14,0,0,,Dialer,Busy,,Receiver is busy,+918065061034,Delhi,Incoming Campagin
+b04742a7-60c8-4b7d-bf4e-e4bf00ff06d3,2026-12-24,09:30:37,Thursday,9,09873700701,Gagan Preet,answered,callback,Answered,No,36,28,2,,Dialer,Existing,VO,VO Existing,+918065061034,Delhi,Incoming Campagin
+d7e779f9-b392-4b2b-8fca-b8fdd939036b,2026-12-24,09:30:34,Thursday,9,07986712354,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Punjab,Incoming Campagin
+a4a9e205-0650-4e18-a0a2-f6c1639001ae,2026-12-24,09:26:38,Thursday,9,06382199661,Gagan Preet,answered,callback,Answered,No,127,117,2,,Dialer,New,OD,OD New,+918065061034,Tamil Nadu,Incoming Campagin
+8ff1fdd8-dd37-476a-b11c-d6aa6310664e,2026-12-24,09:21:14,Thursday,9,09599305597,Gagan Preet,answered,callback,Answered,No,27,6,2,,Dialer,Existing,AM,AM Existing,+918065061034,Delhi,Incoming Campagin
+a2973ea8-67e0-4424-913c-0d97af0d9d45,2026-12-24,09:18:59,Thursday,9,09990066309,,missed,callback,Callback Missed,No,28,0,0,,Dialer,Busy,,Receiver is busy,+918065061034,Delhi,Incoming Campagin
+870cc632-e737-411e-b1ac-29ce28bbe32f,2026-12-24,09:17:14,Thursday,9,09471083897,Gagan Preet,answered,callback,Answered,No,99,88,2,,Dialer,Existing,VO,VO Existing,+918065061034,Bihar & Jharkhand,Incoming Campagin
+3a72daf2-e834-45d0-b350-153fa7160d2d,2026-12-24,09:16:42,Thursday,9,09324031667,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Mumbai,Incoming Campagin
+4bdb7194-3537-4335-ba23-de5f5ee2a6b5,2026-12-24,09:16:29,Thursday,9,08068233834,Gagan Preet,answered,callback,Answered,No,7,6,1,,Dialer,Other,,Others,+918065061034,Karnataka,Incoming Campagin
+5585a8f5-85fc-45ad-b7f5-96e76e4e2235,2026-12-24,09:16:13,Thursday,9,09999358933,,missed,callback,Callback Missed,No,15,0,0,,Dialer,Busy,,Receiver is busy,+918065061034,Delhi,Incoming Campagin
+9270deaa-a3c8-458c-85ba-5442e0eb99ee,2026-12-24,09:15:41,Thursday,9,09821587650,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Mumbai,Incoming Campagin
+8c57e918-3d52-408f-946b-fd5449821c6c,2026-12-24,09:15:09,Thursday,9,09840109007,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Tamil Nadu,Incoming Campagin
+1e4b847e-a2ee-4ba4-b97e-c08594ed5ada,2026-12-24,09:14:53,Thursday,9,09252276597,,missed,callback,Callback Missed,No,15,0,0,,Dialer,Busy,,Receiver is Busy,+918065061034,Rajasthan,Incoming Campagin
+a8fc5b62-e1ca-40ed-acaa-53dae09a6339,2026-12-24,09:14:21,Thursday,9,09960236909,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Rest of Maharashtra,Incoming Campagin
+bdf306ba-eec6-4a86-8d34-b0e8dceb3533,2026-12-24,09:14:06,Thursday,9,08800254694,,missed,callback,Callback Missed,No,15,0,0,,Dialer,Busy,,Receiver is busy,+918065061034,Delhi,Incoming Campagin
+7c8b5387-e84f-4f7a-bc64-1e0a43728834,2026-12-24,09:13:34,Thursday,9,09890906048,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Rest of Maharashtra,Incoming Campagin
+3dd0e648-c700-4d8f-920f-33277bd14010,2026-12-24,09:13:03,Thursday,9,09673352203,,missed,callback,Callback Missed,No,30,0,0,,Dialer,Busy,,Receiver is Busy,+918065061034,Rest of Maharashtra,Incoming Campagin
+f283208c-a35d-4410-99d3-bf3f433fef11,2026-12-24,09:13:02,Thursday,9,04169708235,,missed,callback,Callback Missed,No,1,0,0,,Dialer,Unallocated,,Unallocated Number,+918065061034,Tamil Nadu,Incoming Campagin
+b2124d16-901b-4a43-a6a8-cb04c77ef7b1,2026-12-24,09:12:41,Thursday,9,09466824357,,missed,callback,Callback Missed,No,20,0,0,,Dialer,Busy,,Receiver is Busy,+918065061034,Haryana,Incoming Campagin
+e4ddcf5f-bcdd-4c69-9af2-61596a3a26f8,2026-12-24,09:12:09,Thursday,9,07044360514,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Kolkata,Incoming Campagin
+4c96bc7d-1041-4ecf-adfa-aca0b53a6561,2026-12-24,09:11:37,Thursday,9,09342736910,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Tamil Nadu,Incoming Campagin
+46dca639-93b6-4d0a-9108-5919a0840963,2026-12-24,09:11:36,Thursday,9,0.42071E+11,,missed,callback,Callback Missed,No,0,0,0,,Dialer,No Answer,,No Answer,+918065061034,,Incoming Campagin
+615558d0-f9be-4046-addb-cecb09f80889,2026-12-24,09:11:21,Thursday,9,09328317234,,missed,callback,Callback Missed,No,13,0,0,,Dialer,No Answer,,No Answer,+918065061034,Gujarat,Incoming Campagin
+d99df038-a53e-42a4-bb14-7efe157ad28c,2026-12-24,09:10:47,Thursday,9,09591190501,Gagan Preet,answered,callback,Answered,No,29,26,2,,Dialer,Voice Mail,,Voice Mail,+918065061034,Karnataka,Incoming Campagin
+bc7765e9-5c2a-4952-bdff-4449230613d6,2026-12-24,09:10:31,Thursday,9,08510010053,,missed,callback,Callback Missed,No,15,0,0,,Dialer,Busy,,Receiver is busy,+918065061034,Andhra Pradesh & Telangana,Incoming Campagin
+fdcc96db-080a-4870-8fd8-32f3ccf5ecd1,2026-12-24,09:09:59,Thursday,9,09990587560,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Delhi,Incoming Campagin
+c969b7cd-1d04-46dc-a128-5e4782f397cd,2026-12-24,09:09:38,Thursday,9,09789735525,Gagan Preet,answered,callback,Answered,No,10,6,2,,Dialer,Voice Mail,,Voice Mail,+918065061034,Tamil Nadu,Incoming Campagin
+4b282290-6941-493a-9665-da79a1776329,2026-12-24,09:09:06,Thursday,9,07028126878,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Rest of Maharashtra,Incoming Campagin
+ab6f6764-cb17-49cf-9f3d-ec041c26c844,2026-12-24,09:08:46,Thursday,9,09909109929,,missed,callback,Callback Missed,No,20,0,0,,Dialer,Busy,,Receiver is Busy,+918065061034,Gujarat,Incoming Campagin
+f50139bf-1673-4c58-a042-e45ee9aab9c2,2026-12-24,09:08:28,Thursday,9,09810192253,,missed,callback,Callback Missed,No,17,0,0,,Dialer,Busy,,Receiver is busy,+918065061034,Delhi,Incoming Campagin
+2390dbb6-8fa9-4c4f-a41b-5de41000c233,2026-12-24,09:06:23,Thursday,9,09958704566,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Delhi,Incoming Campagin
+53292db6-015e-4b22-8c55-9fc62544b679,2026-12-24,09:05:47,Thursday,9,09532559557,Gagan Preet,answered,callback,Answered,No,26,5,2,,Dialer,Voice Mail,,Voice Mail,+918065061034,UP (East),Incoming Campagin
+069a8e89-842e-4ebc-a52f-19020a64a068,2026-12-24,09:05:15,Thursday,9,07982076637,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065061034,Delhi,Incoming Campagin
+18061687-ab27-445e-8613-839f1ea1acbb,2026-12-24,09:04:55,Thursday,9,07947068220,,missed,callback,Callback Missed,No,18,0,0,,Dialer,No Answer,,No Answer,+918065061034,Gujarat,Incoming Campagin
+cb6a7bd0-6e2f-4366-a121-ff3808351efe,2026-12-24,09:04:16,Thursday,9,07799500038,Gagan Preet,answered,callback,Answered,No,29,8,2,,Dialer,Voice Mail,,Voice Mail,+918065061034,Andhra Pradesh & Telangana,Incoming Campagin
+23da068a-7299-4ed2-9007-d137f619d6ef,2026-12-24,09:03:19,Thursday,9,09981800007,Gagan Preet,answered,callback,Answered,No,41,16,1,,Dialer,Existing,VO,VO Existing,+918065061034,Madhya Pradesh & Chhattisgarh,Incoming Campagin
+91485b3d-cf9d-41ae-84e0-26ba1e7ad274,2026-12-24,09:02:47,Thursday,9,09166076391,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Rajasthan,Incoming Campagin
+ff229a21-bf08-4f1a-b2f5-b949f3a8ee14,2026-12-24,09:01:34,Thursday,9,08448799453,Gagan Preet,answered,callback,Answered,No,65,57,1,,Dialer,Existing,VO,VO Existing,+918065061034,Delhi,Incoming Campagin
+d94fc35c-d434-4ef3-a36c-1f2685be4a62,2026-12-24,09:00:54,Thursday,9,06392451900,Gagan Preet,answered,callback,Answered,No,35,28,1,,Dialer,Voice Mail,,Voice Mail,+918065061034,UP (East),Incoming Campagin
+e4747bf1-24db-4472-9208-edc35d36b319,2026-12-24,09:00:22,Thursday,9,08850519566,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065061034,Mumbai,Incoming Campagin
+HYD14-T5-1798079376.331,2026-12-24,07:59:36,Thursday,7,+918850519566,,missed,inbound,Queue Missed - After Hours,Yes,13,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Mumbai,
+HYD14-T5-1798078733.283,2026-12-24,07:48:53,Thursday,7,+919990057560,,missed,inbound,Queue Missed - After Hours,Yes,1,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Delhi,
+HYD14-T5-1798057524.153931,2026-12-24,01:55:24,Thursday,1,+916392451900,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065077214,UP (East),
+HYD14-T5-1798049670.153303,2026-12-23,23:44:30,Wednesday,23,+918448799453,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Delhi,
+HYD14-T5-1798048363.153202,2026-12-23,23:22:43,Wednesday,23,+919166076391,,missed,inbound,Queue Missed - After Hours,Yes,12,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Rajasthan,
