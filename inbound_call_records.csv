@@ -346835,3 +346835,16 @@ b36bccce-8e13-4b3e-8100-138312957ee1,2026-12-25,13:36:01,Friday,13,+919457752680
 5aae8f5a-406f-4d57-a6db-558f15cade0d,2026-12-25,13:33:31,Friday,13,+918801545736,Rakhi,answered,callback,Answered,No,144,139,0,,Dialer,Completion,,Completion,+918065488189,Andhra Pradesh & Telangana,Lead Qualification
 29cdaf1a-7c0d-421b-9c4f-32c66b413b7e,2026-12-25,13:33:19,Friday,13,+919899491591,,missed,callback,Callback Missed,No,8,0,0,,Dialer,Busy,,Receiver is Busy,+918065488189,Delhi,Lead Qualification
 2eb2df69-7f36-4adb-ad97-0b5cccaf6cd8,2026-12-25,13:33:07,Friday,13,+918866902463,,missed,callback,Callback Missed,No,7,0,0,,Dialer,Busy,,Receiver is Busy,+918065488189,Gujarat,Lead Qualification
+HYD14-T5-1798192249.56567,2026-12-25,15:20:49,Friday,15,+919834835765,Gagan Preet,answered,inbound,Answered,No,52,102,2,Incoming Call,Dialer,Other,,Others,+918065915384,Rest of Maharashtra,Incoming Campagin
+HYD14-T5-1798191084.56117,2026-12-25,15:01:24,Friday,15,+916305665542,Gagan Preet,answered,inbound,Answered,No,97,166,14,Incoming Call,Dialer,Existing,AM,AM Existing,+918065077214,Andhra Pradesh & Telangana,Incoming Campagin
+HYD14-T5-1798191022.56105,2026-12-25,15:00:22,Friday,15,+917709481904,,missed,inbound,Queue Missed - Within Hours,No,44,0,44,Incoming Call,Dialer,,,Queue Missed,+918065076198,Rest of Maharashtra,Incoming Campagin
+HYD14-T5-1798190997.56093,2026-12-25,14:59:57,Friday,14,+919958637351,Gagan Preet,answered,inbound,Answered,No,93,181,2,Incoming Call,Dialer,Other,,Others,+918065077886,Delhi,Incoming Campagin
+HYD14-T5-1798190342.55870,2026-12-25,14:49:02,Friday,14,+919137474218,Gagan Preet,answered,inbound,Answered,No,61,119,2,Incoming Call,Dialer,Existing,VO,VO Existing,+918065074646,Mumbai,Incoming Campagin
+HYD14-T5-1798189960.55732,2026-12-25,14:42:40,Friday,14,+919354799090,Gagan Preet,answered,inbound,Answered,No,100,195,2,Incoming Call,Dialer,Existing,VO,VO Existing,+918065915384,Delhi,Incoming Campagin
+HYD14-T5-1798189717.55629,2026-12-25,14:38:37,Friday,14,+917483347771,Gagan Preet,answered,inbound,Answered,No,66,61,36,Incoming Call,Dialer,Other,,Others,+918065915384,Karnataka,Incoming Campagin
+HYD14-T5-1798189684.55623,2026-12-25,14:38:04,Friday,14,+917483347771,,missed,inbound,Queue Missed - Within Hours,No,2,0,2,Incoming Call,Dialer,,,Queue Missed,+918065915384,Karnataka,Incoming Campagin
+HYD14-T5-1798189616.55582,2026-12-25,14:36:56,Friday,14,+919591033303,,missed,inbound,Queue Missed - Within Hours,No,114,0,114,Incoming Call,Dialer,,,Queue Missed,+918065077214,Karnataka,Incoming Campagin
+HYD14-T5-1798189605.55576,2026-12-25,14:36:45,Friday,14,+918700951840,Gagan Preet,answered,inbound,Answered,No,140,280,1,Incoming Call,Dialer,Existing,AM,AM Existing,+918065077214,Delhi,Incoming Campagin
+f0f095be-8441-470d-83bd-f06a89a5d7e7,2026-12-25,15:20:50,Friday,15,09834835765,,missed,callback,Callback Missed,No,21,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Rest of Maharashtra,Incoming Campagin
+8dc49210-10f5-4585-be3c-0ee68a547184,2026-12-25,15:03:10,Friday,15,07709481904,,missed,callback,Callback Missed,No,21,0,0,,Dialer,No Answer,,No Answer,+918065067967,Rest of Maharashtra,Incoming Campagin
+75f7e40d-d567-4f2a-beab-0b62b62269f3,2026-12-25,14:39:54,Friday,14,09591033303,,missed,callback,Callback Missed,No,21,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Karnataka,Incoming Campagin
