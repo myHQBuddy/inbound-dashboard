@@ -346453,3 +346453,13 @@ ef54ca38-1ef7-4f05-acf7-d2a986bf5a8c,2026-12-25,09:03:33,Friday,9,09736343333,Ga
 6152848f-f8b5-4a55-ab93-e11e6019905d,2026-12-25,09:00:22,Friday,9,09355518886,Gagan Preet,answered,callback,Answered,No,23,7,2,,Dialer,Voice Mail,,Voice Mail,+918065061034,Delhi,Incoming Campagin
 b8abace9-6525-4572-a5d5-eec66dadd7f2,2026-12-25,09:00:19,Friday,9,09866601199,,missed,callback,Callback Missed,No,1,0,0,,Dialer,No Answer,,No Answer,+918065061034,Andhra Pradesh & Telangana,Incoming Campagin
 HYD14-T5-1798169168.47022,2026-12-25,08:56:08,Friday,8,+919866601199,,missed,inbound,Queue Missed - After Hours,Yes,12,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Andhra Pradesh & Telangana,
+HYD14-T5-1798174881.48008,2026-12-25,10:31:21,Friday,10,+917845102466,,missed,inbound,Queue Missed - Within Hours,No,4,0,4,Incoming Call,Dialer,,,Queue Missed,+918065077214,Tamil Nadu,Incoming Campagin
+HYD14-T5-1798174369.47786,2026-12-25,10:22:49,Friday,10,+918291994418,Gagan Preet,answered,inbound,Answered,No,21,37,3,Incoming Call,Dialer,Other,,Others,+918065915384,Mumbai,Incoming Campagin
+HYD14-T5-1798174065.47738,2026-12-25,10:17:45,Friday,10,+918828315264,Gagan Preet,answered,inbound,Answered,No,4,5,2,Incoming Call,Dialer,Other,,Others,+918065915384,Mumbai,Incoming Campagin
+HYD14-T5-1798172601.47493,2026-12-25,09:53:21,Friday,9,+917217806034,Gagan Preet,answered,inbound,Answered,No,117,233,1,Incoming Call,Dialer,Existing,AM,AM Existing,+918065077214,UP (West),Incoming Campagin
+HYD14-T5-1798171866.47398,2026-12-25,09:41:06,Friday,9,+917974949103,Gagan Preet,answered,inbound,Answered,No,146,225,33,Incoming Call,Dialer,Existing,AM,AM Existing,+918065077886,Madhya Pradesh & Chhattisgarh,Incoming Campagin
+HYD14-T5-1798171605.47351,2026-12-25,09:36:45,Friday,9,+919866601199,Gagan Preet,answered,inbound,Answered,No,286,569,2,Incoming Call,Dialer,New,VO,VO New,+918065061034,Andhra Pradesh & Telangana,Incoming Campagin
+d370bb5b-2bed-4565-b613-771583603eba,2026-12-25,10:29:50,Friday,10,09920061500,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Mumbai,Incoming Campagin
+fc65005c-ce18-49de-ab83-8f4ebf6a0b84,2026-12-25,10:23:41,Friday,10,+918291994418,Gagan Preet,answered,callback,Answered,No,136,124,0,,Dialer,Existing,VO,VO Existing,+918065061034,Mumbai,Incoming Campagin
+3a50485b-7bcc-4ff1-a723-57ea623a356d,2026-12-25,10:22:51,Friday,10,08291994418,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Mumbai,Incoming Campagin
+e16fd542-b6e2-4b63-981b-0588441fbfa7,2026-12-25,09:41:40,Friday,9,07974949103,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Madhya Pradesh & Chhattisgarh,Incoming Campagin
