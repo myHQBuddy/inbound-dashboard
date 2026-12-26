@@ -347201,3 +347201,37 @@ HYD14-T5-1798206012.62273,2026-12-25,19:10:12,Friday,19,+918879972962,,missed,in
 HYD14-T5-1798205999.62268,2026-12-25,19:09:59,Friday,19,+918879972962,,missed,inbound,Queue Missed - After Hours,Yes,1,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Mumbai,
 HYD14-T5-1798205839.62248,2026-12-25,19:07:19,Friday,19,+918449320203,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065915384,UP (West),
 HYD14-T5-1798205485.62191,2026-12-25,19:01:25,Friday,19,+919094161712,,missed,inbound,Queue Missed - After Hours,Yes,13,0,0,,Auto Attendant: After office Hours,,,,+918065077886,Chennai,
+HYD14-T5-1798257342.65642,2026-12-26,09:25:42,Saturday,9,+919000669666,Akansha,answered,inbound,Answered,No,65,129,1,Incoming Call,Dialer,Existing,VO,VO Existing,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+HYD14-T5-1798257126.65611,2026-12-26,09:22:06,Saturday,9,+919021277607,Akansha,answered,inbound,Answered,No,86,173,1,Incoming Call,Dialer,New,OD,OD New,+918065915384,Rest of Maharashtra,Incoming Campagin
+a982b055-d5ee-4cc8-8150-aa7285560f3e,2026-12-26,09:22:07,Saturday,9,09021277607,,missed,callback,Callback Missed,No,20,0,0,,Dialer,No Answer,,No Answer,+918065067967,Rest of Maharashtra,Incoming Campagin
+606a02ab-b9ce-42d9-8134-5315b4d94c58,2026-12-26,09:20:59,Saturday,9,07330970139,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+fc796d56-0f2d-4d1a-b2c2-54b43fa01dba,2026-12-26,09:20:34,Saturday,9,09789953348,,missed,callback,Callback Missed,No,25,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Tamil Nadu,Incoming Campagin
+95954a42-75c8-4d03-b079-db48ca1c61d2,2026-12-26,09:20:02,Saturday,9,01205076747,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065067967,UP (West),Incoming Campagin
+08df3d17-542e-4e0c-b2ff-2fd10ce43e63,2026-12-26,09:19:30,Saturday,9,01205076747,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065067967,UP (West),Incoming Campagin
+aac8029e-e750-4cf3-9a37-8d6dcb61a276,2026-12-26,09:18:58,Saturday,9,07845102466,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Tamil Nadu,Incoming Campagin
+78bcf965-3204-43ef-a5d2-8c2210a8d401,2026-12-26,09:18:12,Saturday,9,09392361608,Akansha,answered,callback,Answered,No,38,14,3,,Dialer,Voice Mail,,Voice Mail,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+cfe94a07-92b8-4981-86aa-9470757093a7,2026-12-26,09:17:49,Saturday,9,07709481904,,missed,callback,Callback Missed,No,21,0,0,,Dialer,No Answer,,No Answer,+918065067967,Rest of Maharashtra,Incoming Campagin
+85213532-8797-4535-8c5e-8004f4d46c52,2026-12-26,09:17:17,Saturday,9,09000669666,Akansha,answered,callback,Answered,No,21,17,1,,Dialer,Voice Mail,,Voice Mail,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+0b89ff59-6126-4fda-9126-02c01cb58750,2026-12-26,09:15:17,Saturday,9,09058928521,Akansha,answered,callback,Answered,No,106,89,1,,Dialer,New,VO,VO New,+918065067967,UP (West),Incoming Campagin
+c27814cb-786e-4556-97f7-a6c417fe26e9,2026-12-26,09:14:50,Saturday,9,07947068220,,missed,callback,Callback Missed,No,2,0,0,,Dialer,No Answer,,No Answer,+918065067967,Gujarat,Incoming Campagin
+a3a8715c-23ac-4beb-9976-042bed5656c9,2026-12-26,09:14:28,Saturday,9,07387868226,Akansha,answered,callback,Answered,No,41,18,2,,Dialer,Voice Mail,,Voice Mail,+918065067967,Rest of Maharashtra,Incoming Campagin
+1698b1b0-c1a4-496f-86f3-150ec20cb754,2026-12-26,09:14:06,Saturday,9,09094161712,,missed,callback,Callback Missed,No,22,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Chennai,Incoming Campagin
+4258203c-3071-4e83-95b4-486d5aa43490,2026-12-26,09:13:48,Saturday,9,08449320203,,dropped,callback,Callback Missed,No,19,0,16,,Dialer,Call Drop,,Call Drop,+918065067967,UP (West),Incoming Campagin
+ae5c5a2d-4e16-4802-8dd9-d6d6cc9a0711,2026-12-26,09:13:25,Saturday,9,08879972962,Akansha,answered,callback,Answered,No,36,12,1,,Dialer,Existing,AM,AM Existing,+918065067967,Mumbai,Incoming Campagin
+9401b046-6f92-42f1-a243-874b52733159,2026-12-26,09:11:28,Saturday,9,09211351685,Akansha,answered,callback,Answered,No,105,77,2,,Dialer,Other,,Others,+918065067967,,Incoming Campagin
+5249f09d-d9d7-41c7-8bfe-cbf2eae98448,2026-12-26,09:11:06,Saturday,9,07349328944,,missed,callback,Callback Missed,No,22,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Karnataka,Incoming Campagin
+f64562bb-6f73-4f7a-b5eb-096ce649233c,2026-12-26,09:10:34,Saturday,9,08826495111,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065067967,Delhi,Incoming Campagin
+bc241692-bcc5-4604-9a55-c81b192808f8,2026-12-26,09:10:02,Saturday,9,09515135273,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+0933fca7-d735-4b70-bc5c-f5309b6e8878,2026-12-26,09:09:38,Saturday,9,09029382938,,missed,callback,Callback Missed,No,22,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Mumbai,Incoming Campagin
+729f0420-8986-49d4-b61c-5b564c499f59,2026-12-26,09:08:20,Saturday,9,09172216279,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065067967,Rest of Maharashtra,Incoming Campagin
+eddc10b7-afe2-4715-a51a-e2979c966108,2026-12-26,09:08:01,Saturday,9,08149152195,Akansha,answered,callback,Answered,No,88,70,2,,Dialer,Existing,VO,VO Existing,+918065067967,Rest of Maharashtra,Incoming Campagin
+cb4b8078-05a0-4d50-83ef-508a4441c51b,2026-12-26,09:07:29,Saturday,9,07500974777,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,UP (West),Incoming Campagin
+374c2d9e-caf4-4924-be6b-011d894d2479,2026-12-26,09:06:01,Saturday,9,09646755007,Akansha,answered,callback,Answered,No,80,60,2,,Dialer,Existing,VO,VO Existing,+918065067967,Punjab,Incoming Campagin
+2091176f-603e-4be1-8498-97d34b2b3e4a,2026-12-26,09:05:38,Saturday,9,07600000121,Akansha,answered,callback,Answered,No,15,2,2,,Dialer,Existing,AM,AM Existing,+918065067967,Gujarat,Incoming Campagin
+f50ed64a-8791-4ef3-b335-ec30b0a6dac0,2026-12-26,09:05:06,Saturday,9,09336269612,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065067967,UP (East),Incoming Campagin
+a72540da-966a-46b9-8965-48fdd7343e55,2026-12-26,09:03:29,Saturday,9,09153177755,Akansha,answered,callback,Answered,No,89,67,1,,Dialer,Existing,VO,VO Existing,+918065067967,Bihar & Jharkhand,Incoming Campagin
+b21b5bfe-bd90-44cb-b63f-3e56cc00b7fe,2026-12-26,09:02:49,Saturday,9,08809789788,Akansha,answered,callback,Answered,No,29,23,1,,Dialer,Voice Mail,,Voice Mail,+918065067967,Bihar & Jharkhand,Incoming Campagin
+HYD14-T5-1798254801.65284,2026-12-26,08:43:21,Saturday,8,+918809789788,,missed,inbound,Queue Missed - After Hours,Yes,12,0,0,,Auto Attendant: After office Hours,,,,+918065077214,Bihar & Jharkhand,
+HYD14-T5-1798250895.64919,2026-12-26,07:38:15,Saturday,7,+919153177755,,missed,inbound,Queue Missed - After Hours,Yes,2,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Bihar & Jharkhand,
+HYD14-T5-1798229989.64705,2026-12-26,01:49:49,Saturday,1,+919336269612,,missed,inbound,Queue Missed - After Hours,Yes,1,0,0,,Auto Attendant: After office Hours,,,,+918065915384,UP (East),
+HYD14-T5-1798226652.64702,2026-12-26,00:54:12,Saturday,0,+917600000121,,missed,inbound,Queue Missed - After Hours,Yes,1,0,0,,Auto Attendant: After office Hours,,,,+918065077214,Gujarat,
