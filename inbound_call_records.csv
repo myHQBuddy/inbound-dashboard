@@ -349087,3 +349087,42 @@ HYD14-T5-1798338269.109894,2026-12-27,07:54:29,Sunday,7,+919820159601,,missed,in
 HYD14-T5-1798337919.109838,2026-12-27,07:48:39,Sunday,7,+917379890315,,missed,inbound,Queue Missed - After Hours,Yes,3,0,0,,Auto Attendant: After office Hours,,,,+918065067967,UP (East),
 HYD14-T5-1798326918.109403,2026-12-27,04:45:18,Sunday,4,+917319722579,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065077214,Bihar & Jharkhand,
 HYD14-T5-1798303586.108277,2026-12-26,22:16:26,Saturday,22,+919972062696,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065077214,Karnataka,
+HYD14-T5-1798347233.111151,2026-12-27,10:23:53,Sunday,10,+918708081279,Sushmita pathak,answered,inbound,Answered,No,96,188,2,Incoming Call,Dialer,Existing,AM,AM Existing,+918065077886,Haryana,Incoming Campagin
+HYD14-T5-1798347204.111146,2026-12-27,10:23:24,Sunday,10,+918708081279,Sushmita pathak,answered,inbound,Answered,No,16,32,1,Incoming Call,Dialer,Existing,AM,AM Existing,+918065077886,Haryana,Incoming Campagin
+HYD14-T5-1798347078.111123,2026-12-27,10:21:18,Sunday,10,+919256274365,Sushmita pathak,answered,inbound,Answered,No,28,52,3,Incoming Call,Dialer,Other,,Others,+918065915384,Rajasthan,Incoming Campagin
+HYD14-T5-1798346774.111053,2026-12-27,10:16:14,Sunday,10,+918618985681,Sushmita pathak,answered,inbound,Answered,No,69,123,9,Incoming Call,Dialer,Other,,Others,+918065077886,Karnataka,Incoming Campagin
+HYD14-T5-1798346643.111031,2026-12-27,10:14:03,Sunday,10,+918068233810,Sushmita pathak,answered,inbound,Answered,No,126,251,1,Incoming Call,Dialer,New,VO,VO New,+918065915384,Karnataka,Incoming Campagin
+8e3acb33-bc5f-435b-8a6e-50bef28f64fe,2026-12-27,10:31:12,Sunday,10,+919529087305,,missed,callback,Callback Missed,No,18,0,0,,Dialer,No Answer,,No Answer,+918065488189,Rest of Maharashtra,Lead Qualification
+67c303f1-f2a3-4834-bbc7-2ba27afd7455,2026-12-27,10:28:04,Sunday,10,+919489695888,Rakhi,answered,callback,Answered,No,181,165,0,,Dialer,Completion,,Completion,+918065488189,Tamil Nadu,Lead Qualification
+0c9a3b95-4cf0-440d-ae52-b25eee3b5c8e,2026-12-27,10:27:27,Sunday,10,+919898607700,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065488189,Gujarat,Lead Qualification
+85983c8e-bce3-45af-ba1f-3ce619399e53,2026-12-27,10:27:14,Sunday,10,+919320669609,,missed,callback,Callback Missed,No,8,0,0,,Dialer,Busy,,Receiver is Busy,+918065488189,Jammu & Kashmir,Lead Qualification
+e43e7e66-e2cc-4eef-a56c-3703d5690c31,2026-12-27,10:26:12,Sunday,10,+919935116459,Rakhi,answered,callback,Answered,No,31,22,0,,Dialer,Completion,,Completion,+918065488189,UP (East),Lead Qualification
+1246206d-c79b-4625-b08f-4acad8ca0be9,2026-12-27,10:23:09,Sunday,10,+919935116459,Rakhi,answered,callback,Answered,No,110,102,0,,Dialer,Completion,,Completion,+918065488189,UP (East),Lead Qualification
+6b4219ce-e702-45fb-a3eb-e24ea945439c,2026-12-27,10:21:27,Sunday,10,+919071456666,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065488189,Karnataka,Lead Qualification
+66713ddc-e0ec-4960-9787-3cb4d8e863b1,2026-12-27,10:20:51,Sunday,10,+919930278555,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Busy,,Receiver is Busy,+918065488189,Mumbai,Lead Qualification
+402a0e2e-5cfc-4c8f-8590-35d92fdf98b8,2026-12-27,10:20:24,Sunday,10,+918789169509,,missed,callback,Callback Missed,No,7,0,0,,Dialer,Busy,,Receiver is Busy,+918065488189,Bihar & Jharkhand,Lead Qualification
+b584de84-9706-4705-8743-a346371f8094,2026-12-27,10:19:48,Sunday,10,+918618985681,,missed,callback,Callback Missed,No,30,0,0,,Dialer,Busy,,Receiver is Busy,+918065488189,Karnataka,Lead Qualification
+b9a0516b-5473-47aa-9c97-cc4c2ea69e8c,2026-12-27,10:18:01,Sunday,10,+919901290219,,missed,callback,Callback Missed,No,6,0,0,,Dialer,Busy,,Receiver is Busy,+918065488189,Karnataka,Lead Qualification
+f6507f48-be70-4dca-9ea7-de9427adcd85,2026-12-27,10:16:30,Sunday,10,+919971577772,Rakhi,answered,callback,Answered,No,66,55,0,,Dialer,Completion,,Completion,+918065488189,Delhi,Lead Qualification
+6b433bb4-9557-4b63-a4de-cc367d772eb1,2026-12-27,10:13:50,Sunday,10,01205076747,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,UP (West),Incoming Campagin
+04367970-e77d-4f6c-8e1a-48640af02393,2026-12-27,10:13:18,Sunday,10,01205076747,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,UP (West),Incoming Campagin
+e29172dd-bbd1-42d3-b0c5-033fb353f807,2026-12-27,10:12:46,Sunday,10,07845102466,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Tamil Nadu,Incoming Campagin
+f4330aa6-c9a5-4bf0-aca1-622dc4d53afe,2026-12-27,10:12:17,Sunday,10,09392361608,Sushmita pathak,answered,callback,Answered,No,22,3,2,,Dialer,Voice Mail,,Voice Mail,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+94d890cf-f9ae-4785-8e2c-2eeb508d0d24,2026-12-27,10:11:54,Sunday,10,07709481904,,missed,callback,Callback Missed,No,23,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Rest of Maharashtra,Incoming Campagin
+ac4aca00-ec2f-405e-ad07-b0f40c4e4889,2026-12-27,10:11:21,Sunday,10,09855509719,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065067967,Punjab,Incoming Campagin
+787c7194-28dc-446e-8cde-bdfef4910a9a,2026-12-27,10:10:56,Sunday,10,09949926226,,missed,callback,Callback Missed,No,23,0,0,,Dialer,No Answer,,No Answer,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+0a326bcd-a019-4e81-aeb4-4680b000c3f7,2026-12-27,10:10:38,Sunday,10,09709388646,,missed,callback,Callback Missed,No,17,0,0,,Dialer,Busy,,Receiver is busy,+918065067967,Bihar & Jharkhand,Incoming Campagin
+30569a2a-fe9f-4f84-b6b2-3fa75d38fb90,2026-12-27,10:10:11,Sunday,10,08015528637,,missed,callback,Callback Missed,No,26,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Tamil Nadu,Incoming Campagin
+61d8239a-3e04-4132-a7a7-50b9feb3fd75,2026-12-27,10:09:39,Sunday,10,07007910209,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,UP (East),Incoming Campagin
+3706743f-629c-4114-bba9-6d33f7dad7c8,2026-12-27,10:08:49,Sunday,10,08610394200,Sushmita pathak,answered,callback,Answered,No,38,29,2,,Dialer,Other,,Others,+918065067967,Tamil Nadu,Incoming Campagin
+38de87af-d983-4d58-9f3e-08ac4dc4678a,2026-12-27,10:08:27,Sunday,10,09094161712,,missed,callback,Callback Missed,No,22,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Chennai,Incoming Campagin
+2e7668b8-3707-4592-abf1-5df6ca4b108b,2026-12-27,10:07:54,Sunday,10,08826495111,,missed,callback,Callback Missed,No,33,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Delhi,Incoming Campagin
+f5593759-fb90-4ea2-8588-9978bb42b7f0,2026-12-27,10:07:31,Sunday,10,09029382938,,missed,callback,Callback Missed,No,22,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Mumbai,Incoming Campagin
+e3ce804d-f557-4fe4-a861-a845a6cbeb9e,2026-12-27,10:06:59,Sunday,10,09172216279,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065067967,Rest of Maharashtra,Incoming Campagin
+72bcbff5-d380-4dbc-8dd7-2ea95b514dd7,2026-12-27,10:06:27,Sunday,10,08603765232,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Bihar & Jharkhand,Incoming Campagin
+a2a9e0d2-5e1d-4e5e-ab22-cdf401ee069a,2026-12-27,10:04:19,Sunday,10,08291234034,Sushmita pathak,answered,callback,Answered,No,119,100,2,,Dialer,Existing,AM,AM Existing,+918065067967,Mumbai,Incoming Campagin
+b66709f3-a681-44d4-97f1-61d2f6150141,2026-12-27,10:04:06,Sunday,10,09137238099,Sushmita pathak,answered,callback,Answered,No,5,3,1,,Dialer,Voice Mail,,Voice Mail,+918065067967,Mumbai,Incoming Campagin
+fd383679-e3de-4f8e-85b4-1ac3e4e0f381,2026-12-27,10:03:23,Sunday,10,09972062696,Sushmita pathak,answered,callback,Answered,No,32,21,1,,Dialer,Other,,Others,+918065067967,Karnataka,Incoming Campagin
+63426ef9-359a-42d5-9f66-f049e948d265,2026-12-27,10:02:29,Sunday,10,07319722579,Sushmita pathak,answered,callback,Answered,No,43,28,2,,Dialer,Other,,Others,+918065067967,Bihar & Jharkhand,Incoming Campagin
+9cfe7c70-3bd8-43d2-ab30-f454d6b0ecdf,2026-12-27,10:01:57,Sunday,10,07379890315,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,UP (East),Incoming Campagin
+1925c636-bfcc-4587-809a-11da363f0ff8,2026-12-27,09:59:24,Sunday,9,09820159601,Sushmita pathak,answered,callback,Answered,No,125,113,1,,Dialer,Existing,OD,OD Existing,+918065067967,Mumbai,Incoming Campagin
