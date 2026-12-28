@@ -2280,7 +2280,6 @@ const TP_MEASURES = [
   ['nq',   'Not Qualified %'],
   ['junk', 'Junk %'],
   ['settle', 'Time to settle'],
-  ['ttq',  'Time to qualify'],
   ['wait', 'Median wait'],
   ['frt',  'First response'],
 ];
@@ -2343,9 +2342,10 @@ document.getElementById('t9_filters').innerHTML =
       lbl + '</button>').join('') +
   '</div></div>' +
   // View by attempts or by time. First response is already a time
-  // breakdown, so the toggle would be a no-op there and is hidden.
-  (t9st.measure === 'frt' ? '' :
-  '<div class="fg" style="flex:0 0 auto"><span class="fl">View by' +
+  // breakdown, so the toggle would be a no-op there and is hidden -
+  // see syncAxisCtl, which does the hiding on every measure change.
+  '<div class="fg" id="t9_axis_fg" style="flex:0 0 auto' +
+    (t9st.measure === 'frt' ? ';display:none' : '') + '"><span class="fl">View by' +
     ' <span class="hint" title="Attempts splits the leads by how many ' +
     'times they were called. Time splits the same leads by how long they ' +
     'took, using the same bands as First response. The measure and every ' +
@@ -2354,7 +2354,7 @@ document.getElementById('t9_filters').innerHTML =
     [['att', 'Attempts'], ['time', 'Time']].map(([k, lbl]) =>
       '<button class="sg' + (k === t9st.axis ? ' on' : '') +
       '" data-x="' + k + '">' + lbl + '</button>').join('') +
-  '</div></div>') +
+  '</div></div>' +
   ssMarkup('t9work', 'Working hours', 'All hours',
     TP_WORK.map(x => x[1]), t9pick, 'work',
     (M.work || '') + '. Judged on when the LEAD arrived, so a period’s ' +
@@ -2403,12 +2403,29 @@ document.querySelector('[data-t9meas="1"]').addEventListener('click', e => {
   t9st.measure = b.dataset.m;
   b.parentNode.querySelectorAll('.sg')
     .forEach(x => x.classList.toggle('on', x === b));
+  // The filter strip is built once at load, so the axis toggle cannot
+  // hide itself by rebuilding. First response is already a time
+  // breakdown and ignores t9st.axis, so leaving the control on screen
+  // gave a button that highlighted and did nothing. Hide it here, and
+  // put the axis back to Attempts so returning to another measure does
+  // not land on a Time view the hidden control appeared to have set.
+  if (t9st.measure === 'frt') t9st.axis = 'att';
+  syncAxisCtl();
   renderTP();
 });
+// The strip is static markup, so the axis segment has to be repainted by
+// hand: both its visibility and which button reads as selected.
+function syncAxisCtl() {
+  const fg = document.getElementById('t9_axis_fg');
+  if (fg) fg.style.display = t9st.measure === 'frt' ? 'none' : '';
+  document.querySelectorAll('[data-t9axis] .sg').forEach(x =>
+    x.classList.toggle('on', x.dataset.x === t9st.axis));
+}
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-t9axis] .sg');
   if (!b || b.dataset.x === t9st.axis) return;
   t9st.axis = b.dataset.x;
+  syncAxisCtl();
   renderTP();
 });
 
@@ -2599,11 +2616,10 @@ function renderTP() {
   // Qualified and still appear at step 4. Only 'go' is a real funnel.
   const MEAS_SUB = {
     wait: 'median wait · leads settled here',
-    q:    'qualified · share of all leads',
+    q:    'qualified · share · median time to qualify',
     nq:   'not qualified · share of all leads',
     junk: 'junk · share of all leads',
     settle: 'median time from lead to last touch',
-    ttq:  'median time from lead to qualification',
   };
   // One short label per column. The measure is named once, in the panel
   // note and the Measure control, instead of repeated under every column -
@@ -2736,7 +2752,7 @@ function renderTP() {
   // bare numbers stacked up cannot be told apart without the note:
   //   the share  -  what it is a share OF  -  the running total to here.
   const MEAS_WORD = { q: 'qualified', nq: 'not qualified',
-                      junk: 'junk', fun: 'still open', ttq: 'qualified' };
+                      junk: 'junk', fun: 'still open' };
   const stepCell = (v, m, cum, tot, el, leads, eq) => {
     if (!v.length)
       return '<td class="num step"><span class="dim">—</span>' +
@@ -2747,17 +2763,6 @@ function renderTP() {
         ' leads</span><span class="cum">' + rate(v.length, leads) +
         '% of all leads</span>' + cum + '</td>';
     const got = st => m.get(st) || 0;
-    if (t9st.measure === 'ttq') {
-      // Qualified leads only. A lead that was junked in two minutes is
-      // fast, but it is not a fast qualification, so it is excluded
-      // rather than allowed to pull the median down.
-      if (!eq.length) return '<td class="num step"><span class="dim">—</span>' +
-        '<span class="cnt">none qualified</span></td>';
-      return '<td class="num step"><span class="med">' + human(median(eq)) +
-        '</span><span class="cnt">' + num(eq.length) + ' qualified</span>' +
-        '<span class="cum">' + rate(eq.length, leads) + '% of all leads</span>' +
-        cum + '</td>';
-    }
     if (t9st.measure === 'settle') {
       // How long the whole sequence took for this cohort, creation to the
       // touch it settled at. Rising across the row is the finding: a lead
@@ -2778,10 +2783,16 @@ function renderTP() {
     // Share of ALL the row's leads (the Leads column), so the columns add
     // up to the overall % shown under the Leads total.
     const n = got(st);
+    // Qualification carries the timing with it: the share answers whether
+    // this attempt converts, the median answers what it cost in wall-clock
+    // time to get there. Asking those separately meant switching measures
+    // and re-reading the same share twice, so they sit in one cell.
+    const ttq = (t9st.measure === 'q' && eq && eq.length)
+      ? '<span class="cnt">' + human(median(eq)) + ' to qualify</span>' : '';
     return '<td class="num step"><span class="med">' + rate(n, leads) +
       '<i class="pct">%</i></span>' +
       '<span class="cnt">' + num(n) + ' of ' + num(leads) + ' leads ' +
-      MEAS_WORD[t9st.measure] + '</span>' + cum + '</td>';
+      MEAS_WORD[t9st.measure] + '</span>' + ttq + cum + '</td>';
   };
   // Running totals across the row: leads settled by this attempt, and how
   // many of them carry the selected outcome.
