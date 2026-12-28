@@ -2261,7 +2261,10 @@ const TP_CHANS = [['agent', TP_AGENT], ['ai', TP_AI]];
 // cols: attempt columns shown before the rest fold into one. The data
 // carries TP.max of them; 4 is what fits the card without scrolling.
 const T9_COLS = 4;
-const t9st = { gran: 'month', lim: limFor('month'), measure: 'q', every: false };
+const t9st = { gran: 'month', lim: limFor('month'), measure: 'q', every: false,
+  // Attempts or time bands for the columns. First response is always
+  // time - it has no attempt dimension - so the toggle hides there.
+  axis: 'att' };
 
 // What each step's cell reports. The table has always answered "how long
 // did this step take"; these add "what became of the leads that reached
@@ -2277,6 +2280,7 @@ const TP_MEASURES = [
   ['nq',   'Not Qualified %'],
   ['junk', 'Junk %'],
   ['settle', 'Time to settle'],
+  ['ttq',  'Time to qualify'],
   ['wait', 'Median wait'],
   ['frt',  'First response'],
 ];
@@ -2338,6 +2342,19 @@ document.getElementById('t9_filters').innerHTML =
       (k === t9st.measure ? ' on' : '') + '" data-m="' + k + '">' +
       lbl + '</button>').join('') +
   '</div></div>' +
+  // View by attempts or by time. First response is already a time
+  // breakdown, so the toggle would be a no-op there and is hidden.
+  (t9st.measure === 'frt' ? '' :
+  '<div class="fg" style="flex:0 0 auto"><span class="fl">View by' +
+    ' <span class="hint" title="Attempts splits the leads by how many ' +
+    'times they were called. Time splits the same leads by how long they ' +
+    'took, using the same bands as First response. The measure and every ' +
+    'other filter stay as they are.">?</span></span>' +
+  '<div class="seg" data-t9axis="1">' +
+    [['att', 'Attempts'], ['time', 'Time']].map(([k, lbl]) =>
+      '<button class="sg' + (k === t9st.axis ? ' on' : '') +
+      '" data-x="' + k + '">' + lbl + '</button>').join('') +
+  '</div></div>') +
   ssMarkup('t9work', 'Working hours', 'All hours',
     TP_WORK.map(x => x[1]), t9pick, 'work',
     (M.work || '') + '. Judged on when the LEAD arrived, so a period’s ' +
@@ -2386,6 +2403,12 @@ document.querySelector('[data-t9meas="1"]').addEventListener('click', e => {
   t9st.measure = b.dataset.m;
   b.parentNode.querySelectorAll('.sg')
     .forEach(x => x.classList.toggle('on', x === b));
+  renderTP();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-t9axis] .sg');
+  if (!b || b.dataset.x === t9st.axis) return;
+  t9st.axis = b.dataset.x;
   renderTP();
 });
 
@@ -2469,6 +2492,14 @@ function renderTP() {
     // no touch at all contributes to neither - it has no response to time.
     f: FRT_BANDS.map(() => 0),
     fw: [],
+    // Time to qualify: elapsed creation -> settling touch, but ONLY for
+    // leads that ended Qualified. Time to settle mixes in the leads that
+    // were binned, which are quick for the wrong reason.
+    eq: Array.from({ length: TP.max }, () => []),
+    // The same measures bucketed by TIME rather than by attempt, for the
+    // axis toggle. One bucket per FRT band; a lead falls in exactly one,
+    // chosen by its own elapsed time, so the row still adds to 100%.
+    tb: FRT_BANDS.map(() => ({ o: new Map(), g: [], e: [], eq: [] })),
   });
   for (const r of rs) {
     const k = tpKey(r);
@@ -2494,6 +2525,16 @@ function renderTP() {
       a.g[last].push(gapOf(r, last));
       a.e[last].push(tpAt(r, last));
       a.o[last].set(st, (a.o[last].get(st) || 0) + 1);
+      if (st === ST_Q) a.eq[last].push(tpAt(r, last));
+      // Same lead, filed by how long it took instead of how many tries.
+      const el = tpAt(r, last);
+      if (el != null && el >= 0) {
+        const tb = a.tb[frtBand(el)];
+        tb.o.set(st, (tb.o.get(st) || 0) + 1);
+        tb.g.push(gapOf(r, last));
+        tb.e.push(el);
+        if (st === ST_Q) tb.eq.push(el);
+      }
     }
     // First response: the wait to the FIRST touch, independent of where
     // the lead settled. Collected in the same pass so the measure costs
@@ -2530,6 +2571,12 @@ function renderTP() {
     a.o.forEach((m, i) => m.forEach((v, st) =>
       grand.o[i].set(st, (grand.o[i].get(st) || 0) + v)));
     a.e.forEach((v, i) => { grand.e[i] = grand.e[i].concat(v); });
+    a.eq.forEach((v, i) => { grand.eq[i] = grand.eq[i].concat(v); });
+    a.tb.forEach((t, i) => {
+      const G = grand.tb[i];
+      t.o.forEach((v, st) => G.o.set(st, (G.o.get(st) || 0) + v));
+      G.g = G.g.concat(t.g); G.e = G.e.concat(t.e); G.eq = G.eq.concat(t.eq);
+    });
     a.f.forEach((v, i) => { grand.f[i] += v; });
     grand.fw = grand.fw.concat(a.fw);
   }
@@ -2540,8 +2587,10 @@ function renderTP() {
   // Each column is now a cohort - the leads whose calling stopped at that
   // attempt - so the header names the attempt, not the leg between two.
   // How many attempt columns to draw, and whether the rest fold into one.
-  const shown = t9st.every ? TP.max : Math.min(T9_COLS, TP.max);
-  const fold = shown < TP.max;
+  // Column count follows whichever axis is selected.
+  const nAxis = t9st.axis === 'time' ? FRT_BANDS.length : TP.max;
+  const shown = t9st.every ? nAxis : Math.min(T9_COLS, nAxis);
+  const fold = shown < nAxis;
   // The subtitle names what the cell under it holds, so the table still
   // reads correctly in a screenshot that crops the Measure control out.
   // "of leads that reached this step" was wrong on every measure but 'go'.
@@ -2554,6 +2603,7 @@ function renderTP() {
     nq:   'not qualified · share of all leads',
     junk: 'junk · share of all leads',
     settle: 'median time from lead to last touch',
+    ttq:  'median time from lead to qualification',
   };
   // One short label per column. The measure is named once, in the panel
   // note and the Measure control, instead of repeated under every column -
@@ -2661,12 +2711,15 @@ function renderTP() {
       '<th class="num step' + (t9st.every && i >= T9_COLS ? ' kx' : '') + '"' +
       (t9st.every && i >= T9_COLS
         ? ' data-t9every="0" title="Click to fold back"' : '') +
-      '>' + ORD[i] + (i === TP.max - 1 ? '+' : '') + ' attempt' +
+      '>' + (t9st.axis === 'time' ? FRT_BANDS[i][0]
+        : ORD[i] + (i === TP.max - 1 ? '+' : '') + ' attempt') +
       '<span class="hsub">' + (i ? '&nbsp;' : MEAS_SUB[t9st.measure]) +
       '</span></th>').join('') +
     (fold ? '<th class="num step kx" data-t9every="1" title="Click to show ' +
-      'every attempt up to ' + TP.max + '">' + ORD[shown] + '\u2013' +
-      ORD[TP.max - 1] + ' <b class="kplus">+</b>' +
+      'every column">' +
+      (t9st.axis === 'time'
+        ? FRT_BANDS[shown][0] + '–' + FRT_BANDS[nAxis - 1][0]
+        : ORD[shown] + '–' + ORD[TP.max - 1]) + ' <b class="kplus">+</b>' +
       '<span class="hsub">or later \u00b7 click to open</span></th>' : '');
 
   // Median wait, with the number of leads touched at that point beside it.
@@ -2683,8 +2736,8 @@ function renderTP() {
   // bare numbers stacked up cannot be told apart without the note:
   //   the share  -  what it is a share OF  -  the running total to here.
   const MEAS_WORD = { q: 'qualified', nq: 'not qualified',
-                      junk: 'junk', fun: 'still open' };
-  const stepCell = (v, m, cum, tot, el, leads) => {
+                      junk: 'junk', fun: 'still open', ttq: 'qualified' };
+  const stepCell = (v, m, cum, tot, el, leads, eq) => {
     if (!v.length)
       return '<td class="num step"><span class="dim">—</span>' +
         '<span class="cnt">no leads</span></td>';
@@ -2694,6 +2747,17 @@ function renderTP() {
         ' leads</span><span class="cum">' + rate(v.length, leads) +
         '% of all leads</span>' + cum + '</td>';
     const got = st => m.get(st) || 0;
+    if (t9st.measure === 'ttq') {
+      // Qualified leads only. A lead that was junked in two minutes is
+      // fast, but it is not a fast qualification, so it is excluded
+      // rather than allowed to pull the median down.
+      if (!eq.length) return '<td class="num step"><span class="dim">—</span>' +
+        '<span class="cnt">none qualified</span></td>';
+      return '<td class="num step"><span class="med">' + human(median(eq)) +
+        '</span><span class="cnt">' + num(eq.length) + ' qualified</span>' +
+        '<span class="cum">' + rate(eq.length, leads) + '% of all leads</span>' +
+        cum + '</td>';
+    }
     if (t9st.measure === 'settle') {
       // How long the whole sequence took for this cohort, creation to the
       // touch it settled at. Rising across the row is the finding: a lead
@@ -2728,20 +2792,29 @@ function renderTP() {
     const want = t9st.measure === 'q' ? [ST_Q]
       : t9st.measure === 'nq' ? [ST_L]
       : t9st.measure === 'junk' ? [ST_J] : null;
-    // Folded, the last column holds every attempt from `shown` on, so no
+    // One column per attempt, or per time band when the axis is Time.
+    // Both are exclusive buckets over the same leads, so the folding,
+    // the running totals and the cells are identical either way and
+    // only the source array changes.
+    const src = t9st.axis === 'time'
+      ? { g: a.tb.map(t => t.g), o: a.tb.map(t => t.o),
+          e: a.tb.map(t => t.e), eq: a.tb.map(t => t.eq), n: FRT_BANDS.length }
+      : { g: a.g, o: a.o, e: a.e, eq: a.eq, n: TP.max };
+    // Folded, the last column holds every bucket from `shown` on, so no
     // lead is lost and the columns still add to the row total.
     const parts = [];
     for (let i = 0; i < shown; i++)
-      parts.push({ v: a.g[i], m: a.o[i], el: a.e[i] });
+      parts.push({ v: src.g[i], m: src.o[i], el: src.e[i], eq: src.eq[i] });
     if (fold) {
-      const v = [], el = [];
+      const v = [], el = [], eq = [];
       const m = new Map();
-      for (let i = shown; i < TP.max; i++) {
-        a.g[i].forEach(x => v.push(x));
-        a.e[i].forEach(x => el.push(x));
-        a.o[i].forEach((n, st) => m.set(st, (m.get(st) || 0) + n));
+      for (let i = shown; i < src.n; i++) {
+        src.g[i].forEach(x => v.push(x));
+        src.e[i].forEach(x => el.push(x));
+        src.eq[i].forEach(x => eq.push(x));
+        src.o[i].forEach((n, st) => m.set(st, (m.get(st) || 0) + n));
       }
-      parts.push({ v, m, el });
+      parts.push({ v, m, el, eq });
     }
     // Total across every column, including any the fold hides.
     let tot = 0;
@@ -2767,7 +2840,7 @@ function renderTP() {
     return '<td class="num"><b class="cn">' + num(a.n) + '</b>' +
       '<span class="cnt">' + num(lOut) + ' ' + lWord + '</span>' +
       '<span class="cum">' + rate(lOut, a.n) + '% of leads</span></td>' +
-      parts.map(({ v, m, el }, i) => {
+      parts.map(({ v, m, el, eq }, i) => {
         let cum = '';
         if (want && tot) {
           const got = want.reduce((t, st) => t + (m.get(st) || 0), 0);
@@ -2794,7 +2867,7 @@ function renderTP() {
           cum = '<span class="cum">' + num(run) + ' · ' + rate(run, a.n) +
                   '% by here</span>';
         }
-        return stepCell(v, m, cum, tot, el, a.n);
+        return stepCell(v, m, cum, tot, el, a.n, eq);
       }).join('');
   };
 

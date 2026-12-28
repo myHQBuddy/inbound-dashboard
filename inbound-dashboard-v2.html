@@ -336,6 +336,19 @@ table.trend tr.avg-row td:nth-child(2){color:var(--brand)}
    transparent borders, not border-spacing — border-spacing sits outside the
    width:100% calculation (26 cols x 3px ~= 78px) and was what kept the
    horizontal scrollbar alive. */
+/* The .trend header is sticky for the Trends table, which scrolls inside
+   its own div and sets `top` on each of its two header rows. These two
+   single-header tables do not scroll vertically, so a sticky th with no
+   `top` resolves to `auto` and lands on top of the first row. Static is
+   the honest answer here: there is nothing to stick to. */
+table.trend.hrt th{position:static}
+table.trend.hrt{margin-top:10px}
+table.trend.hrt td.big{font-weight:700}
+table.trend.hrt td.bad{color:var(--bad)}
+table.trend.hrt tr.dim td{opacity:.6}        /* unstaffed hours: present, quieter */
+table.trend.hrt .pc{font-size:.8em;opacity:.7;margin-left:1px}
+table.trend.hrt .muted{color:var(--faint)}
+table.trend.hrt .sh{font-size:.85em;opacity:.6;font-weight:600}
 table.hm{border-collapse:collapse;width:100%;table-layout:fixed;font-size:11px;margin:2px 0 0}
 table.hm th{font-size:10.5px;font-weight:600;color:var(--muted);padding:1px 2px;text-align:center;overflow:hidden}
 table.hm th.rowh{text-align:right;padding-right:8px;white-space:nowrap}
@@ -557,6 +570,8 @@ table.dt tbody tr:hover td{background:var(--surface-2)}
         <div class="card-title">Answer Rate Heatmap</div>
         <div class="hm-legend" id="ov-hm-legend"></div>
       </div>
+      <!-- own grouping control, independent of the filter at the top -->
+      <div class="dow-bar" id="ov-hm-view"></div>
       <!-- rewritten by the heatmap render, which knows the active grouping -->
       <div class="card-note" id="ov-hm-note"><ul><li>Answer rate by day and hour. Darker green is better; red needs coverage.</li></ul></div>
       <div style="overflow-x:auto"><div id="ov-heatmap"></div></div>
@@ -569,6 +584,8 @@ table.dt tbody tr:hover td{background:var(--surface-2)}
       <!-- rewritten by renderHourProfile with the day count and peak hour -->
       <div class="card-note" id="ov-hr-note"><ul><li>Average calls per hour across the days in range.</li></ul></div>
       <div class="chart-wrap tall"><canvas id="ov-hr-chart"></canvas></div>
+      <!-- the same hours as a table: the chart shows shape, this gives numbers -->
+      <div style="overflow-x:auto" id="ov-hr-table"></div>
     </div>
   </div>
   <div class="panel" id="panel-callbacks">
@@ -589,6 +606,14 @@ table.dt tbody tr:hover td{background:var(--surface-2)}
         <li>Click any segment for the numbers behind it.</li>
       </ul></div>
       <div id="cb-ladder"></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-h"><div class="card-title">Callback Funnel — by attempt</div></div>
+      <!-- The ladder above answers "what share"; this answers "how many", and
+           is the form that can be read off into a review or pasted out. Same
+           numbers, same cohort - it is the ladder, tabulated. -->
+      <div class="card-note" id="cb-fn-note"><ul><li>Every missed caller, by the attempt they were on.</li></ul></div>
+      <div style="overflow-x:auto" id="cb-funnel"></div>
     </div>
     <div class="row2">
       <div class="card">
@@ -1127,8 +1152,22 @@ const HOURS_ALL = Array.from({length:16},(_,i)=>i+8);
 const OV_HR=new Set();
 function renderHourProfile(A, p, single){
   const card=document.getElementById('ov-hr-card');
-  if(single){ card.style.display='none'; return; }
+  // On a single day the averaging chart says nothing the volume chart hasn't,
+  // but the hour-by-hour TABLE is exactly what you want on a day: which hour
+  // the misses landed in. So the card stays, and only the chart is hidden.
   card.style.display='';
+  const chartWrap=card.querySelector('.chart-wrap');
+  const chipsEl=document.getElementById('ov-hr-chips');
+  chartWrap.style.display = single ? 'none' : '';
+  chipsEl.style.display   = single ? 'none' : '';
+  card.querySelector('.card-title').textContent =
+    single ? 'Hour by Hour' : 'Typical Day by Hour';
+  if(single){ renderHourTable(A, p, true); 
+    document.getElementById('ov-hr-note').innerHTML='<ul>'+
+      `<li>Every inbound call on <b>${_dm(p.from)}</b>, by the hour it came in.</li>`+
+      `<li><b>Missed</b> is the column to read: it is where cover fell short that hour.</li>`+
+      '</ul>';
+    return; }
   const cv=cssVar;
   const V_COL={'answered':'var(--v-ans)','Agent Missed':'var(--v-agent)',
     'Queue Missed - Within Hours':'var(--v-queue)','Queue Missed - After Hours':'var(--v-aoh)'};
@@ -1200,32 +1239,123 @@ ${base}` : base; }}}},
   // inflate the working-hours share.
   const inOffice = A.ib.filter(r=>r.h>=9&&r.h<=18).length;
   const allDay   = A.ib.length;
+  const worst=renderHourTable(A, p, false);
   document.getElementById('ov-hr-note').innerHTML='<ul>'+
     `<li>Average calls per hour on a typical day, over the ${nDays} day${nDays===1?'':'s'} with calls in this range.</li>`+
+    (worst?`<li>Weakest office hour is <b>${_hr1(worst.h)}</b> at ${Math.round(worst.ar*100)}% answered.</li>`:'')+
     `<li>Busiest hour is <b>${_hr1(HOURS_ALL[peakI])}</b> at ${fmt1(totals[peakI])} calls/day.</li>`+
     `<li><b>${Math.round(inOffice/allDay*100)}%</b> of calls land inside working hours (9 AM–7 PM).</li>`+
     `<li>Percentages inside each bar are that segment's share of the hour; the figure above is the hour's total.</li>`+
     `<li>Click a chip to isolate a series; <b>Ctrl/⌘-click</b> to combine.</li>`+
     '</ul>';
 }
+// Grouping for the heatmap's rows, set on the card itself rather than inherited
+// from the filter at the top. 'auto' keeps the old behaviour (dates when the
+// range is short, weekday averages when it is long, months in monthly mode);
+// the rest pin one grouping so the same question can be asked of any range.
+let OV_HM_VIEW='auto';
+// Hourly breakdown as a table. On a single day these are counts; over a range
+// they are per-day averages, matching the chart above it. Rows run 8 AM to
+// 11 PM like the chart, plus an "Outside" row so the overnight tail is present
+// rather than silently dropped, and a Total that reconciles to the cards.
+function renderHourTable(A, p, exact){
+  const box=document.getElementById('ov-hr-table');
+  if(!box) return;
+  if(!A.ib.length){ box.innerHTML='<div class="empty">No inbound calls in this period.</div>'; return; }
+  const nDays = exact ? 1 : (new Set(A.ib.map(r=>r.d)).size || 1);
+  const f = v => exact ? fmtN(v) : (Math.round(v/nDays*10)/10).toFixed(1);
+  const TYPES = MISS_TYPES;
+  const cnt = (rows,h) => rows.filter(r=>r.h===h).length;
+  const line = h => {
+    const t=cnt(A.ib,h), a=cnt(A.ans,h), m=t-a;
+    return {t,a,m,by:TYPES.map(x=>cnt(A.byType[x.key],h))};
+  };
+  const rows = HOURS_ALL.map(h=>({h, ...line(h)}));
+  // Everything outside the plotted 8 AM-11 PM window, kept so the Total column
+  // equals the headline call count instead of quietly under-reporting it.
+  const outside = A.ib.filter(r=>!HOURS_ALL.includes(r.h));
+  const oa = outside.filter(r=>r.st==='answered').length;
+  const tot = {t:A.ib.length, a:A.ans.length, m:A.ib.length-A.ans.length,
+               by:TYPES.map(x=>A.byType[x.key].length)};
+  const rate = (a,t)=> t? `${Math.round(a/t*100)}<span class="pc">%</span>` : '<span class="muted">–</span>';
+  // The worst office hour by answer rate, on a base worth naming.
+  let worst=null;
+  rows.forEach(r=>{ if(isOffice(r.h) && r.t>=(exact?3:3*nDays)){
+    const ar=r.a/r.t; if(!worst||ar<worst.ar) worst={h:r.h,ar,m:r.m,t:r.t}; }});
+  const body = rows.filter(r=>r.t>0).map(r=>
+    `<tr${isOffice(r.h)?'':' class="dim"'}>
+      <td class="gp">${_hr1(r.h)}</td>
+      <td>${f(r.t)}</td><td>${f(r.a)}</td>
+      <td class="big${r.m?' bad':''}">${f(r.m)}</td>
+      ${r.by.map(v=>`<td>${v?f(v):'<span class="muted">–</span>'}</td>`).join('')}
+      <td class="big">${rate(r.a,r.t)}</td>
+    </tr>`).join('');
+  const outRow = outside.length ? `<tr class="dim">
+      <td class="gp">Outside 8 AM–11 PM</td>
+      <td>${f(outside.length)}</td><td>${f(oa)}</td>
+      <td class="big">${f(outside.length-oa)}</td>
+      ${TYPES.map(x=>`<td>${f(outside.filter(r=>r.mt===x.key).length)}</td>`).join('')}
+      <td class="big">${rate(oa,outside.length)}</td></tr>` : '';
+  box.innerHTML=`<table class="trend hrt">
+    <thead><tr class="chead">
+      <th class="gp">Hour</th><th>Calls</th><th>Answered</th><th>Missed</th>
+      ${TYPES.map(x=>`<th title="${x.note}">${x.label}</th>`).join('')}
+      <th>Answer rate</th></tr></thead>
+    <tbody>${body}${outRow}
+      <tr class="avg-row"><td class="gp">Total</td>
+        <td>${f(tot.t)}</td><td>${f(tot.a)}</td>
+        <td class="big">${f(tot.m)}</td>
+        ${tot.by.map(v=>`<td>${f(v)}</td>`).join('')}
+        <td class="big">${rate(tot.a,tot.t)}</td></tr>
+    </tbody></table>`;
+  return worst;
+}
 function renderHeatmap(A,p){
   const box=document.getElementById('ov-heatmap');
+  // View bar: day / week / month / weekday, plus Auto. Pinned views re-read the
+  // whole dataset the way monthly always has, because "last 6 months by month"
+  // is a comparison across months, not a slice of the selected one.
+  const vb=document.getElementById('ov-hm-view');
+  const VIEWS=[{k:'auto',l:'Auto'},{k:'day',l:'Day'},{k:'week',l:'Week'},
+               {k:'month',l:'Month'},{k:'dow',l:'Weekday'}];
+  vb.innerHTML='<span class="dow-lbl">View</span>'+VIEWS.map(v=>
+    `<button class="dow${OV_HM_VIEW===v.k?' on':''}" data-v="${v.k}">${v.l}</button>`).join('');
+  vb.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    OV_HM_VIEW=b.dataset.v; renderHeatmap(A,p); });
   // Monthly mode is a cross-month comparison: every month in the dataset gets a
   // row, so the selected month doesn't restrict the grid the way it does the
   // rest of the tab. Each cell is that hour's answer rate averaged over the
   // whole month.
-  const byMonth = FILTER.mode==='monthly';
-  const src = byMonth ? REC.filter(r=>r.dr==='inbound' && r.d) : A.ib;
+  const V=OV_HM_VIEW;
+  // Month and week views compare periods against each other, so they read the
+  // whole dataset rather than the selected slice - a "by month" grid showing
+  // only the chosen month would have one row. Day/weekday stay inside the range.
+  const wide = V==='month' || V==='week' || (V==='auto' && FILTER.mode==='monthly');
+  const byMonth = V==='month' || (V==='auto' && FILTER.mode==='monthly');
+  const src = wide ? REC.filter(r=>r.dr==='inbound' && r.d) : A.ib;
   const dates=[...new Set(src.map(r=>r.d))].sort();
   // choose row grouping
-  let rows, rowLabel, rowKeyOf, byDow=false;
+  let rows, rowLabel, rowKeyOf, byDow=false, rowNoun='date';
   if(byMonth){
     rows=[...new Set(dates.map(d=>d.slice(0,7)))].sort().reverse();
-    rowLabel=m=>monthRange(m).label; rowKeyOf=r=>r.d.slice(0,7);
-  } else if(dates.length<=31){
-    rows=dates.slice().reverse(); rowLabel=d=>`${_dowOf(d)} ${_dm(d)}`; rowKeyOf=r=>r.d;
+    rowLabel=m=>monthRange(m).label; rowKeyOf=r=>r.d.slice(0,7); rowNoun='month';
+  } else if(V==='week'){
+    // Keyed by the week's start date so rows sort chronologically, labelled
+    // with the ISO week and that Monday - the same label the rest of the page uses.
+    const wk={}; dates.forEach(d=>{ const w=weekRange(d); wk[w.from]=w; });
+    rows=Object.keys(wk).sort().reverse();
+    rowLabel=f=>`W${wk[f].week} · ${_dm(f)}`;
+    rowKeyOf=r=>weekRange(r.d).from; rowNoun='week';
+  } else if(V==='dow'){
+    byDow=true; rowNoun='day of week';
+    rows=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; rowLabel=d=>d; rowKeyOf=r=>r.w;
+  } else if(V==='day' || dates.length<=31){
+    // Pinned to Day: show every date in range, however many. Capped at 62 rows
+    // so a six-month range cannot render a grid nobody can read.
+    rows=dates.slice().reverse().slice(0,62);
+    rowLabel=d=>`${_dowOf(d)} ${_dm(d)}`; rowKeyOf=r=>r.d;
   } else {
-    byDow=true;
+    byDow=true; rowNoun='day of week';
     rows=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; rowLabel=d=>d; rowKeyOf=r=>r.w;
   }
   // bucket every hour of the day
@@ -1270,10 +1400,13 @@ function renderHeatmap(A,p){
     `<span>Low</span><span class="sw">${[ '#d9534f','#f0b453','#8fcf6b','#19a86a','#0f7a4f' ]
       .map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>High</span>`;
   document.getElementById('ov-hm-note').innerHTML = '<ul>'+
-    (byMonth
-      ? `<li><b>All months</b> are shown for comparison, so this grid ignores the selected month. Each cell is that hour's average answer rate across the whole month.</li>`
+    (wide
+      ? `<li><b>All ${byMonth?'months':'weeks'}</b> are shown for comparison, so this grid ignores the selected period. Each cell is that hour's average answer rate across the whole ${byMonth?'month':'week'}.</li>`
       : '')+
-    `<li>Coloured cells are <b>answer rate</b> for each office hour (9 AM–7 PM), by ${byMonth?'month':byDow?'day of week':'date'}.</li>`+
+    (OV_HM_VIEW==='day' && dates.length>62
+      ? `<li>Showing the most recent <b>62 days</b> of ${dates.length} in range — older dates are left off so the grid stays readable.</li>`
+      : '')+
+    `<li>Coloured cells are <b>answer rate</b> for each office hour (9 AM–7 PM), by ${rowNoun}.</li>`+
     `<li>Darker green is better; red needs coverage.</li>`+
     `<li>Hours with fewer than ${HM_MIN} calls are faded — the rate is real but the base is thin.</li>`+
     `<li>The narrow columns either side are unstaffed hours (6–8 AM before, 7 PM–5 AM after) and show the <b>number of calls</b> instead.</li>`+
@@ -1858,6 +1991,55 @@ function renderCallbacks(p){
       </div>
     </div>`;
   }).join('');
+  // ── same funnel, tabulated ──
+  // Built from `lad`, the very array the bars above are drawn from, so the two
+  // cannot drift. Cumulative reach is the column the ladder cannot show: how
+  // much of the whole cohort has been reached by the end of each attempt.
+  (function(){
+    const box=document.getElementById('cb-funnel');
+    if(!box) return;
+    const live=lad.filter(r=>r.rows.length);
+    if(!live.length){ box.innerHTML='<div class="empty">No callbacks in this period.</div>'; return; }
+    const entered=lad[0].rows.length||0;
+    let cum=0;
+    const body=lad.map((r,i)=>{
+      if(!r.rows.length) return '';
+      const n=r.rows.length; cum+=r.conn;
+      const label=i===LAD-1?`${LAD}+ calls`:`${ORD[i]} call`;
+      const c=(v,cls)=>`<td class="${cls||''}">${v?`${fmtN(v)} <span class="sh">${pct(v,n)}%</span>`:'<span class="muted">–</span>'}</td>`;
+      return `<tr>
+        <td class="gp">${label}</td>
+        <td>${fmtN(n)}</td>
+        ${c(r.conn)}${c(r.again)}${c(r.dropped,r.dropped?'bad':'')}
+        <td class="big">${entered?`${pct(cum,entered)}<span class="pc">%</span>`:'–'}</td>
+      </tr>`;
+    }).join('');
+    const tc=lad.reduce((a,r)=>a+r.conn,0), td_=lad.reduce((a,r)=>a+r.dropped,0);
+    box.innerHTML=`<table class="trend hrt">
+      <thead><tr class="chead">
+        <th class="gp">Attempt</th>
+        <th title="Callers still unreached when this attempt was made">Entered</th>
+        <th title="Picked up this call, or rang in themselves">Reached</th>
+        <th title="Dialled again, but that attempt did not connect">Called again</th>
+        <th title="Nobody called them after this attempt">Never again</th>
+        <th title="Share of the whole cohort reached by the end of this attempt">Cumulative reach</th>
+      </tr></thead>
+      <tbody>${body}
+        <tr class="avg-row"><td class="gp">All attempts</td>
+          <td>${fmtN(entered)}</td>
+          <td>${fmtN(tc)} <span class="sh">${pct(tc,entered)}%</span></td>
+          <td class="muted">–</td>
+          <td class="${td_?'bad':''}">${fmtN(td_)} <span class="sh">${pct(td_,entered)}%</span></td>
+          <td class="big">${pct(tc,entered)}<span class="pc">%</span></td></tr>
+      </tbody></table>`;
+    document.getElementById('cb-fn-note').innerHTML='<ul>'+
+      `<li><b>Entered</b> is who was still unreached at that attempt — so each row's percentages are out of that row, not the whole cohort.</li>`+
+      `<li><b>Cumulative reach</b> is the share of all ${fmtN(entered)} missed callers reached by the end of that attempt.</li>`+
+      (td_?`<li><b>${fmtN(td_)}</b> callers (${pct(td_,entered)}%) were never attempted again and were never reached.</li>`:'')+
+      `<li>Same cohort and same numbers as the funnel above.</li>`+
+      '</ul>';
+  })();
+
   document.getElementById('cb-ladder').querySelectorAll('[data-lad]').forEach(el=>{
     const k=el.dataset.lad, i=+k.slice(1), r=lad[i], n=i===LAD-1?`${LAD}+`:`${ORD[i]}`;
     el.onclick = k[0]==='c' ? openList(`Reached on the ${n} call`, r.connRows)
