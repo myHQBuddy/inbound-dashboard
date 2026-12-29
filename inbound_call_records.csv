@@ -351852,3 +351852,40 @@ HYD14-T5-1798465442.46267,2026-12-28,19:14:02,Monday,19,+919384302037,,missed,in
 HYD14-T5-1798465380.46249,2026-12-28,19:13:00,Monday,19,+918135877337,,missed,inbound,Queue Missed - After Hours,Yes,10,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Karnataka,
 HYD14-T5-1798464996.46058,2026-12-28,19:06:36,Monday,19,+919315952312,,missed,inbound,Queue Missed - After Hours,Yes,10,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Delhi,
 HYD14-T5-1798464602.45861,2026-12-28,19:00:02,Monday,19,+919652066065,,missed,inbound,Queue Missed - After Hours,Yes,1,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Andhra Pradesh & Telangana,
+HYD14-T5-1798516481.51081,2026-12-29,09:24:41,Tuesday,9,+918015566147,Anuj Yadav,answered,inbound,Answered,No,220,436,3,Incoming Call,Dialer,New,AM,AM New,+918065915384,Tamil Nadu,Incoming Campagin
+HYD14-T5-1798516133.50974,2026-12-29,09:18:53,Tuesday,9,+917338854277,,missed,inbound,Queue Missed - Within Hours,No,6,0,6,Incoming Call,Dialer,,,Queue Missed,+918065067967,Tamil Nadu,Incoming Campagin
+HYD14-T5-1798515955.50957,2026-12-29,09:15:55,Tuesday,9,+919632563294,Anuj Yadav,answered,inbound,Answered,No,237,331,72,Incoming Call,Dialer,New,OD,OD New,+918065915384,Karnataka,Incoming Campagin
+127842be-4989-4b8d-a699-0a65ceaa9b97,2026-12-29,09:29:56,Tuesday,9,09949926226,,missed,callback,Callback Missed,No,25,0,0,,Dialer,No Answer,,No Answer,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+ae78a0a0-e933-4e7a-99f5-4b168da7001a,2026-12-29,09:29:24,Tuesday,9,09709388646,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Bihar & Jharkhand,Incoming Campagin
+dadfdaa9-0240-4f99-b9c8-200d13264077,2026-12-29,09:29:01,Tuesday,9,08015528637,Gagan Preet,answered,callback,Answered,No,14,6,1,,Dialer,Other,,Others,+918065067967,Tamil Nadu,Incoming Campagin
+7a4951f5-4588-4d78-accc-9a0be6692459,2026-12-29,09:28:29,Tuesday,9,08105037017,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Karnataka,Incoming Campagin
+eef51b75-9d15-4ced-b77f-fc3698e2670c,2026-12-29,09:24:22,Tuesday,9,07840011801,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Madhya Pradesh & Chhattisgarh,Incoming Campagin
+f1a380f4-2814-439d-8467-b6915a2c78aa,2026-12-29,09:23:58,Tuesday,9,09786533377,,missed,callback,Callback Missed,No,24,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Tamil Nadu,Incoming Campagin
+eccaac34-98ff-4014-b3e9-bea9f5e5213e,2026-12-29,09:23:26,Tuesday,9,07738491199,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Mumbai,Incoming Campagin
+4d8703be-d426-4b21-b702-ea1f2315d7d7,2026-12-29,09:23:06,Tuesday,9,09686505562,,missed,callback,Callback Missed,No,18,0,0,,Dialer,No Answer,,No Answer,+918065067967,Karnataka,Incoming Campagin
+6681d210-e8e4-4d70-add3-009b4810efc7,2026-12-29,09:22:42,Tuesday,9,07022834496,,missed,callback,Callback Missed,No,23,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Karnataka,Incoming Campagin
+da356c8e-78ae-460d-9d84-56047c49a381,2026-12-29,09:22:02,Tuesday,9,09884085858,Anuj Yadav,answered,callback,Answered,No,20,9,2,,Dialer,Existing,AM,AM Existing,+918065067967,Chennai,Incoming Campagin
+eefb3a63-7e99-4cc0-83da-98c1d8518316,2026-12-29,09:21:30,Tuesday,9,08603765232,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Bihar & Jharkhand,Incoming Campagin
+7b473344-5b17-40dd-89b7-fc09bb9b40be,2026-12-29,09:20:58,Tuesday,9,07021817787,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Mumbai,Incoming Campagin
+f5a5e4c0-5170-4397-b7bb-7661945f290d,2026-12-29,09:20:02,Tuesday,9,09652066065,Anuj Yadav,answered,callback,Answered,No,37,22,2,,Dialer,Other,,Others,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+7b5ae958-818e-4300-84ec-90b4b763e0e2,2026-12-29,09:14:07,Tuesday,9,09315952312,Anuj Yadav,answered,callback,Answered,No,162,148,2,,Dialer,New,AM,AM New,+918065067967,Delhi,Incoming Campagin
+cb4eb191-ae6c-4080-a0ac-5d7f18076f50,2026-12-29,09:13:04,Tuesday,9,09384302037,Anuj Yadav,answered,callback,Answered,No,53,35,2,,Dialer,Other,,Others,+918065067967,Tamil Nadu,Incoming Campagin
+5462e9be-0b48-49de-bf82-229c0fb977f5,2026-12-29,09:12:14,Tuesday,9,08439880233,Anuj Yadav,answered,callback,Answered,No,28,16,1,,Dialer,Existing,AM,AM Existing,+918065067967,UP (West),Incoming Campagin
+6484c35d-bf3e-422a-ab41-cfaa9197c454,2026-12-29,09:11:46,Tuesday,9,07875309557,Anuj Yadav,answered,callback,Answered,No,9,4,2,,Dialer,Other,,Others,+918065067967,Rest of Maharashtra,Incoming Campagin
+9482f8bc-5e49-46e1-85c7-f6537092e4b2,2026-12-29,09:11:02,Tuesday,9,09960683555,Anuj Yadav,answered,callback,Answered,No,33,19,1,,Dialer,Existing,VO,VO Existing,+918065067967,Rest of Maharashtra,Incoming Campagin
+d86b3bd9-ec5a-4113-93a9-18961b6ffd74,2026-12-29,09:09:42,Tuesday,9,09819576753,Anuj Yadav,answered,callback,Answered,No,71,55,2,,Dialer,Query,OD,OD Queries,+918065067967,Mumbai,Incoming Campagin
+fb42393e-c910-41c4-b5e3-2ef2cf0eb810,2026-12-29,09:09:20,Tuesday,9,09724273483,Anuj Yadav,answered,callback,Answered,No,9,5,2,,Dialer,Other,,Others,+918065067967,Gujarat,Incoming Campagin
+36e158b1-4539-40a9-b1b8-037cd41bc0e7,2026-12-29,09:08:48,Tuesday,9,09766158765,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065067967,Rest of Maharashtra,Incoming Campagin
+5c5bf1e6-5a65-4352-ac5e-4ae6563d5899,2026-12-29,09:07:49,Tuesday,9,07899884262,Anuj Yadav,answered,callback,Answered,No,46,30,1,,Dialer,Existing,VO,VO Existing,+918065067967,Karnataka,Incoming Campagin
+4d22aa96-fb8f-4ad7-b965-af6a200eec5e,2026-12-29,09:04:53,Tuesday,9,09765711199,Anuj Yadav,answered,callback,Answered,No,165,158,2,,Dialer,Existing,VO,VO Existing,+918065067967,Rest of Maharashtra,Incoming Campagin
+26155102-2902-4f0c-8760-b4675575a5d6,2026-12-29,09:04:21,Tuesday,9,08431835593,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065067967,Karnataka,Incoming Campagin
+5989352c-46a2-40fd-9c6e-be838380ab66,2026-12-29,09:03:10,Tuesday,9,07054469456,Anuj Yadav,answered,callback,Answered,No,60,35,2,,Dialer,Other,,Others,+918065067967,UP (East),Incoming Campagin
+eca55f56-b1a3-4a26-b702-308c3f93248c,2026-12-29,09:02:44,Tuesday,9,09811120056,Anuj Yadav,answered,callback,Answered,No,12,2,2,,Dialer,Other,,Others,+918065067967,Delhi,Incoming Campagin
+f887d689-d4a7-4b0c-8e30-2881cafa4fcf,2026-12-29,09:01:28,Tuesday,9,09975210570,Anuj Yadav,answered,callback,Answered,No,63,53,2,,Dialer,Other,,Others,+918065067967,Rest of Maharashtra,Incoming Campagin
+59af89a3-416b-48e1-b4f6-fec63859a180,2026-12-29,09:00:56,Tuesday,9,09819541654,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Mumbai,Incoming Campagin
+67396356-f079-42b0-b2eb-76c5dd1ce16a,2026-12-29,09:00:24,Tuesday,9,07338854277,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Tamil Nadu,Incoming Campagin
+becc248e-70d9-4da2-9de5-e6b9f4c4fcc2,2026-12-29,09:00:22,Tuesday,9,09003380606,,missed,callback,Callback Missed,No,1,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Tamil Nadu,Incoming Campagin
+HYD14-T5-1798513392.50667,2026-12-29,08:33:12,Tuesday,8,+919003380606,,missed,inbound,Queue Missed - After Hours,Yes,8,0,0,,Auto Attendant: After office Hours,,,,+918065061037,Tamil Nadu,
+HYD14-T5-1798513364.50664,2026-12-29,08:32:44,Tuesday,8,+917338854277,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065061037,Tamil Nadu,
+HYD14-T5-1798512369.50614,2026-12-29,08:16:09,Tuesday,8,+919819541654,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Mumbai,
+HYD14-T5-1798511726.50587,2026-12-29,08:05:26,Tuesday,8,+919975210570,,missed,inbound,Queue Missed - After Hours,Yes,16,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Rest of Maharashtra,
