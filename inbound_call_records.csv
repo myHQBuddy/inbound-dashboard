@@ -355910,3 +355910,14 @@ c48c0805-386a-478a-acb6-e901fec0563e,2026-12-30,18:40:52,Wednesday,18,+919810112
 609bdc15-ba3c-4658-b6d2-681817a80281,2026-12-30,18:39:09,Wednesday,18,+919643147892,,missed,callback,Callback Missed,No,7,0,0,,Dialer,Busy,,Receiver is Busy,+918065073045,Delhi,Lead Qualification
 9c937e51-726b-438a-8fc9-b585bea5b28f,2026-12-30,18:38:13,Wednesday,18,+917289054947,,missed,callback,Callback Missed,No,26,0,0,,Dialer,Busy,,Receiver is busy,+918065073045,Delhi,Lead Qualification
 4917bc12-3c6b-4461-b763-eeece80fbda1,2026-12-30,18:37:55,Wednesday,18,+917289054947,Yash Bisht,answered,callback,Answered,No,9,2,0,,Dialer,Disconnected,,Disconnected,+918065073045,Delhi,Lead Qualification
+HYD14-T5-1798653846.144706,2026-12-30,23:34:06,Wednesday,23,+918882542121,,missed,inbound,Queue Missed - After Hours,Yes,22,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Delhi,
+HYD14-T5-1798653776.144696,2026-12-30,23:32:56,Wednesday,23,+918882542121,,missed,inbound,Queue Missed - After Hours,Yes,24,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Delhi,
+HYD14-T5-1798653569.144660,2026-12-30,23:29:29,Wednesday,23,+918171866349,,missed,inbound,Queue Missed - After Hours,Yes,8,0,0,,Auto Attendant: After office Hours,,,,+918065074646,UP (West),
+HYD14-T5-1798653395.144638,2026-12-30,23:26:35,Wednesday,23,+919152126524,,missed,inbound,Queue Missed - After Hours,Yes,6,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Mumbai,
+HYD14-T5-1798649012.143827,2026-12-30,22:13:32,Wednesday,22,+918123027999,,missed,inbound,Queue Missed - After Hours,Yes,5,0,0,,Auto Attendant: After office Hours,,,,+918065076198,Karnataka,
+HYD14-T5-1798646692.143518,2026-12-30,21:34:52,Wednesday,21,+919003952611,,missed,inbound,Queue Missed - After Hours,Yes,7,0,0,,Auto Attendant: After office Hours,,,,+918065077214,Tamil Nadu,
+HYD14-T5-1798644337.142990,2026-12-30,20:55:37,Wednesday,20,+917571049771,,missed,inbound,Queue Missed - After Hours,Yes,23,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Madhya Pradesh & Chhattisgarh,
+HYD14-T5-1798643792.142895,2026-12-30,20:46:32,Wednesday,20,+919058832613,,missed,inbound,Queue Missed - After Hours,Yes,10,0,0,,Auto Attendant: After office Hours,,,,+918065074646,UP (West),
+HYD14-T5-1798642868.142706,2026-12-30,20:31:08,Wednesday,20,+919959806006,,missed,inbound,Queue Missed - After Hours,Yes,8,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Andhra Pradesh & Telangana,
+HYD14-T5-1798640762.141717,2026-12-30,19:56:02,Wednesday,19,+919949554061,,missed,inbound,Queue Missed - After Hours,Yes,14,0,0,,Auto Attendant: After office Hours,,,,+918065061037,Andhra Pradesh & Telangana,
+HYD14-T5-1798637900.140475,2026-12-30,19:08:20,Wednesday,19,+918074250181,,missed,inbound,Queue Missed - After Hours,Yes,14,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Andhra Pradesh & Telangana,
