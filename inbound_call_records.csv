@@ -355921,3 +355921,16 @@ HYD14-T5-1798643792.142895,2026-12-30,20:46:32,Wednesday,20,+919058832613,,misse
 HYD14-T5-1798642868.142706,2026-12-30,20:31:08,Wednesday,20,+919959806006,,missed,inbound,Queue Missed - After Hours,Yes,8,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Andhra Pradesh & Telangana,
 HYD14-T5-1798640762.141717,2026-12-30,19:56:02,Wednesday,19,+919949554061,,missed,inbound,Queue Missed - After Hours,Yes,14,0,0,,Auto Attendant: After office Hours,,,,+918065061037,Andhra Pradesh & Telangana,
 HYD14-T5-1798637900.140475,2026-12-30,19:08:20,Wednesday,19,+918074250181,,missed,inbound,Queue Missed - After Hours,Yes,14,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Andhra Pradesh & Telangana,
+HYD14-T5-1798688641.724,2026-12-31,09:14:01,Thursday,9,+918148898448,,missed,inbound,Queue Missed - Within Hours,No,3,0,4,Incoming Call,Dialer,,,Queue Missed,+918065067967,Tamil Nadu,Incoming Campagin
+HYD14-T5-1798687862.650,2026-12-31,09:01:02,Thursday,9,+919492030822,,missed,inbound,Queue Missed - Within Hours,No,176,0,176,Incoming Call,Dialer,,,Queue Missed,+918065077214,Andhra Pradesh & Telangana,Incoming Campagin
+e55e810f-173e-4dbb-aec2-5476a99e09f3,2026-12-31,09:17:52,Thursday,9,08017879734,Akansha,answered,callback,Answered,No,82,62,2,,Dialer,Existing,AM,AM Existing,+918065067967,Kolkata,Incoming Campagin
+4f7a7ec9-c827-46b5-887e-c44a1ff814b6,2026-12-31,09:17:14,Thursday,9,09711718812,Akansha,answered,callback,Answered,No,26,10,1,,Dialer,Other,,Others,+918065067967,Delhi,Incoming Campagin
+59e4d4bb-8540-459c-9256-ecc6efbd21bd,2026-12-31,09:16:42,Thursday,9,09891802676,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Delhi,Incoming Campagin
+b7351285-b0bb-4016-903c-1b37ff39a392,2026-12-31,09:15:42,Thursday,9,09836409214,Akansha,answered,callback,Answered,No,44,20,1,,Dialer,Other,,Others,+918065067967,Kolkata,Incoming Campagin
+1ac37988-e3ce-49c0-bd12-efc1a2468bb1,2026-12-31,09:15:10,Thursday,9,09966106666,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+6e46a283-df9c-4822-aa9a-41c28cdf21cd,2026-12-31,09:14:43,Thursday,9,08148898448,,missed,callback,Callback Missed,No,26,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Tamil Nadu,Incoming Campagin
+7949f103-a9ff-4301-81f1-1f8892a86c09,2026-12-31,09:13:12,Thursday,9,08149038046,Akansha,answered,callback,Answered,No,85,65,2,,Dialer,Existing,OD,OD Existing,+918065067967,Rest of Maharashtra,Incoming Campagin
+f9d80e9f-b46d-4cfe-91f5-2ca562cd36ff,2026-12-31,09:12:51,Thursday,9,09492030822,,missed,callback,Callback Missed,No,21,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+HYD14-T5-1798684273.338,2026-12-31,08:01:13,Thursday,8,+919729333200,,missed,inbound,Queue Missed - After Hours,Yes,7,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Haryana,
+HYD14-T5-1798681248.177,2026-12-31,07:10:48,Thursday,7,+919873060927,,missed,inbound,Queue Missed - After Hours,Yes,18,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Delhi,
+HYD14-T5-1798678129.41,2026-12-31,06:18:49,Thursday,6,+917773909369,,missed,inbound,Queue Missed - After Hours,Yes,6,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Madhya Pradesh & Chhattisgarh,
