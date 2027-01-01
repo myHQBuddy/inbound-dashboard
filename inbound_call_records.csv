@@ -357882,3 +357882,36 @@ ae5119c7-45a0-435e-bdc6-7adcbfa007ff,2027-01-01,15:52:01,Friday,15,+917977693927
 65d199ae-4c4f-47c5-9da1-3a1dc4d91d41,2027-01-01,15:48:00,Friday,15,09311273938,,missed,callback,Callback Missed,No,13,0,5,,Dialer,Busy,,Receiver is Busy,+918065067967,Delhi,Incoming Campagin
 33f2e166-957f-42f2-a475-1c4dd567faff,2027-01-01,15:33:41,Friday,15,+917021101748,,missed,callback,Callback Missed,No,8,0,0,,Dialer,Busy,,Receiver is Busy,+918065073045,Mumbai,Lead Qualification
 3deb9e3e-cdd5-4415-a243-80dec319e0a6,2027-01-01,15:33:20,Friday,15,09813039727,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Haryana,Incoming Campagin
+HYD14-T5-1798800996.55044,2027-01-01,16:26:36,Friday,16,+919084443525,Anuj Yadav,answered,inbound,Answered,No,128,253,2,Incoming Call,Dialer,Other,,Others,+918065915384,UP (West),Incoming Campagin
+HYD14-T5-1798800814.54926,2027-01-01,16:23:34,Friday,16,+919772144101,Gagan Preet,answered,inbound,Answered,No,72,141,2,Incoming Call,Dialer,New,VO,VO New,+918065074646,Rajasthan,Incoming Campagin
+HYD14-T5-1798800768.54890,2027-01-01,16:22:48,Friday,16,+919758758387,Anuj Yadav,answered,inbound,Answered,No,100,197,2,Incoming Call,Dialer,New,VO,VO New,+918065915384,UP (West),Incoming Campagin
+HYD14-T5-1798800357.54710,2027-01-01,16:15:57,Friday,16,+917217642571,Gagan Preet,answered,inbound,Answered,No,372,739,3,Incoming Call,Dialer,Existing,VO,VO Existing,+918065074646,UP (West),Incoming Campagin
+a05fe231-0c8f-4a12-be41-1d6f4b7f65c7,2027-01-01,16:30:47,Friday,16,09170117422,,missed,callback,Callback Missed,No,13,0,0,,Dialer,No Answer,,No Answer,+918065067967,UP (East),Incoming Campagin
+2dfa9773-a5cf-4ba4-93ed-3142815c2a64,2027-01-01,16:30:38,Friday,16,07053504344,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Delhi,Incoming Campagin
+46b76138-93a8-459c-b580-09566aa92ae6,2027-01-01,16:30:26,Friday,16,09953645054,Anuj Yadav,answered,callback,Answered,No,5,1,1,,Dialer,Other,,Others,+918065067967,Delhi,Incoming Campagin
+77df9d86-e26c-46f4-9592-38e13d323d10,2027-01-01,16:29:58,Friday,16,09945788205,,missed,callback,Callback Missed,No,26,0,0,,Dialer,No Answer,,No Answer,+918065067967,Karnataka,Incoming Campagin
+9856ceb4-fe3c-4b66-970c-b5c479178ede,2027-01-01,16:29:39,Friday,16,07276888923,Gagan Preet,answered,callback,Answered,No,50,25,2,,Dialer,Existing,VO,VO Existing,+918065067967,Rest of Maharashtra,Incoming Campagin
+3138de0a-31e3-4b6c-8cf8-a8df3c1bdf14,2027-01-01,16:29:07,Friday,16,07975319792,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065067967,Karnataka,Incoming Campagin
+3d033d27-e8f9-4ddd-a464-312bac9c1338,2027-01-01,16:27:36,Friday,16,09084443525,Gagan Preet,answered,callback,Answered,No,135,119,1,,Dialer,New,VO,VO New,+918065067967,UP (West),Incoming Campagin
+7da77903-9b1f-4c8e-bce8-9f5e011e1cd6,2027-01-01,16:27:30,Friday,16,02071010666,,missed,callback,Callback Missed,No,4,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Rest of Maharashtra,Incoming Campagin
+6325848e-71ca-4474-b5aa-8ebdd9602ab3,2027-01-01,16:27:07,Friday,16,07972652214,,missed,callback,Callback Missed,No,23,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Rest of Maharashtra,Incoming Campagin
+94665b9b-ce86-42c2-a318-07491141f1ab,2027-01-01,16:26:34,Friday,16,09910468833,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Delhi,Incoming Campagin
+73960106-d01c-474c-9f72-908247e8f20a,2027-01-01,16:26:01,Friday,16,08369006009,,missed,callback,Callback Missed,No,27,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Mumbai,Incoming Campagin
+b2592edf-b2e7-42db-9c3a-52fb98222438,2027-01-01,16:25:31,Friday,16,07666986043,,missed,callback,Callback Missed,No,23,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Rest of Maharashtra,Incoming Campagin
+7fdd77cb-ca0e-4aad-b596-978e2169422d,2027-01-01,16:25:10,Friday,16,09990057560,,missed,callback,Callback Missed,No,33,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Delhi,Incoming Campagin
+41883aa6-e3d8-4eb1-b1f9-f5a2a2296441,2027-01-01,16:25:10,Friday,16,09492030822,,missed,callback,Callback Missed,No,21,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+85aaa525-c8f2-4aa2-8ff5-69c08b6320cb,2027-01-01,16:24:37,Friday,16,09594207832,,missed,callback,Callback Missed,No,32,0,0,,Dialer,No Answer,,No Answer,+918065067967,Mumbai,Incoming Campagin
+14346463-5b9b-46ea-b4a0-0367f6afba3c,2027-01-01,16:23:16,Friday,16,09560049116,,missed,callback,Callback Missed,No,23,0,0,,Dialer,No Answer,,No Answer,+918065067967,Delhi,Incoming Campagin
+5a9afaf2-2572-4b60-a1e7-c9aa751994e4,2027-01-01,16:22:50,Friday,16,09758758387,,missed,callback,Callback Missed,No,12,0,0,,Dialer,No Answer,,No Answer,+918065067967,UP (West),Incoming Campagin
+397f937e-a64d-4058-9fa3-720b1bde9217,2027-01-01,16:22:42,Friday,16,09704490098,,missed,callback,Callback Missed,No,33,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+17aa69f8-97e5-4c36-9e03-50a4d913c25a,2027-01-01,16:22:18,Friday,16,08957491134,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065067967,UP (East),Incoming Campagin
+36e632bf-b1e3-490d-91d9-f6b1833d9c5e,2027-01-01,16:22:15,Friday,16,09008885502,,missed,callback,Callback Missed,No,21,0,0,,Dialer,No Answer,,No Answer,+918065067967,Karnataka,Incoming Campagin
+4c9d38ff-12e5-49e1-94b3-875c683e61bb,2027-01-01,16:21:46,Friday,16,09559590111,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,UP (East),Incoming Campagin
+aa0059dd-28dc-461e-91ca-e999235ebdb8,2027-01-01,16:21:16,Friday,16,+919008031354,Muskan Singh,answered,callback,Answered,No,4,3,0,,Dialer,Voice Mail,,Voice Mail,+918065073045,Karnataka,Lead Qualification
+c43cb63b-4abb-4bf6-b18b-972591b7ba11,2027-01-01,16:20:47,Friday,16,07022342251,Anuj Yadav,answered,callback,Answered,No,48,29,2,,Dialer,Other,,Others,+918065067967,Karnataka,Incoming Campagin
+ea5b6901-0c32-4284-847e-1becbddaca6d,2027-01-01,16:20:14,Friday,16,09007446666,,missed,callback,Callback Missed,No,25,0,0,,Dialer,No Answer,,No Answer,+918065067967,Kolkata,Incoming Campagin
+3e751be4-0ef7-4739-a0ef-6eca90d8d6c7,2027-01-01,16:20:13,Friday,16,+919849362888,,missed,callback,Callback Missed,No,10,0,0,,Dialer,Busy,,Receiver is Busy,+918065073045,Andhra Pradesh & Telangana,Lead Qualification
+3cf8cc7b-92e3-4f4b-8b16-b5b6395c4793,2027-01-01,16:19:49,Friday,16,+917021101748,,missed,callback,Callback Missed,No,13,0,0,,Dialer,Busy,,Receiver is Busy,+918065073045,Mumbai,Lead Qualification
+b21908b0-7d58-4229-95c3-cebd87fff03f,2027-01-01,16:19:22,Friday,16,+919502004969,,missed,callback,Callback Missed,No,15,0,0,,Dialer,Busy,,Receiver is Busy,+918065073045,Andhra Pradesh & Telangana,Lead Qualification
+47ef02fd-b03d-4e97-aad2-da95847ac064,2027-01-01,16:19:21,Friday,16,08109709779,,missed,callback,Callback Missed,No,23,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Madhya Pradesh & Chhattisgarh,Incoming Campagin
+7289cce6-bf9e-45c5-9f2c-87a9b109ce3f,2027-01-01,16:18:42,Friday,16,+917977693927,Muskan Singh,answered,callback,Answered,No,29,3,0,,Dialer,Voice Mail,,Voice Mail,+918065073045,Mumbai,Lead Qualification
