@@ -358053,3 +358053,27 @@ f0999d3f-af29-4cf4-919c-e4646aa0ad5b,2027-01-01,17:37:02,Friday,17,+919971073388
 1f95042b-07f1-44b5-a911-3430a710df29,2027-01-01,17:32:53,Friday,17,+918287149005,,missed,callback,Callback Missed,No,15,0,0,,Dialer,Busy,,Receiver is Busy,+918065073045,Delhi,Lead Qualification
 e68d64e8-f7af-46dc-a7d2-81ea0d49b032,2027-01-01,17:31:53,Friday,17,+919810734111,Muskan Singh,answered,callback,Answered,No,35,26,0,,Dialer,Voice Mail,,Voice Mail,+918065073045,Delhi,Lead Qualification
 HYD14-T5-1798807973.58586,2027-01-01,18:22:53,Friday,18,+918108842793,,missed,inbound,Queue Missed - Within Hours,No,0,0,0,,Dialer: Inbound Team,,,,+918065074646,Mumbai,
+HYD14-T5-1798809644.59053,2027-01-01,18:50:44,Friday,18,+919892141905,Gagan Preet,answered,inbound,Answered,No,210,417,3,Incoming Call,Dialer,New,VO,VO New,+918065915384,Mumbai,Incoming Campagin
+3e5958b3-c5aa-4398-8e42-bf546f6ac139,2027-01-01,18:59:34,Friday,18,08369006009,,missed,callback,Callback Missed,No,27,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Mumbai,Incoming Campagin
+648ccdcc-c55e-4f2b-a458-af702d0352ce,2027-01-01,18:59:11,Friday,18,07666986043,,missed,callback,Callback Missed,No,22,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Rest of Maharashtra,Incoming Campagin
+4c35da87-2aff-4153-be2d-4156b6a5dbf6,2027-01-01,18:58:53,Friday,18,09990057560,,missed,callback,Callback Missed,No,18,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Delhi,Incoming Campagin
+614c3a74-4336-4cbc-b4a6-1fd0c88492b1,2027-01-01,18:58:32,Friday,18,09492030822,,missed,callback,Callback Missed,No,21,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+ca2fcca9-4094-4fe0-8916-4cc23966f821,2027-01-01,18:58:02,Friday,18,09560049116,Gagan Preet,answered,callback,Answered,No,20,11,2,,Dialer,Existing,VO,VO Existing,+918065067967,Delhi,Incoming Campagin
+a8b6d898-3c23-4cc2-8d6b-88a56ffdc71c,2027-01-01,18:56:30,Friday,18,09704490098,Gagan Preet,answered,callback,Answered,No,81,55,3,,Dialer,Existing,VO,VO Existing,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+e43ddb2d-3083-4440-815f-206677746687,2027-01-01,18:55:27,Friday,18,08957491134,Gagan Preet,answered,callback,Answered,No,49,38,3,,Dialer,Other,,Others,+918065067967,UP (East),Incoming Campagin
+b93c61a1-4f9c-4f4e-89ba-a4e9e14f150c,2027-01-01,18:54:55,Friday,18,09008885502,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Karnataka,Incoming Campagin
+1c7ccda3-f3d0-443a-92ab-a91866a9620e,2027-01-01,18:54:23,Friday,18,09559590111,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,UP (East),Incoming Campagin
+77283c90-de99-4d63-aaea-46cdb866020f,2027-01-01,18:50:40,Friday,18,09007446666,,missed,callback,Callback Missed,No,26,0,0,,Dialer,System Failure,,System Failure,+918065067967,Kolkata,Incoming Campagin
+5e32fdf7-fa55-4f12-a3fa-850003e49d95,2027-01-01,18:49:44,Friday,18,08109709779,,missed,callback,Callback Missed,No,23,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Madhya Pradesh & Chhattisgarh,Incoming Campagin
+5de7ce1a-9cd1-45d0-9b96-0088e9aa0bd8,2027-01-01,18:32:20,Friday,18,09885530444,Gagan Preet,answered,callback,Answered,No,115,107,1,,Dialer,Existing,AM,AM Existing,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+HYD14-T5-1798828208.62272,2027-01-02,00:00:08,Saturday,0,+918080306363,,missed,inbound,Queue Missed - After Hours,Yes,1,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Rest of Maharashtra,
+HYD14-T5-1798827337.62265,2027-01-01,23:45:37,Friday,23,+917036409610,,missed,inbound,Queue Missed - After Hours,Yes,22,0,0,,Auto Attendant: After office Hours,,,,+918065077214,Andhra Pradesh & Telangana,
+HYD14-T5-1798826183.62194,2027-01-01,23:26:23,Friday,23,+919233888122,,missed,inbound,Queue Missed - After Hours,Yes,18,0,0,,Auto Attendant: After office Hours,,,,+918065074646,North East,
+HYD14-T5-1798825254.62120,2027-01-01,23:10:54,Friday,23,+919823791122,,missed,inbound,Queue Missed - After Hours,Yes,11,0,0,,Auto Attendant: After office Hours,,,,+918065076198,Rest of Maharashtra,
+HYD14-T5-1798824967.62104,2027-01-01,23:06:07,Friday,23,+919960498443,,missed,inbound,Queue Missed - After Hours,Yes,1,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Rest of Maharashtra,
+HYD14-T5-1798812833.59777,2027-01-01,19:43:53,Friday,19,+918700308544,,missed,inbound,Queue Missed - After Hours,Yes,15,0,0,,Auto Attendant: After office Hours,,,,+918065061037,Delhi,
+HYD14-T5-1798812474.59690,2027-01-01,19:37:54,Friday,19,+919253957470,,missed,inbound,Queue Missed - After Hours,Yes,28,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Haryana,
+HYD14-T5-1798812343.59667,2027-01-01,19:35:43,Friday,19,+919810287754,,missed,inbound,Queue Missed - After Hours,Yes,12,0,0,,Auto Attendant: After office Hours,,,,+918065077886,Delhi,
+HYD14-T5-1798811712.59533,2027-01-01,19:25:12,Friday,19,+918068233810,,missed,inbound,Queue Missed - After Hours,Yes,18,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
+HYD14-T5-1798811310.59464,2027-01-01,19:18:30,Friday,19,+919930995695,,missed,inbound,Queue Missed - After Hours,Yes,11,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Mumbai,
+HYD14-T5-1798810383.59283,2027-01-01,19:03:03,Friday,19,+917349708777,,missed,inbound,Queue Missed - After Hours,Yes,2,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Karnataka,
