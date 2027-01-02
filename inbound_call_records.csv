@@ -358077,3 +358077,28 @@ HYD14-T5-1798812343.59667,2027-01-01,19:35:43,Friday,19,+919810287754,,missed,in
 HYD14-T5-1798811712.59533,2027-01-01,19:25:12,Friday,19,+918068233810,,missed,inbound,Queue Missed - After Hours,Yes,18,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Karnataka,
 HYD14-T5-1798811310.59464,2027-01-01,19:18:30,Friday,19,+919930995695,,missed,inbound,Queue Missed - After Hours,Yes,11,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Mumbai,
 HYD14-T5-1798810383.59283,2027-01-01,19:03:03,Friday,19,+917349708777,,missed,inbound,Queue Missed - After Hours,Yes,2,0,0,,Auto Attendant: After office Hours,,,,+918065074646,Karnataka,
+HYD14-T5-1798860624.62938,2027-01-02,09:00:24,Saturday,9,+919820056555,,missed,inbound,Queue Missed - Within Hours,No,55,0,55,Incoming Call,Dialer,,,Queue Missed,+918065076198,Mumbai,Incoming Campagin
+ddb72611-25aa-4def-81da-7f8fe5472144,2027-01-02,09:30:38,Saturday,9,09945788205,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065067967,Karnataka,Incoming Campagin
+10beb0b8-ad38-42ca-95b1-84c19f8a47fb,2027-01-02,09:30:06,Saturday,9,09773270848,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065067967,Mumbai,Incoming Campagin
+3e6567a2-067d-4f4d-8c5b-9b31b5f12f22,2027-01-02,09:29:33,Saturday,9,09590376797,,missed,callback,Callback Missed,No,31,0,0,,Dialer,No Answer,,No Answer,+918065067967,Karnataka,Incoming Campagin
+8e862ec0-10d6-4b32-8f5b-430c05894ee6,2027-01-02,09:29:00,Saturday,9,09901454195,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Karnataka,Incoming Campagin
+7df8fc0b-a8b0-448a-9c39-3d39b2815591,2027-01-02,09:28:29,Saturday,9,07993035129,,missed,callback,Callback Missed,No,30,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+57cd2064-e36b-468a-a57e-4d5606b8c24b,2027-01-02,09:27:51,Saturday,9,09529366067,Akansha,answered,callback,Answered,No,29,16,3,,Dialer,Voice Mail,,Voice Mail,+918065067967,Rest of Maharashtra,Incoming Campagin
+831b7c4c-853c-4e85-acc5-6b904f6122cd,2027-01-02,09:27:25,Saturday,9,09902261020,,missed,callback,Callback Missed,No,25,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Karnataka,Incoming Campagin
+5579af2d-d7fe-4fcc-b1a3-4b6e67cca1c6,2027-01-02,09:27:22,Saturday,9,07039395366,,missed,callback,Callback Missed,No,1,0,0,,Dialer,No Answer,,No Answer,+918065067967,Mumbai,Incoming Campagin
+a87a1213-9951-4c9d-8691-c17752ff28f8,2027-01-02,09:26:50,Saturday,9,08108842793,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Mumbai,Incoming Campagin
+95de535f-da11-4984-9243-b1b7ae52d656,2027-01-02,09:25:19,Saturday,9,09820056555,Akansha,answered,callback,Answered,No,77,71,2,,Dialer,Existing,AM,AM Existing,+918065067967,Mumbai,Incoming Campagin
+35d3716c-5ac7-42fe-9251-1f3327b41df2,2027-01-02,09:24:45,Saturday,9,08369006009,,missed,callback,Callback Missed,No,30,0,0,,Dialer,No Answer,,No Answer,+918065067967,Mumbai,Incoming Campagin
+f514756a-e029-4bb1-bbe0-bc87aa420e0c,2027-01-02,09:24:22,Saturday,9,07666986043,,missed,callback,Callback Missed,No,23,0,0,,Dialer,Busy,,Receiver is busy,+918065067967,Rest of Maharashtra,Incoming Campagin
+5c3770c0-bca2-404b-88d2-0d1a14b7b5fe,2027-01-02,09:24:06,Saturday,9,09990057560,,missed,callback,Callback Missed,No,15,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Delhi,Incoming Campagin
+8d1c1a0c-09e7-4a2e-a6c9-dfc6917521f4,2027-01-02,09:23:44,Saturday,9,09492030822,,missed,callback,Callback Missed,No,22,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Andhra Pradesh & Telangana,Incoming Campagin
+c4a05a78-ca62-4748-82c9-f96bc9dbdde9,2027-01-02,09:23:12,Saturday,9,07975319792,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Karnataka,Incoming Campagin
+d04797f9-77c1-45a6-88f7-d4eff6564dcb,2027-01-02,09:23:07,Saturday,9,02071010666,,missed,callback,Callback Missed,No,5,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Rest of Maharashtra,Incoming Campagin
+1ee6faf8-3b0d-4b8e-aeea-096c1774a9d8,2027-01-02,09:22:41,Saturday,9,07972652214,,missed,callback,Callback Missed,No,25,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Rest of Maharashtra,Incoming Campagin
+b8c2defc-e952-419a-88b2-4ac1f44eeb06,2027-01-02,09:22:09,Saturday,9,09910468833,,missed,callback,Callback Missed,No,31,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Delhi,Incoming Campagin
+6925e294-9ef3-415f-8604-08cd730aaa72,2027-01-02,09:21:44,Saturday,9,09008885502,,missed,callback,Callback Missed,No,24,0,0,,Dialer,Busy,,Receiver is Busy,+918065067967,Karnataka,Incoming Campagin
+85d9bad4-4534-4490-ab83-72341b4e99d0,2027-01-02,09:21:27,Saturday,9,09559590111,,missed,callback,Callback Missed,No,17,0,0,,Dialer,Busy,,Receiver is busy,+918065067967,UP (East),Incoming Campagin
+cdc11443-0c9a-4cdc-85eb-e68f38ce3100,2027-01-02,09:21:00,Saturday,9,09007446666,,missed,callback,Callback Missed,No,26,0,0,,Dialer,System Failure,,System Failure,+918065067967,Kolkata,Incoming Campagin
+8accebf4-7b84-4e5c-9d5f-2426fac2c68b,2027-01-02,09:20:28,Saturday,9,08109709779,,missed,callback,Callback Missed,No,32,0,0,,Dialer,Ring Timeout,,Ring Timeout,+918065067967,Madhya Pradesh & Chhattisgarh,Incoming Campagin
+HYD14-T5-1798843481.62415,2027-01-02,04:14:41,Saturday,4,+919899636265,,missed,inbound,Queue Missed - After Hours,Yes,7,0,0,,Auto Attendant: After office Hours,,,,+918065915384,Delhi,
+HYD14-T5-1798830294.62350,2027-01-02,00:34:54,Saturday,0,+919217621910,,missed,inbound,Queue Missed - After Hours,Yes,23,0,0,,Auto Attendant: After office Hours,,,,+918065074646,,
